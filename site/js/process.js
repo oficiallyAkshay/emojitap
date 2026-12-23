@@ -58,9 +58,9 @@ export function mountProcess({ vocab, subOf, mkE, calm, fmtMs, onInfo }) {
     if (!info) return; reset(from); const my = token;
     if (calm) { landA(); landB(); landC(); sum(true); active(null); return; }
     const go = (ms, fn) => later(() => { if (my === token) fn(); }, ms);
-    if (from === 'a') { active('a'); go(650, () => { landA(); active('b'); }); go(1050, () => { const n = landB().length; [...bodyB.children].forEach((t, i) => { t.style.animationDelay = Math.min(300, i * 2) + 'ms'; t.classList.add('in'); }); });
+    if (from === 'a') { active('a'); go(650, () => { landA(); active('b'); }); go(1050, () => { landB(); [...bodyB.children].forEach((t, i) => { t.style.animationDelay = Math.min(300, i * 2) + 'ms'; t.classList.add('in'); }); });
       go(1900, () => { active('c'); landC(); }); go(2500, () => { active('d'); sum(true); }); }
-    else if (from === 'b') { landA(); active('b'); const n = landB(); [...bodyB.children].forEach(t => t.classList.add('in')); go(800, () => { active('c'); landC(); }); go(1400, () => { active('d'); sum(true); }); }
+    else if (from === 'b') { landA(); active('b'); landB(); [...bodyB.children].forEach(t => t.classList.add('in')); go(800, () => { active('c'); landC(); }); go(1400, () => { active('d'); sum(true); }); }
     else { landA(); landB(); [...bodyB.children].forEach(t => t.classList.add('in')); active('c'); landC(); go(600, () => { active('d'); sum(true); }); }
   }
 
