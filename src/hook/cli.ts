@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-import { readFileSync, realpathSync } from "node:fs";
+import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { Decider } from "../types.ts";
 import { isOtherAgent, runAgentHook, runAgentStatusline } from "./agents.ts";
+import { VERSION } from "../index.ts";
 import { loadGlyphs } from "./data.ts";
 import { selectDecider } from "./decider-select.ts";
 import { eventState, isAgent } from "./events.ts";
@@ -409,21 +410,9 @@ Commands:
   --version             print the version
 `;
 
-/**
- * The package version: from package.json beside dist/ (npm and a clone), else from the
- * Claude Code plugin's manifest (the plugin folder carries dist/ but not package.json).
- */
+/** The package version: the VERSION export of the library. */
 function packageVersion(): string {
-  const root = new URL("../../", import.meta.url);
-  for (const file of ["package.json", ".claude-plugin/plugin.json"]) {
-    try {
-      const { version } = JSON.parse(readFileSync(new URL(file, root), "utf8")) as { version?: unknown };
-      if (typeof version === "string") return version;
-    } catch {
-      // Not in this layout; try the next one.
-    }
-  }
-  return "unknown";
+  return VERSION;
 }
 
 /** True when Node started this file, by its own path or through a symlink (an npm bin link). */

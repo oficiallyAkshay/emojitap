@@ -5,9 +5,7 @@ import { BRAND, mountWordmark, setIdentity } from './js/brand.js';
 // ---------------------------------------------------------------------------
 // REPLACE IN ONE PLACE: the GitHub path every repository link on this page points to.
 const REPO_SLUG = 'oficiallyAkshay/emojitap';
-// FLIP IN ONE PLACE: true shows every repository link (Repository, GitHub, Issues, licence). Keep false while the repository is private; they answer 404.
-const REPO_PUBLIC = false;
-// PLACEHOLDER until the owner chooses (MIT is the recommendation). Shown wherever the licence is named.
+// The licence (MIT), shown wherever the licence is named.
 const LICENSE_NAME = 'MIT';
 // The large-model lane of the race: one cheap, popular model at its public price. Estimated, never called; the column head says so.
 const LLM = { latencyMs: 700, inPerM: 1, outPerM: 5, outTokens: 12 };
@@ -23,7 +21,6 @@ document.body.classList.remove('no-js');
 mountWordmark(document); setIdentity();
 for (const a of $$('a[href*="OWNER/emojitap"]')) a.href = a.href.replace('OWNER/emojitap', REPO_SLUG);
 for (const n of $$('[data-license]')) n.textContent = LICENSE_NAME;
-if (REPO_PUBLIC) for (const n of $$('[data-repo-link]')) n.hidden = false;
 
 // The demo's data. While it is over 3 s late, or when it fails, each demo area shows one plain line in place of its frame (style.css .demo-off).
 const DATA_SLOW_MS = 3000;
