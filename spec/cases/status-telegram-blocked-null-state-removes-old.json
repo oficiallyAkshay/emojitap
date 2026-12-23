@@ -1,0 +1,14 @@
+{
+  "name": "status-telegram-blocked-null-state-removes-old",
+  "fn": "statusOps",
+  "args": {
+    "state": "blocked",
+    "current": ["eyes"],
+    "surface": "telegram"
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": ["eyes"]
+  }
+}

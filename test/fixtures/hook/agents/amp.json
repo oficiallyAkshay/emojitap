@@ -1,0 +1,38 @@
+{
+  "source": "https://ampcode.com/manual/plugin-api (fetched 2026-10-11): the fields plugins/amp/emojitap.ts forwards from session.start, agent.start, tool.result and agent.end",
+  "turn": [
+    { "payload": { "event": "session.start", "thread": { "id": "T-amp-1" } }, "shows": "queued" },
+    { "payload": { "event": "agent.start", "thread": { "id": "T-amp-1" } }, "shows": "thinking" },
+    {
+      "payload": {
+        "event": "tool.result",
+        "status": "done",
+        "tool": "Read",
+        "input": { "path": "/repo/README.md" },
+        "thread": { "id": "T-amp-1" }
+      },
+      "shows": "reading"
+    },
+    {
+      "payload": {
+        "event": "tool.result",
+        "status": "done",
+        "tool": "edit_file",
+        "input": { "path": "/repo/src/app.ts" },
+        "thread": { "id": "T-amp-1" }
+      },
+      "shows": "editing"
+    },
+    {
+      "payload": {
+        "event": "tool.result",
+        "status": "error",
+        "tool": "Bash",
+        "input": {},
+        "thread": { "id": "T-amp-1" }
+      },
+      "shows": "blocked"
+    },
+    { "payload": { "event": "agent.end", "status": "done", "thread": { "id": "T-amp-1" } }, "shows": "done" }
+  ]
+}

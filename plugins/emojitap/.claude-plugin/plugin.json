@@ -1,0 +1,8 @@
+{
+  "name": "emojitap",
+  "displayName": "Emojitap",
+  "description": "Terminal title, reply prefix and status line emoji, driven by Claude Code hook events.",
+  "version": "0.1.0",
+  "author": { "name": "oficiallyAkshay" },
+  "license": "MIT"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "react-fun-text-web-applies-globe",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "checking the web for docs"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["globe_with_meridians"]
+    }
+  },
+  "decider": {
+    "answer": "globe_with_meridians"
+  },
+  "expect": {
+    "add": ["globe_with_meridians"],
+    "remove": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "status-telegram-queued",
+  "fn": "statusOps",
+  "args": {
+    "state": "queued",
+    "current": [],
+    "surface": "telegram"
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

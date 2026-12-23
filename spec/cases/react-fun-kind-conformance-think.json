@@ -1,0 +1,20 @@
+{
+  "name": "react-fun-kind-conformance-think",
+  "fn": "react",
+  "args": {
+    "event": {
+      "kind": "think"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["thinking_face"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["thinking_face"],
+    "remove": []
+  }
+}

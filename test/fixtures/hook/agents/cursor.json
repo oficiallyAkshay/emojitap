@@ -1,0 +1,72 @@
+{
+  "source": "https://cursor.com/docs/agent/hooks (fetched 2026-10-11): common fields conversation_id, generation_id, hook_event_name; preToolUse tool_name/tool_input; stop status completed|aborted|error",
+  "turn": [
+    {
+      "payload": {
+        "conversation_id": "cursor-1",
+        "generation_id": "g1",
+        "hook_event_name": "sessionStart",
+        "session_id": "cursor-1",
+        "is_background_agent": false,
+        "composer_mode": "agent"
+      },
+      "shows": "queued"
+    },
+    {
+      "payload": {
+        "conversation_id": "cursor-1",
+        "generation_id": "g1",
+        "hook_event_name": "beforeSubmitPrompt",
+        "prompt": "add a test",
+        "attachments": []
+      },
+      "shows": "thinking"
+    },
+    {
+      "payload": {
+        "conversation_id": "cursor-1",
+        "generation_id": "g1",
+        "hook_event_name": "preToolUse",
+        "tool_name": "Shell",
+        "tool_input": { "command": "npm run lint" },
+        "tool_use_id": "t1",
+        "cwd": "/repo"
+      },
+      "shows": "running npm"
+    },
+    {
+      "payload": {
+        "conversation_id": "cursor-1",
+        "generation_id": "g1",
+        "hook_event_name": "postToolUse",
+        "tool_name": "Write",
+        "tool_input": { "file_path": "/repo/test/app.test.ts" },
+        "tool_output": "ok",
+        "tool_use_id": "t2",
+        "cwd": "/repo",
+        "duration": 12
+      },
+      "shows": "writing"
+    },
+    {
+      "payload": {
+        "conversation_id": "cursor-1",
+        "generation_id": "g1",
+        "hook_event_name": "stop",
+        "status": "aborted",
+        "loop_count": 0
+      },
+      "shows": "stopped"
+    },
+    {
+      "payload": {
+        "conversation_id": "cursor-1",
+        "generation_id": "g1",
+        "hook_event_name": "stop",
+        "status": "completed",
+        "loop_count": 0
+      },
+      "shows": "done"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "react-fun-kind-conformance-edit",
+  "fn": "react",
+  "args": {
+    "event": {
+      "kind": "edit"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["pencil2"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["pencil2"],
+    "remove": []
+  }
+}

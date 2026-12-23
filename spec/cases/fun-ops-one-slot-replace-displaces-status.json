@@ -1,0 +1,14 @@
+{
+  "name": "fun-ops-one-slot-replace-displaces-status",
+  "fn": "funOps",
+  "args": {
+    "pick": "tada",
+    "current": ["like"],
+    "surface": "imessage"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["tada"],
+    "remove": ["like"]
+  }
+}

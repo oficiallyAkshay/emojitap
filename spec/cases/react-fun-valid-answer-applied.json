@@ -1,0 +1,22 @@
+{
+  "name": "react-fun-valid-answer-applied",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "shipping the final build"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["package", "tada"]
+    }
+  },
+  "decider": {
+    "answer": "package"
+  },
+  "expect": {
+    "add": ["package"],
+    "remove": []
+  }
+}

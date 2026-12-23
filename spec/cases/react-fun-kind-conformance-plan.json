@@ -1,0 +1,20 @@
+{
+  "name": "react-fun-kind-conformance-plan",
+  "fn": "react",
+  "args": {
+    "event": {
+      "kind": "plan"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["clipboard"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["clipboard"],
+    "remove": []
+  }
+}

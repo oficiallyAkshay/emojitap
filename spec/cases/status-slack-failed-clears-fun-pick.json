@@ -1,0 +1,14 @@
+{
+  "name": "status-slack-failed-clears-fun-pick",
+  "fn": "statusOps",
+  "args": {
+    "state": "failed",
+    "current": ["inbox_tray", "sparkles"],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["warning"],
+    "remove": ["inbox_tray", "sparkles"]
+  }
+}

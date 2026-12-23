@@ -1,0 +1,14 @@
+{
+  "name": "status-telegram-done",
+  "fn": "statusOps",
+  "args": {
+    "state": "done",
+    "current": [],
+    "surface": "telegram"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["tada"],
+    "remove": []
+  }
+}

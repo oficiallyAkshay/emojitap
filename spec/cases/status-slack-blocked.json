@@ -1,0 +1,14 @@
+{
+  "name": "status-slack-blocked",
+  "fn": "statusOps",
+  "args": {
+    "state": "blocked",
+    "current": [],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["octagonal_sign"],
+    "remove": []
+  }
+}

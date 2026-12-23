@@ -1,0 +1,19 @@
+{
+  "name": "emojitap-mod",
+  "version": "0.1.0",
+  "description": "Puts each step's emoji on Claude Code's thinking line: 🔍 Searching…, 💻 Running sleep…",
+  "author": {
+    "name": "oficiallyAkshay"
+  },
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "deciderKey": {
+      "type": "string",
+      "title": "Decider API key",
+      "description": "Your TypeSafe API key. When set, each step's emoji comes from the decider on every surface, the desktop app included; empty keeps the keywords emoji.",
+      "sensitive": true,
+      "default": ""
+    }
+  }
+}

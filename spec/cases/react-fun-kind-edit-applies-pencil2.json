@@ -1,0 +1,23 @@
+{
+  "name": "react-fun-kind-edit-applies-pencil2",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "editing the config file",
+      "kind": "edit"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["pencil2"]
+    }
+  },
+  "decider": {
+    "answer": "pencil2"
+  },
+  "expect": {
+    "add": ["pencil2"],
+    "remove": []
+  }
+}

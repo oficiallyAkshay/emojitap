@@ -1,0 +1,32 @@
+#!/bin/sh
+# Launcher for the emojitap Claude Code plugin's hook commands. Looks for the built CLI
+# first bundled inside this plugin (./dist/hook/cli.js, copied there by `npm run build`),
+# then at the monorepo's own root dist/ (for running the plugin in place from inside this
+# checkout). Falls back to a single systemMessage when neither Node nor a build is
+# available, and only on the two events a missing-Node warning is worth showing.
+set -eu
+
+# -P resolves a plugin folder reached through a symlink (a dotfiles-managed ~/.claude).
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+bundled_cli="$script_dir/../dist/hook/cli.js"
+repo_root_cli="$script_dir/../../../dist/hook/cli.js"
+
+cli=""
+if [ -f "$bundled_cli" ]; then
+  cli="$bundled_cli"
+elif [ -f "$repo_root_cli" ]; then
+  cli="$repo_root_cli"
+fi
+
+if [ -n "$cli" ] && command -v node >/dev/null 2>&1; then
+  exec node "$cli" "$@"
+fi
+
+input=$(cat)
+case "$input" in
+  *'"hook_event_name":"SessionStart"'* | *'"hook_event_name": "SessionStart"'* | \
+  *'"hook_event_name":"UserPromptSubmit"'* | *'"hook_event_name": "UserPromptSubmit"'*)
+    printf '%s' '{"systemMessage":"emojitap needs Node 22+"}'
+    ;;
+esac
+exit 0

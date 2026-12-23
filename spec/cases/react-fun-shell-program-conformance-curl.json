@@ -1,0 +1,20 @@
+{
+  "name": "react-fun-shell-program-conformance-curl",
+  "fn": "react",
+  "args": {
+    "event": {
+      "kind": "shell:curl"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["globe_with_meridians"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["globe_with_meridians"],
+    "remove": []
+  }
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>emojitap</title>
+<meta name="description" content="Reads any text you give it, a log line, a PR title, a long message, a tool call, and picks the one emoji that says it at a glance. This page runs the real picker in your tab.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Any context in. One emoji out. Instantly.">
+<meta property="og:description" content="Reads any text you give it, a log line, a PR title, a long message, a tool call, and picks the one emoji that says it at a glance.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Any context in. One emoji out. Instantly.">
+<meta name="twitter:description" content="Reads any text you give it, a log line, a PR title, a long message, a tool call, and picks the one emoji that says it at a glance.">
+<meta name="theme-color" content="#ece6d8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctitle%3Eemojitap%3C/title%3E%3Crect x='6' y='6' width='52' height='52' rx='18' fill='%23b3792a'/%3E%3Cpath d='M16 29q5-7 10 0M38 29q5-7 10 0' fill='none' stroke='%231d1a16' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="family/family.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="no-js">
+<a class="skip" href="#in">Skip to the picker</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="head">
+  <a class="wm" data-wordmark href="#top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="18" fill="#b3792a"/><path d="M16 29q5-7 10 0M38 29q5-7 10 0" fill="none" stroke="#1d1a16" stroke-width="4" stroke-linecap="round"/></svg>emojitap</a>
+  <nav aria-label="Sections">
+    <a href="#proof">Proof</a>
+    <a href="#process">Process</a>
+    <a href="#where">Where</a>
+    <a href="#works">Works with</a>
+    <a class="repo-btn" data-repo-link hidden href="https://github.com/oficiallyAkshay/emojitap">Repository</a>
+  </nav>
+</header>
+<main id="top">
+
+<!-- 01 PICKER -->
+<section class="hero" aria-labelledby="stand">
+  <h1 id="stand" class="stand"><span>Any context in.</span> <span>One emoji out.</span> <span>Instantly.</span></h1>
+  <p class="demo-off" role="status"><span>The demo could not load.</span> <a href="">Reload the page</a></p>
+  <div class="picker" data-demo id="try" role="group" aria-labelledby="try-h">
+    <div class="p-in">
+      <h2 id="try-h" class="try-h">Give it anything</h2>
+      <label class="sr-only" for="in">Text to read</label>
+      <textarea id="in" rows="3" spellcheck="false"></textarea>
+      <div class="chips" id="samples" role="group" aria-label="Samples"></div>
+    </div>
+    <div class="p-out" id="result">
+      <span class="p-tag">one emoji</span>
+      <div class="p-glyph"><div id="slot" aria-hidden="true"></div></div>
+      <p class="p-meta" id="meter"><span id="m-name">waiting</span><span id="m-pick"></span></p>
+    </div>
+  </div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+</section>
+
+<!-- 02 PROOF: the race and the glyph column are one beat -->
+<section class="proof" id="proof" aria-labelledby="proof-h">
+  <h2 id="proof-h" class="h2">Annotate every step.</h2>
+  <p class="demo-off"><span>The demo could not load.</span> <a href="">Reload the page</a></p>
+  <div class="duel" data-demo role="group" aria-label="The same eleven steps, annotated two ways">
+    <div class="d-head">
+      <div class="d-go"><button type="button" class="btn ghost" id="race-go" aria-label="Replay the race">Replay</button></div>
+      <div class="d-col a"><span class="d-t">This page's picker</span><b class="clock" id="clk-a">0.0 ms</b><b class="cost" id="cost-a">$0.0000</b></div>
+      <div class="d-col b"><span class="d-t">Large-model call</span><span class="d-est">estimated at a public price</span><b class="clock" id="clk-b">0.0 s</b><b class="cost" id="cost-b">$0.0000</b></div>
+    </div>
+    <ol class="d-rows" id="drows" aria-label="Agent steps with the emoji picked for each"></ol>
+  </div>
+</section>
+
+<!-- 03 PROCESS: three loops -->
+<section class="process" id="process" aria-labelledby="proc-h">
+  <h2 id="proc-h" class="h2">Buckets, shortlist, pick.</h2>
+  <p class="demo-off"><span>The demo could not load.</span> <a href="">Reload the page</a></p>
+  <div class="lp-try" data-demo><span class="lp-try-l">Try an input</span><div class="chips" id="lp-samples" role="group" aria-label="Example inputs"></div><button type="button" class="btn ghost" id="lp-replay">Replay</button></div>
+  <div class="loops" id="loops" data-demo>
+    <article class="loop row" id="lp-a">
+      <button type="button" class="lp-head" id="lh-a"><b class="lp-n">A</b><span class="lp-t">Buckets</span><span class="lp-s" id="ln-a"></span><span class="lp-c empty" id="lc-a"></span><span class="sr-only">, replay from this stage</span></button>
+      <div class="lp-body bks" id="lb-a"></div>
+    </article>
+    <article class="loop row" id="lp-b">
+      <button type="button" class="lp-head" id="lh-b"><b class="lp-n">B</b><span class="lp-t">Shortlist</span><span class="lp-s" id="ln-b"></span><span class="lp-c empty" id="lc-b"></span><span class="sr-only">, replay from this stage</span></button>
+      <div class="lp-body tls" id="lb-b"></div>
+    </article>
+    <article class="loop row" id="lp-c">
+      <button type="button" class="lp-head" id="lh-c"><b class="lp-n">C</b><span class="lp-t">The pick</span><span class="lp-s" id="ln-c"></span><span class="lp-c empty" id="lc-c"></span><span class="sr-only">, replay from this stage</span></button>
+      <div class="lp-body" id="lb-c"></div>
+    </article>
+    <div class="sumrow" id="lp-d">
+      <div class="sum wait" id="d-fast"><p class="sum-t"><b class="lp-n sm">D</b>Fast model <i>example</i></p><dl><div><dt>time</dt><dd id="d-fast-ms">-</dd></div><div><dt>cost</dt><dd id="d-fast-usd">-</dd></div><div><dt>model calls</dt><dd id="d-fast-calls">-</dd></div></dl></div>
+      <div class="sum wait" id="d-kw"><p class="sum-t"><b class="lp-n sm">D</b>Keyword decider <i>measured here</i></p><dl><div><dt>time</dt><dd id="d-kw-ms">-</dd></div><div><dt>cost</dt><dd id="d-kw-usd">-</dd></div><div><dt>model calls</dt><dd id="d-kw-calls">-</dd></div></dl></div>
+    </div>
+  </div>
+  <p class="sr-only" id="m-sr"></p>
+</section>
+
+<!-- 04 WHERE -->
+<section class="where" id="where" aria-labelledby="where-h">
+  <div class="where-h"><h2 id="where-h" class="h2">Where it lands.</h2></div>
+  <p class="demo-off"><span>The demo could not load.</span> <a href="">Reload the page</a></p>
+  <div class="mocks" data-demo>
+    <article class="mock" aria-labelledby="mk-slack">
+      <h3 id="mk-slack">Slack</h3>
+      <div class="sl-win" aria-hidden="true">
+        <div class="sl-side"><b class="sl-ws">Acme</b><p class="sl-h">Channels</p><ul><li># general</li><li class="on"># eng-releases</li><li># design</li></ul></div>
+        <div class="sl-main">
+          <div class="sl-chan"><b># eng-releases</b><span class="sl-mem"><i></i><i></i><i></i> 412</span></div>
+          <div class="sl-list">
+            <div class="sl-msg"><div class="sl-av">B</div><div class="sl-bd"><p class="sl-n"><b>build-bot</b><span class="app">APP</span><i>10:41 AM</i></p><p class="sl-t">Deploy of the docs site, requested by you.</p>
+              <div class="sl-rx" id="sl-rx"></div><p class="sl-thread"><span class="sl-tav"></span>3 replies <i>Last reply today</i></p></div></div>
+          </div>
+          <div class="sl-comp">Message #eng-releases</div>
+        </div>
+      </div>
+    </article>
+    <article class="mock" aria-labelledby="mk-term">
+      <h3 id="mk-term">Claude Code</h3>
+      <div class="cc-win" aria-hidden="true">
+        <div class="tt-bar"><span class="tt-dots"></span><span class="tt-title" id="tt-title"></span></div>
+        <div class="cc-body">
+          <div class="cc-banner"><p><span>✻</span> Welcome to <b>Claude Code</b>!</p><p class="m">/help for help, /status for your current setup</p><p class="m">cwd: ~/checkout-tests</p></div>
+          <p class="cc-u"><span>&gt;</span> fix the flaky checkout test</p>
+          <div class="cc-live" id="cc-live"></div>
+        </div>
+        <div class="cc-prompt"><span>&gt;</span><i class="cc-caret"></i></div>
+        <p class="cc-hint">? for shortcuts</p>
+        <div class="tt-status" id="tt-status"></div>
+      </div>
+    </article>
+    <article class="mock" aria-labelledby="mk-desk">
+      <h3 id="mk-desk">Claude Desktop</h3>
+      <div class="dk-win" aria-hidden="true">
+        <div class="dk-title"><span class="tt-dots"></span></div>
+        <div class="dk-body">
+          <div class="dk-side"><b class="dk-new">New chat</b><p class="dk-sh">Recents</p><ul><li class="sel">Fix the flaky checkout test</li><li>Review the export PR</li><li>Last week's incidents</li><li>Plan the release</li></ul></div>
+          <div class="dk-main">
+            <div class="dk-chat"><div class="dk-u">Fix the flaky checkout test</div><div class="dk-a"><div class="dk-live" id="dk-live"></div></div></div>
+            <div class="dk-comp"><span>Reply to Claude</span><i>&uarr;</i></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 05 WORKS WITH -->
+<section class="works" id="works" aria-labelledby="works-h">
+  <h2 id="works-h" class="h3x">Works with</h2>
+  <p class="fine">Keyword mode needs nothing; the fast model needs a Jev or OpenAI-compatible key.</p>
+  <div class="band">
+  <div class="lgrp"><h3>Method</h3><ul><li class="chipl"><span class="lm" style="--m:url(vendor/marks/keywords.svg)" role="img" aria-label="Keywords"></span>Keywords</li><li class="chipl"><span class="lm" style="--m:url(vendor/marks/jev.svg)" role="img" aria-label="Jev"></span>Jev</li><li class="chipl"><span class="lm" style="--m:url(vendor/simple-icons/openai.svg)" role="img" aria-label="OpenAI-compatible"></span>OpenAI-compatible</li></ul></div>
+  <div class="lgrp"><h3>Apps</h3><ul><li class="chipl"><span class="lm" style="--m:url(vendor/simple-icons/claude.svg)" role="img" aria-label="Claude Code"></span>Claude Code</li><li class="chipl"><span class="lm" style="--m:url(vendor/simple-icons/claude.svg)" role="img" aria-label="Claude Desktop"></span>Claude Desktop</li><li class="chipl"><span class="lm" style="--m:url(vendor/simple-icons/slack.svg)" role="img" aria-label="Slack"></span>Slack</li><li class="chipl"><span class="lm" style="--m:url(vendor/marks/terminal.svg)" role="img" aria-label="Terminal"></span>Terminal</li><li class="chipl"><span class="lm" style="--m:url(vendor/marks/grok.svg)" role="img" aria-label="Grok Build"></span>Grok Build</li><li class="chipl"><span class="lm" style="--m:url(vendor/simple-icons/githubcopilot.svg)" role="img" aria-label="Copilot CLI"></span>Copilot CLI</li><li class="chipl"><span class="lm" style="--m:url(vendor/simple-icons/cursor.svg)" role="img" aria-label="Cursor CLI"></span>Cursor CLI</li><li class="chipl"><span class="lm" style="--m:url(vendor/marks/amp.svg)" role="img" aria-label="Amp"></span>Amp</li><li class="chipl"><span class="lm" style="--m:url(vendor/simple-icons/opencode.svg)" role="img" aria-label="OpenCode"></span>OpenCode</li></ul></div>
+  <div class="lgrp"><h3>Coming soon</h3><ul><li class="chipl"><span class="lm" style="--m:url(vendor/simple-icons/imessage.svg)" role="img" aria-label="iMessage"></span>iMessage</li><li class="chipl"><span class="lm" style="--m:url(vendor/simple-icons/telegram.svg)" role="img" aria-label="Telegram"></span>Telegram</li></ul></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <a class="wm" data-wordmark href="#top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="18" fill="#b3792a"/><path d="M16 29q5-7 10 0M38 29q5-7 10 0" fill="none" stroke="#1d1a16" stroke-width="4" stroke-linecap="round"/></svg>emojitap</a>
+  <p class="f-os"><b>Open source</b> &middot; <span data-license>MIT</span></p>
+  <nav class="f-links" data-repo-link hidden aria-label="Project"><a href="https://github.com/oficiallyAkshay/emojitap"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3L1.5 8 5 13M11 3l3.5 5L11 13"/></svg>GitHub</a><a href="https://github.com/oficiallyAkshay/emojitap/issues">Issues</a><a href="https://github.com/oficiallyAkshay/emojitap/blob/main/LICENSE"><span data-license>MIT</span> licence</a></nav>
+  <div class="ffb" data-footfall data-repo="oficiallyAkshay/emojitap" data-name="emojitap"></div>
+</footer>
+
+<script src="vendor/gsap-3.15.0.min.js" defer></script>
+<script src="vendor/lenis-1.3.17.min.js" defer></script>
+<script type="module" src="site.js"></script>
+<script src="family/family.js"></script>
+</body>
+</html>

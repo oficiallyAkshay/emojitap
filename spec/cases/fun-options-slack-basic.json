@@ -1,0 +1,20 @@
+{
+  "name": "fun-options-slack-basic",
+  "fn": "funOptions",
+  "args": {
+    "surface": "slack",
+    "vocab": [
+      "tada",
+      "rocket",
+      "pencil2",
+      "computer",
+      "package",
+      "thinking_face",
+      "+1",
+      "runner",
+      "inbox_tray"
+    ]
+  },
+  "decider": null,
+  "expect": ["tada", "rocket", "pencil2", "computer", "package", "thinking_face", "+1"]
+}

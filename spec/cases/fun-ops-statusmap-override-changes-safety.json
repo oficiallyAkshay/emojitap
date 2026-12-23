@@ -1,0 +1,19 @@
+{
+  "name": "fun-ops-statusmap-override-changes-safety",
+  "fn": "funOps",
+  "args": {
+    "pick": "tada",
+    "current": ["tada"],
+    "surface": "slack",
+    "opts": {
+      "statusMap": {
+        "blocked": "tada"
+      }
+    }
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

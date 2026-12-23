@@ -1,0 +1,20 @@
+{
+  "name": "react-fun-shell-program-conformance-cat",
+  "fn": "react",
+  "args": {
+    "event": {
+      "kind": "shell:cat"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["book"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["book"],
+    "remove": []
+  }
+}

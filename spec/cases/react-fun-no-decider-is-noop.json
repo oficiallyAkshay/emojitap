@@ -1,0 +1,19 @@
+{
+  "name": "react-fun-no-decider-is-noop",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "doing stuff"
+    },
+    "current": ["tada"],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun"
+    }
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

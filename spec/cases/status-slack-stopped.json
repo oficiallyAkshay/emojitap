@@ -1,0 +1,14 @@
+{
+  "name": "status-slack-stopped",
+  "fn": "statusOps",
+  "args": {
+    "state": "stopped",
+    "current": [],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["black_square_for_stop"],
+    "remove": []
+  }
+}

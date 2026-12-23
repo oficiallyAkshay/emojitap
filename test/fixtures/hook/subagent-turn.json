@@ -1,0 +1,181 @@
+{
+  "source": "Claude Code 2.1.280, claude -p with two background general-purpose subagents, each running sleep 2 then reading /etc/hosts; captured 2026-10-11 with a throwaway hook that logged every payload. Paths, prompts and replies removed.",
+  "events": [
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "SessionStart"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "UserPromptSubmit"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Agent",
+      "tool_input": {
+        "description": "Sleep and read hosts file (1)",
+        "subagent_type": "general-purpose"
+      },
+      "tool_use_id": "toolu_01KrHnieaZQXvstyDu2H89qh"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "SubagentStart",
+      "agent_id": "a31c16da6d34229c5",
+      "agent_type": "general-purpose"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "PostToolUse",
+      "tool_name": "Agent",
+      "tool_input": {
+        "description": "Sleep and read hosts file (1)",
+        "subagent_type": "general-purpose"
+      },
+      "tool_use_id": "toolu_01KrHnieaZQXvstyDu2H89qh"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Agent",
+      "tool_input": {
+        "description": "Sleep and read hosts file (2)",
+        "subagent_type": "general-purpose"
+      },
+      "tool_use_id": "toolu_018KxiCnd5c3dPCMjRp6U2i6"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "SubagentStart",
+      "agent_id": "a4808e29e4113e4f9",
+      "agent_type": "general-purpose"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "PostToolUse",
+      "tool_name": "Agent",
+      "tool_input": {
+        "description": "Sleep and read hosts file (2)",
+        "subagent_type": "general-purpose"
+      },
+      "tool_use_id": "toolu_018KxiCnd5c3dPCMjRp6U2i6"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "PreToolUse",
+      "agent_id": "a31c16da6d34229c5",
+      "agent_type": "general-purpose",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "sleep 2"
+      },
+      "tool_use_id": "toolu_01B8MukHob2sN1xNxFMMMKr2"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "PreToolUse",
+      "agent_id": "a4808e29e4113e4f9",
+      "agent_type": "general-purpose",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "sleep 2"
+      },
+      "tool_use_id": "toolu_011HC9XrJQMSxxEnYweMkuy4"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "Stop"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "PostToolUse",
+      "agent_id": "a31c16da6d34229c5",
+      "agent_type": "general-purpose",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "sleep 2"
+      },
+      "tool_use_id": "toolu_01B8MukHob2sN1xNxFMMMKr2"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "PostToolUse",
+      "agent_id": "a4808e29e4113e4f9",
+      "agent_type": "general-purpose",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "sleep 2"
+      },
+      "tool_use_id": "toolu_011HC9XrJQMSxxEnYweMkuy4"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "PreToolUse",
+      "agent_id": "a4808e29e4113e4f9",
+      "agent_type": "general-purpose",
+      "tool_name": "Read",
+      "tool_input": {
+        "file_path": "/etc/hosts"
+      },
+      "tool_use_id": "toolu_01QLa7MvSSehgKXZFfW7BTqz"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "PreToolUse",
+      "agent_id": "a31c16da6d34229c5",
+      "agent_type": "general-purpose",
+      "tool_name": "Read",
+      "tool_input": {
+        "file_path": "/etc/hosts"
+      },
+      "tool_use_id": "toolu_012Fd3rEh5XvDUDinx6KKCtt"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "PostToolUse",
+      "agent_id": "a4808e29e4113e4f9",
+      "agent_type": "general-purpose",
+      "tool_name": "Read",
+      "tool_input": {
+        "file_path": "/etc/hosts"
+      },
+      "tool_use_id": "toolu_01QLa7MvSSehgKXZFfW7BTqz"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "PostToolUse",
+      "agent_id": "a31c16da6d34229c5",
+      "agent_type": "general-purpose",
+      "tool_name": "Read",
+      "tool_input": {
+        "file_path": "/etc/hosts"
+      },
+      "tool_use_id": "toolu_012Fd3rEh5XvDUDinx6KKCtt"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "SubagentStop",
+      "agent_id": "a4808e29e4113e4f9",
+      "agent_type": "general-purpose"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "SubagentStop",
+      "agent_id": "a31c16da6d34229c5",
+      "agent_type": "general-purpose"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "UserPromptSubmit"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "UserPromptSubmit"
+    },
+    {
+      "session_id": "subagent-capture",
+      "hook_event_name": "Stop"
+    }
+  ]
+}

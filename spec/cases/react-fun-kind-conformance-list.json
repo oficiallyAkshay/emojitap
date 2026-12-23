@@ -1,0 +1,20 @@
+{
+  "name": "react-fun-kind-conformance-list",
+  "fn": "react",
+  "args": {
+    "event": {
+      "kind": "list"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["open_file_folder"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["open_file_folder"],
+    "remove": []
+  }
+}

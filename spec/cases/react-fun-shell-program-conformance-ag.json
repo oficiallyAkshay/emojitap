@@ -1,0 +1,20 @@
+{
+  "name": "react-fun-shell-program-conformance-ag",
+  "fn": "react",
+  "args": {
+    "event": {
+      "kind": "shell:ag"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["mag"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["mag"],
+    "remove": []
+  }
+}

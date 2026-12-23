@@ -1,0 +1,14 @@
+{
+  "name": "fun-ops-two-slot-replace-bucket-only",
+  "fn": "funOps",
+  "args": {
+    "pick": "rocket",
+    "current": ["runner", "tada"],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["rocket"],
+    "remove": ["tada"]
+  }
+}

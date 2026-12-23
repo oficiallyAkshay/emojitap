@@ -1,0 +1,49 @@
+import { funOptions } from "../core.js";
+import { keywords } from "../deciders/keywords.js";
+import { loadGlyphs, loadVocabNames } from "./data.js";
+import { isIgnoredTool, kindLabel, redactStep } from "./redact.js";
+import { TERMINAL_SURFACE } from "./status.js";
+/**
+ * The key a model pick is reused under for the session: the step's kind and redacted
+ * detail ("read ts"), so 40 agents reading .ts files cost one model call.
+ */
+export function pickKey(toolName, toolInput) {
+    const step = toolName ? redactStep(toolName, toolInput) : { kind: "think", detail: "step" };
+    return `${step.kind} ${step.detail}`;
+}
+/**
+ * Runs a decider against one tool step and resolves the pick to queue, or undefined
+ * when the decider answers "keep". Shared by the synchronous PostToolUse fast path, the
+ * async `pick` command and every other agent's hook so all resolve a step's emoji the
+ * same way.
+ */
+export async function decidePick(decider, toolName, toolInput, hasPriorPick, dataDir) {
+    // A tool that only loads other tools (ToolSearch) is never the step a reply is about;
+    // deciding and queuing a pick for it would jump the queue ahead of the real tool's pick
+    // (confirmed live, 2026-10-11 — see IGNORED_TOOLS in redact.ts).
+    if (toolName && isIgnoredTool(toolName))
+        return undefined;
+    const step = toolName ? redactStep(toolName, toolInput) : { tool: "step", detail: "step", kind: "think" };
+    const vocab = await loadVocabNames(dataDir);
+    const baseOptions = funOptions(TERMINAL_SURFACE, vocab);
+    const options = hasPriorPick ? [...baseOptions, "keep"] : baseOptions;
+    const result = await decider.decide({
+        question: "Pick one emoji for this coding step.",
+        options,
+        context: `${step.tool} ${step.detail}`.trim(),
+        kind: step.kind,
+        deadlineMs: decider.defaultDeadlineMs,
+    });
+    if (result.answer === "keep")
+        return undefined;
+    const glyphMap = await loadGlyphs(dataDir);
+    const glyph = glyphMap[result.answer];
+    if (!glyph)
+        return undefined;
+    return { name: result.answer, glyph, label: kindLabel(step) };
+}
+// Computes the kind-based placeholder a step-start event shows immediately, before any
+// configured model decider has had a chance to answer: the same zero-deadline, no-network
+// keywords decider runHook's PostToolUse fast path already uses for the default case, run
+// here unconditionally so a step always has *something* to show the instant it starts.
+export const placeholderDecider = keywords({ keywords: {} });

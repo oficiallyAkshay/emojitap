@@ -1,0 +1,14 @@
+{
+  "name": "status-telegram-running",
+  "fn": "statusOps",
+  "args": {
+    "state": "running",
+    "current": [],
+    "surface": "telegram"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["eyes"],
+    "remove": []
+  }
+}

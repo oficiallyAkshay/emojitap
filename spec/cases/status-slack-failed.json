@@ -1,0 +1,14 @@
+{
+  "name": "status-slack-failed",
+  "fn": "statusOps",
+  "args": {
+    "state": "failed",
+    "current": [],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["warning"],
+    "remove": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "model": "decider-model",
+  "answers": {
+    "pick": {
+      "type": "choice",
+      "choice": "objects",
+      "confidence": 0.81,
+      "probabilities": { "travel-places": 0.07, "objects": 0.81, "activities": 0.12 }
+    }
+  },
+  "usage": { "input_tokens": 120, "output_tokens": 14 }
+}

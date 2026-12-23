@@ -1,0 +1,14 @@
+{
+  "name": "status-imessage-done",
+  "fn": "statusOps",
+  "args": {
+    "state": "done",
+    "current": [],
+    "surface": "imessage"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["love"],
+    "remove": []
+  }
+}

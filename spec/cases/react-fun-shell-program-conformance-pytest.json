@@ -1,0 +1,20 @@
+{
+  "name": "react-fun-shell-program-conformance-pytest",
+  "fn": "react",
+  "args": {
+    "event": {
+      "kind": "shell:pytest"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["test_tube"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["test_tube"],
+    "remove": []
+  }
+}

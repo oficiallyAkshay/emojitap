@@ -1,0 +1,14 @@
+{
+  "name": "fun-ops-pick-is-status-emoji-becomes-null",
+  "fn": "funOps",
+  "args": {
+    "pick": "runner",
+    "current": ["runner"],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

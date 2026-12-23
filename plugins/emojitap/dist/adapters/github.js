@@ -1,0 +1,118 @@
+// GitHub's reaction content values: https://docs.github.com/rest/reactions/reactions
+export const GITHUB_REACTION_CONTENTS = [
+    "+1",
+    "-1",
+    "laugh",
+    "confused",
+    "heart",
+    "hooray",
+    "rocket",
+    "eyes",
+];
+const BASE_URL = "https://api.github.com";
+// https://docs.github.com/rest/about-the-rest-api/api-versions
+const API_VERSION = "2022-11-28";
+// GitHub's documented maximum page size for list endpoints.
+const PER_PAGE = 100;
+function reactionsPath(target) {
+    if ("issue" in target)
+        return `/repos/${target.owner}/${target.repo}/issues/${target.issue}/reactions`;
+    return `/repos/${target.owner}/${target.repo}/issues/comments/${target.comment}/reactions`;
+}
+function parseNextLink(linkHeader) {
+    if (!linkHeader)
+        return null;
+    for (const part of linkHeader.split(",")) {
+        const match = part.match(/<([^>]+)>;\s*rel="next"/);
+        if (match)
+            return match[1];
+    }
+    return null;
+}
+// https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api
+async function isRateLimited(res) {
+    if (res.headers.get("x-ratelimit-remaining") === "0" || res.headers.has("retry-after"))
+        return true;
+    const text = await res.text().catch(() => "");
+    return /rate limit/i.test(text);
+}
+export function github({ token, login, fetch: fetchFn = fetch }) {
+    let botLogin = login ?? null;
+    const headers = () => ({
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": API_VERSION,
+    });
+    // GET /user needs no scope beyond the token's own identity. Inside GitHub Actions the
+    // built-in GITHUB_TOKEN gets a 403 there, so fall back to its known login, but only when
+    // the token is that Actions token. Any other 403 (an App token, a fine-grained token) is
+    // an error that names the login option, and a rate-limit 403 is a plain error. Nothing is
+    // cached on an error, so the next call asks again.
+    async function resolveLogin() {
+        if (botLogin)
+            return botLogin;
+        const res = await fetchFn(`${BASE_URL}/user`, { headers: headers() });
+        if (res.status === 403 && !(await isRateLimited(res))) {
+            if (process.env.GITHUB_ACTIONS === "true" && token === process.env.GITHUB_TOKEN) {
+                botLogin = "github-actions[bot]";
+                return botLogin;
+            }
+            throw new Error('github resolve login failed: 403; GET /user refuses this token (a GitHub App or fine-grained token), so pass the login option, for example github({ token, login: "<app-slug>[bot]" })');
+        }
+        if (!res.ok)
+            throw new Error(`github resolve login failed: ${res.status}`);
+        const body = (await res.json());
+        botLogin = body.login;
+        return botLogin;
+    }
+    async function listReactions(target, content) {
+        const query = new URLSearchParams({ per_page: String(PER_PAGE) });
+        if (content)
+            query.set("content", content);
+        let url = `${BASE_URL}${reactionsPath(target)}?${query}`;
+        const all = [];
+        while (url) {
+            const res = await fetchFn(url, { headers: headers() });
+            if (!res.ok)
+                throw new Error(`github list reactions failed: ${res.status}`);
+            all.push(...(await res.json()));
+            url = parseNextLink(res.headers.get("link"));
+        }
+        return all;
+    }
+    return {
+        async read(target) {
+            const login = await resolveLogin();
+            const reactions = await listReactions(target);
+            return reactions.filter((r) => r.user.login === login).map((r) => r.content);
+        },
+        async apply(ops, target) {
+            for (const content of [...ops.add, ...ops.remove]) {
+                if (!GITHUB_REACTION_CONTENTS.includes(content)) {
+                    throw new Error(`github adapter: "${content}" is not a GitHub reaction content`);
+                }
+            }
+            const path = reactionsPath(target);
+            for (const content of ops.add) {
+                const res = await fetchFn(`${BASE_URL}${path}`, {
+                    method: "POST",
+                    headers: { ...headers(), "Content-Type": "application/json" },
+                    body: JSON.stringify({ content }),
+                });
+                if (!res.ok)
+                    throw new Error(`github add reaction failed: ${res.status}`);
+            }
+            if (ops.remove.length > 0) {
+                const login = await resolveLogin();
+                for (const content of ops.remove) {
+                    const reactions = await listReactions(target, content);
+                    for (const r of reactions.filter((reaction) => reaction.user.login === login)) {
+                        const res = await fetchFn(`${BASE_URL}${path}/${r.id}`, { method: "DELETE", headers: headers() });
+                        if (!res.ok)
+                            throw new Error(`github remove reaction failed: ${res.status}`);
+                    }
+                }
+            }
+        },
+    };
+}

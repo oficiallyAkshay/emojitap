@@ -1,0 +1,14 @@
+{
+  "name": "status-slack-waiting_on_you",
+  "fn": "statusOps",
+  "args": {
+    "state": "waiting_on_you",
+    "current": [],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["raised_hand"],
+    "remove": []
+  }
+}

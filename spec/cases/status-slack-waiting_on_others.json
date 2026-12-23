@@ -1,0 +1,14 @@
+{
+  "name": "status-slack-waiting_on_others",
+  "fn": "statusOps",
+  "args": {
+    "state": "waiting_on_others",
+    "current": [],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["hourglass_flowing_sand"],
+    "remove": []
+  }
+}

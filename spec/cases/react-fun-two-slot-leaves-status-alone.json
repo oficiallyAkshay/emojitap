@@ -1,0 +1,22 @@
+{
+  "name": "react-fun-two-slot-leaves-status-alone",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "x"
+    },
+    "current": ["runner"],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["tada"]
+    }
+  },
+  "decider": {
+    "answer": "tada"
+  },
+  "expect": {
+    "add": ["tada"],
+    "remove": []
+  }
+}

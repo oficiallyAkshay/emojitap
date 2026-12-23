@@ -1,0 +1,14 @@
+{
+  "name": "status-github-waiting_on_others",
+  "fn": "statusOps",
+  "args": {
+    "state": "waiting_on_others",
+    "current": [],
+    "surface": "github"
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

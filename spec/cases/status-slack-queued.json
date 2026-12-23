@@ -1,0 +1,14 @@
+{
+  "name": "status-slack-queued",
+  "fn": "statusOps",
+  "args": {
+    "state": "queued",
+    "current": [],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["inbox_tray"],
+    "remove": []
+  }
+}

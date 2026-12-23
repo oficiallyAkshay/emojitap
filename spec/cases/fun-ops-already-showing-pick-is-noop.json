@@ -1,0 +1,14 @@
+{
+  "name": "fun-ops-already-showing-pick-is-noop",
+  "fn": "funOps",
+  "args": {
+    "pick": "tada",
+    "current": ["runner", "tada"],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

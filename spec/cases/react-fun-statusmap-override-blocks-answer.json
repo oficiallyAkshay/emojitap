@@ -1,0 +1,25 @@
+{
+  "name": "react-fun-statusmap-override-blocks-answer",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "x"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["tada"],
+      "statusMap": {
+        "blocked": "tada"
+      }
+    }
+  },
+  "decider": {
+    "answer": "tada"
+  },
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

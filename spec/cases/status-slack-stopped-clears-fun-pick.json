@@ -1,0 +1,14 @@
+{
+  "name": "status-slack-stopped-clears-fun-pick",
+  "fn": "statusOps",
+  "args": {
+    "state": "stopped",
+    "current": ["raised_hand", "rocket"],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["black_square_for_stop"],
+    "remove": ["raised_hand", "rocket"]
+  }
+}

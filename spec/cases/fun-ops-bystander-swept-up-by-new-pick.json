@@ -1,0 +1,14 @@
+{
+  "name": "fun-ops-bystander-swept-up-by-new-pick",
+  "fn": "funOps",
+  "args": {
+    "pick": "rocket",
+    "current": ["ok_hand"],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["rocket"],
+    "remove": ["ok_hand"]
+  }
+}

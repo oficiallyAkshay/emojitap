@@ -1,0 +1,14 @@
+{
+  "name": "status-github-running",
+  "fn": "statusOps",
+  "args": {
+    "state": "running",
+    "current": [],
+    "surface": "github"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["eyes"],
+    "remove": []
+  }
+}

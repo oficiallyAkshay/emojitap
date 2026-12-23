@@ -1,0 +1,29 @@
+{
+  "name": "github",
+  "source": {
+    "description": "GitHub's fixed reaction set (REST API reaction content values)",
+    "fetched": "2026-10-11T16:01:41.954Z"
+  },
+  "accepts": [
+    "+1",
+    "-1",
+    "laugh",
+    "confused",
+    "heart",
+    "hooray",
+    "rocket",
+    "eyes"
+  ],
+  "status": {
+    "queued": null,
+    "running": "eyes",
+    "waiting_on_you": null,
+    "waiting_on_others": null,
+    "blocked": null,
+    "stopped": null,
+    "failed": "confused",
+    "done": "rocket"
+  },
+  "fun": false,
+  "slots": 2
+}

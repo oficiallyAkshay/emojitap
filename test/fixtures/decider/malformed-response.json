@@ -1,0 +1,5 @@
+{
+  "model": "decider-model",
+  "answers": {},
+  "usage": { "input_tokens": 50, "output_tokens": 0 }
+}

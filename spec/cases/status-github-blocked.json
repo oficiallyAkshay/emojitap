@@ -1,0 +1,14 @@
+{
+  "name": "status-github-blocked",
+  "fn": "statusOps",
+  "args": {
+    "state": "blocked",
+    "current": [],
+    "surface": "github"
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

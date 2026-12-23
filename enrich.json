@@ -1,0 +1,44 @@
+[
+  {
+    "id": "github-adapter",
+    "summary": "React on GitHub issues, pull requests and comments; the private module reacted on Slack only",
+    "kind": "additive",
+    "test": "test/adapters-github.test.ts"
+  },
+  {
+    "id": "callback-adapter",
+    "summary": "Reach any other surface through one function that takes the add and remove operations",
+    "kind": "additive",
+    "test": "test/adapters-callback.test.ts"
+  },
+  {
+    "id": "keywords-decider",
+    "summary": "Pick the step emoji offline from the step kind and text, with no model call",
+    "kind": "additive",
+    "test": "test/deciders-keywords.test.ts"
+  },
+  {
+    "id": "openai-style-decider",
+    "summary": "Pick the step emoji with any OpenAI-compatible endpoint, not only the private model service",
+    "kind": "additive",
+    "test": "test/deciders-openai-style.test.ts"
+  },
+  {
+    "id": "coding-agent-hook",
+    "summary": "Show the status and step emoji in a coding agent's title, reply prefix and status line (Claude Code, Codex, Gemini, Amp)",
+    "kind": "additive",
+    "test": "test/hook-cli.test.ts"
+  },
+  {
+    "id": "secret-redaction",
+    "summary": "Cut each step to its tool and program name before a decider sees it, so no argument, path or token leaves the machine",
+    "kind": "additive",
+    "test": "test/hook-redact.test.ts"
+  },
+  {
+    "id": "python-port",
+    "summary": "A stdlib-only Python port of the core diff engine and the deciders",
+    "kind": "additive",
+    "test": "tests/test_core.py"
+  }
+]

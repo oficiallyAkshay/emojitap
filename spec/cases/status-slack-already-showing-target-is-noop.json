@@ -1,0 +1,14 @@
+{
+  "name": "status-slack-already-showing-target-is-noop",
+  "fn": "statusOps",
+  "args": {
+    "state": "running",
+    "current": ["runner"],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

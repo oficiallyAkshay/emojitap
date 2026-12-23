@@ -1,0 +1,20 @@
+{
+  "name": "react-fun-shell-program-conformance-pnpm",
+  "fn": "react",
+  "args": {
+    "event": {
+      "kind": "shell:pnpm"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["package"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["package"],
+    "remove": []
+  }
+}

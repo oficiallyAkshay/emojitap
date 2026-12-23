@@ -1,0 +1,14 @@
+{
+  "name": "status-telegram-blocked",
+  "fn": "statusOps",
+  "args": {
+    "state": "blocked",
+    "current": [],
+    "surface": "telegram"
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

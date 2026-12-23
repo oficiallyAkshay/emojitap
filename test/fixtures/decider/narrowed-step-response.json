@@ -1,0 +1,12 @@
+{
+  "model": "decider-model",
+  "answers": {
+    "pick": {
+      "type": "choice",
+      "choice": "rocket",
+      "confidence": 0.74,
+      "probabilities": { "rocket": 0.74, "package": 0.2, "wrench": 0.06 }
+    }
+  },
+  "usage": { "input_tokens": 98, "output_tokens": 11 }
+}

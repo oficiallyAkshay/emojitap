@@ -1,0 +1,9 @@
+{
+  "frozenAt": "2026-10-11T08:35:17.619Z",
+  "description": "sha256 of the eval set, the decider prompt and the vocab this eval was run against.",
+  "sha256": {
+    "set": "4d40b665946890f1e56de827c0585f6acae5c291708e921b7c6c089bd1f4bdf5",
+    "prompt": "e2d8df1a8d91113d3380fe2287f2e94427be10360423520729d545ab207ffad1",
+    "vocab": "7ce07c55adf10f263f74a62a57089a5e8801b14797968c79ca5c35676642718f"
+  }
+}

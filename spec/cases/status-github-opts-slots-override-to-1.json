@@ -1,0 +1,17 @@
+{
+  "name": "status-github-opts-slots-override-to-1",
+  "fn": "statusOps",
+  "args": {
+    "state": "done",
+    "current": ["eyes", "tada"],
+    "surface": "github",
+    "opts": {
+      "slots": 1
+    }
+  },
+  "decider": null,
+  "expect": {
+    "add": ["rocket"],
+    "remove": ["eyes", "tada"]
+  }
+}

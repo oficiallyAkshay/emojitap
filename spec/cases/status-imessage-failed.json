@@ -1,0 +1,14 @@
+{
+  "name": "status-imessage-failed",
+  "fn": "statusOps",
+  "args": {
+    "state": "failed",
+    "current": [],
+    "surface": "imessage"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["dislike"],
+    "remove": []
+  }
+}

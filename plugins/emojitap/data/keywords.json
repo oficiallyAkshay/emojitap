@@ -1,0 +1,8028 @@
+{
+  "count": 1113,
+  "keywords": {
+    "100": [
+      "100",
+      "a+",
+      "agree",
+      "clearly",
+      "definitely",
+      "faithful",
+      "fleek",
+      "full",
+      "hundred",
+      "keep",
+      "perfect",
+      "point",
+      "score",
+      "true",
+      "truth",
+      "yup"
+    ],
+    "8ball": [
+      "8",
+      "8ball",
+      "ball",
+      "billiard",
+      "eight",
+      "game",
+      "pool"
+    ],
+    "abacus": [
+      "calculation",
+      "calculator"
+    ],
+    "accordion": [
+      "box",
+      "concertina",
+      "instrument",
+      "music",
+      "squeeze",
+      "squeezebox"
+    ],
+    "adhesive_bandage": [
+      "adhesive",
+      "bandage"
+    ],
+    "admission_tickets": [
+      "admission",
+      "ticket",
+      "tickets"
+    ],
+    "adult": [
+      "adult"
+    ],
+    "aerial_tramway": [
+      "aerial",
+      "cable",
+      "car",
+      "gondola",
+      "ropeway",
+      "tramway"
+    ],
+    "airplane": [
+      "aeroplane",
+      "fly",
+      "flying",
+      "jet",
+      "plane",
+      "travel"
+    ],
+    "airplane_arriving": [
+      "aeroplane",
+      "airplane",
+      "arrival",
+      "arrivals",
+      "arriving",
+      "landing",
+      "plane"
+    ],
+    "airplane_departure": [
+      "aeroplane",
+      "airplane",
+      "check-in",
+      "departure",
+      "departures",
+      "plane"
+    ],
+    "alembic": [
+      "chemistry",
+      "tool"
+    ],
+    "ambulance": [
+      "emergency",
+      "vehicle"
+    ],
+    "amphora": [
+      "aquarius",
+      "cooking",
+      "drink",
+      "jug",
+      "tool",
+      "weapon",
+      "zodiac"
+    ],
+    "anatomical_heart": [
+      "anatomical",
+      "beat",
+      "cardiology",
+      "heart",
+      "heartbeat",
+      "organ",
+      "pulse",
+      "real",
+      "red"
+    ],
+    "anchor": [
+      "ship",
+      "tool"
+    ],
+    "angel": [
+      "angel",
+      "baby",
+      "church",
+      "face",
+      "fairy",
+      "fairytale",
+      "fantasy",
+      "tale"
+    ],
+    "ant": [
+      "animal",
+      "garden",
+      "insect"
+    ],
+    "apple": [
+      "apple",
+      "diet",
+      "food",
+      "fruit",
+      "health",
+      "red",
+      "ripe"
+    ],
+    "aquarius": [
+      "aquarius",
+      "bearer",
+      "horoscope",
+      "water",
+      "zodiac"
+    ],
+    "aries": [
+      "aries",
+      "horoscope",
+      "ram",
+      "zodiac"
+    ],
+    "arrow_down": [
+      "arrow",
+      "cardinal",
+      "direction",
+      "down",
+      "south"
+    ],
+    "arrow_heading_down": [
+      "arrow",
+      "curving",
+      "down",
+      "right"
+    ],
+    "arrow_heading_up": [
+      "arrow",
+      "curving",
+      "right",
+      "up"
+    ],
+    "arrow_left": [
+      "arrow",
+      "cardinal",
+      "direction",
+      "left",
+      "west"
+    ],
+    "arrow_lower_left": [
+      "arrow",
+      "direction",
+      "down-left",
+      "intercardinal",
+      "southwest"
+    ],
+    "arrow_lower_right": [
+      "arrow",
+      "direction",
+      "down-right",
+      "intercardinal",
+      "southeast"
+    ],
+    "arrow_right": [
+      "arrow",
+      "cardinal",
+      "direction",
+      "east",
+      "right"
+    ],
+    "arrow_right_hook": [
+      "arrow",
+      "curving",
+      "left",
+      "right"
+    ],
+    "arrow_up": [
+      "arrow",
+      "cardinal",
+      "direction",
+      "north",
+      "up"
+    ],
+    "arrow_up_down": [
+      "arrow",
+      "up-down"
+    ],
+    "arrow_upper_left": [
+      "arrow",
+      "direction",
+      "intercardinal",
+      "northwest",
+      "up-left"
+    ],
+    "arrow_upper_right": [
+      "arrow",
+      "direction",
+      "intercardinal",
+      "northeast",
+      "up-right"
+    ],
+    "arrows_clockwise": [
+      "arrow",
+      "arrows",
+      "clockwise",
+      "refresh",
+      "reload",
+      "vertical"
+    ],
+    "art": [
+      "art",
+      "artist",
+      "artsy",
+      "arty",
+      "colorful",
+      "creative",
+      "entertainment",
+      "museum",
+      "painter",
+      "painting",
+      "palette"
+    ],
+    "articulated_lorry": [
+      "articulated",
+      "car",
+      "drive",
+      "lorry",
+      "move",
+      "semi",
+      "truck",
+      "vehicle"
+    ],
+    "artist": [
+      "palette"
+    ],
+    "astronaut": [
+      "rocket",
+      "space"
+    ],
+    "athletic_shoe": [
+      "athletic",
+      "clothes",
+      "clothing",
+      "fast",
+      "kick",
+      "running",
+      "shoe",
+      "shoes",
+      "shopping",
+      "sneaker",
+      "tennis"
+    ],
+    "atm": [
+      "atm",
+      "automated",
+      "bank",
+      "cash",
+      "money",
+      "sign",
+      "teller"
+    ],
+    "atom_symbol": [
+      "atheist",
+      "atom",
+      "symbol"
+    ],
+    "auto_rickshaw": [
+      "auto",
+      "rickshaw",
+      "tuk"
+    ],
+    "avocado": [
+      "food",
+      "fruit"
+    ],
+    "baby": [
+      "babies",
+      "children",
+      "goo",
+      "infant",
+      "newborn",
+      "pregnant",
+      "young"
+    ],
+    "baby_bottle": [
+      "babies",
+      "baby",
+      "birth",
+      "born",
+      "bottle",
+      "drink",
+      "infant",
+      "milk",
+      "newborn"
+    ],
+    "baby_chick": [
+      "animal",
+      "baby",
+      "bird",
+      "chick",
+      "ornithology"
+    ],
+    "baby_symbol": [
+      "baby",
+      "changing",
+      "symbol"
+    ],
+    "back": [
+      "arrow",
+      "back"
+    ],
+    "bacon": [
+      "breakfast",
+      "food",
+      "meat"
+    ],
+    "badger": [
+      "animal",
+      "honey",
+      "pester"
+    ],
+    "badminton_racquet_and_shuttlecock": [
+      "birdie",
+      "game",
+      "racquet",
+      "shuttlecock"
+    ],
+    "bagel": [
+      "bakery",
+      "bread",
+      "breakfast",
+      "schmear"
+    ],
+    "baggage_claim": [
+      "arrived",
+      "baggage",
+      "bags",
+      "case",
+      "checked",
+      "claim",
+      "journey",
+      "packing",
+      "plane",
+      "ready",
+      "travel",
+      "trip"
+    ],
+    "baguette_bread": [
+      "baguette",
+      "bread",
+      "food",
+      "french"
+    ],
+    "bald_person": [
+      "adult",
+      "bald",
+      "person"
+    ],
+    "ballet_shoes": [
+      "ballet",
+      "dance",
+      "shoes"
+    ],
+    "balloon": [
+      "birthday",
+      "celebrate",
+      "celebration"
+    ],
+    "ballot_box_with_ballot": [
+      "ballot",
+      "box"
+    ],
+    "bamboo": [
+      "bamboo",
+      "celebration",
+      "decoration",
+      "japanese",
+      "pine",
+      "plant"
+    ],
+    "banana": [
+      "fruit",
+      "potassium"
+    ],
+    "banjo": [
+      "music",
+      "stringed"
+    ],
+    "bank": [
+      "building"
+    ],
+    "bar_chart": [
+      "bar",
+      "chart",
+      "data",
+      "graph"
+    ],
+    "barber": [
+      "barber",
+      "cut",
+      "fresh",
+      "haircut",
+      "pole",
+      "shave"
+    ],
+    "barely_sunny": [
+      "behind",
+      "cloud",
+      "sun",
+      "weather"
+    ],
+    "baseball": [
+      "ball",
+      "sport"
+    ],
+    "basket": [
+      "farming",
+      "laundry",
+      "picnic"
+    ],
+    "basketball": [
+      "ball",
+      "hoop",
+      "sport"
+    ],
+    "bat": [
+      "animal",
+      "vampire"
+    ],
+    "bath": [
+      "bath",
+      "bathtub",
+      "person",
+      "taking",
+      "tub"
+    ],
+    "bathtub": [
+      "bath"
+    ],
+    "battery": [
+      "battery"
+    ],
+    "beach_with_umbrella": [
+      "beach",
+      "umbrella"
+    ],
+    "beans": [
+      "food",
+      "kidney",
+      "legume",
+      "small"
+    ],
+    "bear": [
+      "animal",
+      "face",
+      "grizzly",
+      "growl",
+      "honey"
+    ],
+    "bearded_person": [
+      "beard",
+      "bearded",
+      "person",
+      "whiskers"
+    ],
+    "beaver": [
+      "animal",
+      "dam",
+      "teeth"
+    ],
+    "bed": [
+      "hotel",
+      "sleep"
+    ],
+    "bee": [
+      "animal",
+      "bee",
+      "bumblebee",
+      "honey",
+      "insect",
+      "nature",
+      "spring"
+    ],
+    "beer": [
+      "alcohol",
+      "ale",
+      "bar",
+      "beer",
+      "booze",
+      "drink",
+      "drinking",
+      "drinks",
+      "mug",
+      "octoberfest",
+      "oktoberfest",
+      "pint",
+      "stein",
+      "summer"
+    ],
+    "beers": [
+      "alcohol",
+      "bar",
+      "beer",
+      "booze",
+      "bottoms",
+      "cheers",
+      "clink",
+      "clinking",
+      "drinking",
+      "drinks",
+      "mugs"
+    ],
+    "beetle": [
+      "animal",
+      "bug",
+      "insect"
+    ],
+    "bell": [
+      "break",
+      "church",
+      "sound"
+    ],
+    "bell_pepper": [
+      "bell",
+      "capsicum",
+      "food",
+      "pepper",
+      "vegetable"
+    ],
+    "bellhop_bell": [
+      "bell",
+      "bellhop",
+      "hotel"
+    ],
+    "bento": [
+      "bento",
+      "box",
+      "food"
+    ],
+    "beverage_box": [
+      "beverage",
+      "box",
+      "juice",
+      "straw",
+      "sweet"
+    ],
+    "bicyclist": [
+      "bicycle",
+      "bicyclist",
+      "bike",
+      "biking",
+      "cycle",
+      "cyclist",
+      "person",
+      "riding",
+      "sport"
+    ],
+    "bike": [
+      "bike",
+      "class",
+      "cycle",
+      "cycling",
+      "cyclist",
+      "gang",
+      "ride",
+      "spin",
+      "spinning"
+    ],
+    "bikini": [
+      "bathing",
+      "beach",
+      "clothing",
+      "pool",
+      "suit",
+      "swim"
+    ],
+    "billed_cap": [
+      "baseball",
+      "bent",
+      "billed",
+      "cap",
+      "dad",
+      "hat"
+    ],
+    "bird": [
+      "animal",
+      "ornithology"
+    ],
+    "birthday": [
+      "bday",
+      "birthday",
+      "cake",
+      "celebration",
+      "dessert",
+      "happy",
+      "pastry",
+      "sweet"
+    ],
+    "bison": [
+      "animal",
+      "buffalo",
+      "herd",
+      "wisent"
+    ],
+    "black_bird": [
+      "animal",
+      "beak",
+      "bird",
+      "black",
+      "caw",
+      "corvid",
+      "crow",
+      "ornithology",
+      "raven",
+      "rook"
+    ],
+    "black_cat": [
+      "animal",
+      "black",
+      "cat",
+      "feline",
+      "halloween",
+      "meow",
+      "unlucky"
+    ],
+    "black_joker": [
+      "card",
+      "game",
+      "wildcard"
+    ],
+    "black_nib": [
+      "black",
+      "nib",
+      "pen"
+    ],
+    "blossom": [
+      "buttercup",
+      "dandelion",
+      "flower",
+      "plant"
+    ],
+    "blowfish": [
+      "animal",
+      "fish"
+    ],
+    "blue_book": [
+      "blue",
+      "book",
+      "education",
+      "fantasy",
+      "library",
+      "reading"
+    ],
+    "blue_car": [
+      "car",
+      "drive",
+      "recreational",
+      "sport",
+      "sportutility",
+      "utility",
+      "vehicle"
+    ],
+    "blueberries": [
+      "berries",
+      "berry",
+      "bilberry",
+      "blue",
+      "blueberry",
+      "food",
+      "fruit"
+    ],
+    "boar": [
+      "animal",
+      "pig"
+    ],
+    "boat": [
+      "boat",
+      "resort",
+      "sailing",
+      "sea",
+      "yacht"
+    ],
+    "bone": [
+      "bones",
+      "dog",
+      "skeleton",
+      "wishbone"
+    ],
+    "book": [
+      "book",
+      "education",
+      "fantasy",
+      "knowledge",
+      "library",
+      "novels",
+      "open",
+      "reading"
+    ],
+    "bookmark": [
+      "mark"
+    ],
+    "bookmark_tabs": [
+      "bookmark",
+      "mark",
+      "marker",
+      "tabs"
+    ],
+    "books": [
+      "book",
+      "education",
+      "fantasy",
+      "knowledge",
+      "library",
+      "novels",
+      "reading",
+      "school",
+      "study"
+    ],
+    "boom": [
+      "bomb",
+      "boom",
+      "collide",
+      "comic",
+      "explode"
+    ],
+    "boomerang": [
+      "rebound",
+      "repercussion",
+      "weapon"
+    ],
+    "boot": [
+      "boot",
+      "clothes",
+      "clothing",
+      "dress",
+      "shoe",
+      "shoes",
+      "shopping",
+      "woman",
+      "woman’s"
+    ],
+    "bouquet": [
+      "anniversary",
+      "birthday",
+      "date",
+      "flower",
+      "love",
+      "plant",
+      "romance"
+    ],
+    "bow": [
+      "apology",
+      "ask",
+      "beg",
+      "bow",
+      "bowing",
+      "favor",
+      "forgive",
+      "gesture",
+      "meditate",
+      "meditation",
+      "person",
+      "pity",
+      "regret",
+      "sorry"
+    ],
+    "bowl_with_spoon": [
+      "bowl",
+      "breakfast",
+      "cereal",
+      "congee",
+      "oatmeal",
+      "porridge",
+      "spoon"
+    ],
+    "bowling": [
+      "ball",
+      "game",
+      "sport",
+      "strike"
+    ],
+    "boxing_glove": [
+      "boxing",
+      "glove"
+    ],
+    "boy": [
+      "bright-eyed",
+      "child",
+      "grandson",
+      "kid",
+      "son",
+      "young",
+      "younger"
+    ],
+    "brain": [
+      "intelligent",
+      "smart"
+    ],
+    "bread": [
+      "carbs",
+      "food",
+      "grain",
+      "loaf",
+      "restaurant",
+      "toast",
+      "wheat"
+    ],
+    "bricks": [
+      "bricks",
+      "clay",
+      "mortar",
+      "wall"
+    ],
+    "bride_with_veil": [
+      "person",
+      "veil",
+      "wedding"
+    ],
+    "bridge_at_night": [
+      "at",
+      "bridge",
+      "night"
+    ],
+    "briefcase": [
+      "office"
+    ],
+    "briefs": [
+      "bathing",
+      "one-piece",
+      "suit",
+      "swimsuit",
+      "underwear"
+    ],
+    "broccoli": [
+      "cabbage",
+      "wild"
+    ],
+    "broken_chain": [
+      "break",
+      "breaking",
+      "broken",
+      "chain",
+      "cuffs",
+      "freedom"
+    ],
+    "broom": [
+      "cleaning",
+      "sweeping",
+      "witch"
+    ],
+    "brown_mushroom": [
+      "food",
+      "fungi",
+      "fungus",
+      "mushroom",
+      "nature",
+      "pizza",
+      "portobello",
+      "shiitake",
+      "shroom",
+      "spore",
+      "sprout",
+      "toppings",
+      "truffle",
+      "vegetable",
+      "vegetarian",
+      "veggie"
+    ],
+    "bubble_tea": [
+      "boba",
+      "bubble",
+      "food",
+      "milk",
+      "pearl",
+      "tea"
+    ],
+    "bubbles": [
+      "bubble",
+      "burp",
+      "clean",
+      "floating",
+      "pearl",
+      "soap",
+      "underwater"
+    ],
+    "bucket": [
+      "cask",
+      "pail",
+      "vat"
+    ],
+    "bug": [
+      "animal",
+      "garden",
+      "insect"
+    ],
+    "building_construction": [
+      "building",
+      "construction",
+      "crane"
+    ],
+    "bulb": [
+      "bulb",
+      "comic",
+      "electric",
+      "idea",
+      "light"
+    ],
+    "bullettrain_front": [
+      "bullet",
+      "high-speed",
+      "nose",
+      "railway",
+      "shinkansen",
+      "speed",
+      "train",
+      "travel"
+    ],
+    "bullettrain_side": [
+      "high-speed",
+      "railway",
+      "shinkansen",
+      "speed",
+      "train"
+    ],
+    "burrito": [
+      "mexican",
+      "wrap"
+    ],
+    "bus": [
+      "school",
+      "vehicle"
+    ],
+    "busstop": [
+      "bus",
+      "busstop",
+      "stop"
+    ],
+    "bust_in_silhouette": [
+      "bust",
+      "mysterious",
+      "shadow",
+      "silhouette"
+    ],
+    "busts_in_silhouette": [
+      "bff",
+      "bust",
+      "busts",
+      "everyone",
+      "friend",
+      "friends",
+      "people",
+      "silhouette"
+    ],
+    "butter": [
+      "dairy"
+    ],
+    "butterfly": [
+      "insect",
+      "pretty"
+    ],
+    "cactus": [
+      "desert",
+      "drought",
+      "nature",
+      "plant"
+    ],
+    "cake": [
+      "cake",
+      "dessert",
+      "pastry",
+      "slice",
+      "sweet"
+    ],
+    "calendar": [
+      "calendar",
+      "tear-off"
+    ],
+    "call_me_hand": [
+      "call",
+      "hand",
+      "hang",
+      "loose",
+      "me",
+      "shaka"
+    ],
+    "calling": [
+      "arrow",
+      "build",
+      "call",
+      "cell",
+      "communication",
+      "mobile",
+      "phone",
+      "receive",
+      "telephone"
+    ],
+    "camel": [
+      "animal",
+      "bactrian",
+      "camel",
+      "desert",
+      "hump",
+      "two",
+      "two-hump"
+    ],
+    "camera": [
+      "photo",
+      "selfie",
+      "snap",
+      "tbt",
+      "trip",
+      "video"
+    ],
+    "camera_with_flash": [
+      "camera",
+      "flash",
+      "video"
+    ],
+    "camping": [
+      "camping"
+    ],
+    "cancer": [
+      "cancer",
+      "crab",
+      "horoscope",
+      "zodiac"
+    ],
+    "candle": [
+      "light"
+    ],
+    "candy": [
+      "cavities",
+      "dessert",
+      "halloween",
+      "restaurant",
+      "sweet",
+      "tooth",
+      "wrapper"
+    ],
+    "canned_food": [
+      "can",
+      "canned",
+      "food"
+    ],
+    "canoe": [
+      "boat"
+    ],
+    "capricorn": [
+      "capricorn",
+      "goat",
+      "horoscope",
+      "zodiac"
+    ],
+    "car": [
+      "car",
+      "driving",
+      "vehicle"
+    ],
+    "card_file_box": [
+      "box",
+      "card",
+      "file"
+    ],
+    "card_index": [
+      "card",
+      "index",
+      "old",
+      "rolodex",
+      "school"
+    ],
+    "card_index_dividers": [
+      "card",
+      "dividers",
+      "index"
+    ],
+    "carousel_horse": [
+      "carousel",
+      "entertainment",
+      "horse"
+    ],
+    "carpentry_saw": [
+      "carpenter",
+      "carpentry",
+      "cut",
+      "lumber",
+      "saw",
+      "tool",
+      "trim"
+    ],
+    "carrot": [
+      "food",
+      "vegetable"
+    ],
+    "cat": [
+      "animal",
+      "cat",
+      "face",
+      "kitten",
+      "kitty",
+      "pet"
+    ],
+    "cat2": [
+      "animal",
+      "animals",
+      "cats",
+      "kitten",
+      "pet"
+    ],
+    "cd": [
+      "blu-ray",
+      "cd",
+      "computer",
+      "disk",
+      "dvd",
+      "optical"
+    ],
+    "chains": [
+      "chain"
+    ],
+    "chair": [
+      "seat",
+      "sit"
+    ],
+    "champagne": [
+      "bar",
+      "bottle",
+      "cork",
+      "drink",
+      "popping"
+    ],
+    "chart": [
+      "bank",
+      "chart",
+      "currency",
+      "graph",
+      "growth",
+      "increasing",
+      "market",
+      "money",
+      "rise",
+      "trend",
+      "upward",
+      "yen"
+    ],
+    "chart_with_downwards_trend": [
+      "chart",
+      "data",
+      "decreasing",
+      "down",
+      "downward",
+      "graph",
+      "negative",
+      "trend"
+    ],
+    "chart_with_upwards_trend": [
+      "chart",
+      "data",
+      "graph",
+      "growth",
+      "increasing",
+      "right",
+      "trend",
+      "up",
+      "upward"
+    ],
+    "cheese_wedge": [
+      "cheese",
+      "wedge"
+    ],
+    "cherries": [
+      "berries",
+      "cherry",
+      "fruit",
+      "red"
+    ],
+    "cherry_blossom": [
+      "blossom",
+      "cherry",
+      "flower",
+      "plant",
+      "spring",
+      "springtime"
+    ],
+    "chess_pawn": [
+      "chess",
+      "dupe",
+      "expendable",
+      "pawn"
+    ],
+    "chestnut": [
+      "almond",
+      "plant"
+    ],
+    "chicken": [
+      "animal",
+      "bird",
+      "ornithology"
+    ],
+    "child": [
+      "bright-eyed",
+      "grandchild",
+      "kid",
+      "young",
+      "younger"
+    ],
+    "chipmunk": [
+      "animal",
+      "squirrel"
+    ],
+    "chocolate_bar": [
+      "bar",
+      "candy",
+      "chocolate",
+      "dessert",
+      "halloween",
+      "sweet",
+      "tooth"
+    ],
+    "chopsticks": [
+      "hashi",
+      "jeotgarak",
+      "kuaizi"
+    ],
+    "christmas_tree": [
+      "celebration",
+      "christmas",
+      "tree"
+    ],
+    "circus_tent": [
+      "circus",
+      "tent"
+    ],
+    "city_sunrise": [
+      "building",
+      "dusk",
+      "sun"
+    ],
+    "city_sunset": [
+      "at",
+      "building",
+      "city",
+      "cityscape",
+      "dusk",
+      "evening",
+      "landscape",
+      "sun",
+      "sunset"
+    ],
+    "cityscape": [
+      "city"
+    ],
+    "clapper": [
+      "action",
+      "board",
+      "clapper",
+      "movie"
+    ],
+    "classical_building": [
+      "building",
+      "classical"
+    ],
+    "clinking_glasses": [
+      "celebrate",
+      "clink",
+      "clinking",
+      "drink",
+      "glass",
+      "glasses"
+    ],
+    "clipboard": [
+      "do",
+      "list",
+      "notes"
+    ],
+    "clock1": [
+      "1",
+      "1:00",
+      "clock",
+      "one",
+      "o’clock",
+      "time"
+    ],
+    "clock10": [
+      "0",
+      "10",
+      "10:00",
+      "clock",
+      "o’clock",
+      "ten"
+    ],
+    "clock1030": [
+      "10",
+      "10:30",
+      "30",
+      "clock",
+      "ten",
+      "thirty",
+      "time"
+    ],
+    "clock11": [
+      "11",
+      "11:00",
+      "clock",
+      "eleven",
+      "o’clock",
+      "time"
+    ],
+    "clock1130": [
+      "11",
+      "11:30",
+      "30",
+      "clock",
+      "eleven",
+      "thirty",
+      "time"
+    ],
+    "clock12": [
+      "12",
+      "12:00",
+      "clock",
+      "o’clock",
+      "time",
+      "twelve"
+    ],
+    "clock1230": [
+      "12",
+      "12:30",
+      "30",
+      "clock",
+      "thirty",
+      "time",
+      "twelve"
+    ],
+    "clock130": [
+      "1",
+      "1:30",
+      "30",
+      "clock",
+      "one",
+      "thirty",
+      "time"
+    ],
+    "clock2": [
+      "2",
+      "2:00",
+      "clock",
+      "o’clock",
+      "time",
+      "two"
+    ],
+    "clock230": [
+      "2",
+      "2:30",
+      "30",
+      "clock",
+      "thirty",
+      "time",
+      "two"
+    ],
+    "clock3": [
+      "3",
+      "3:00",
+      "clock",
+      "o’clock",
+      "three",
+      "time"
+    ],
+    "clock330": [
+      "3",
+      "30",
+      "3:30",
+      "clock",
+      "thirty",
+      "three",
+      "time"
+    ],
+    "clock4": [
+      "4",
+      "4:00",
+      "clock",
+      "four",
+      "o’clock",
+      "time"
+    ],
+    "clock430": [
+      "30",
+      "4",
+      "4:30",
+      "clock",
+      "four",
+      "thirty",
+      "time"
+    ],
+    "clock5": [
+      "5",
+      "5:00",
+      "clock",
+      "five",
+      "o’clock",
+      "time"
+    ],
+    "clock530": [
+      "30",
+      "5",
+      "5:30",
+      "clock",
+      "five",
+      "thirty",
+      "time"
+    ],
+    "clock6": [
+      "6",
+      "6:00",
+      "clock",
+      "o’clock",
+      "six",
+      "time"
+    ],
+    "clock630": [
+      "30",
+      "6",
+      "6:30",
+      "clock",
+      "six",
+      "thirty"
+    ],
+    "clock7": [
+      "0",
+      "7",
+      "7:00",
+      "clock",
+      "o’clock",
+      "seven"
+    ],
+    "clock730": [
+      "30",
+      "7",
+      "7:30",
+      "clock",
+      "seven",
+      "thirty"
+    ],
+    "clock8": [
+      "8",
+      "8:00",
+      "clock",
+      "eight",
+      "o’clock",
+      "time"
+    ],
+    "clock830": [
+      "30",
+      "8",
+      "8:30",
+      "clock",
+      "eight",
+      "thirty",
+      "time"
+    ],
+    "clock9": [
+      "9",
+      "9:00",
+      "clock",
+      "nine",
+      "o’clock",
+      "time"
+    ],
+    "clock930": [
+      "30",
+      "9",
+      "9:30",
+      "clock",
+      "nine",
+      "thirty",
+      "time"
+    ],
+    "closed_book": [
+      "book",
+      "closed",
+      "education"
+    ],
+    "closed_lock_with_key": [
+      "bike",
+      "closed",
+      "key",
+      "lock",
+      "locked",
+      "secure"
+    ],
+    "closed_umbrella": [
+      "closed",
+      "clothing",
+      "rain",
+      "umbrella"
+    ],
+    "cloud": [
+      "weather"
+    ],
+    "clubs": [
+      "card",
+      "club",
+      "clubs",
+      "game",
+      "suit"
+    ],
+    "coat": [
+      "brr",
+      "bundle",
+      "cold",
+      "jacket",
+      "up"
+    ],
+    "cockroach": [
+      "animal",
+      "insect",
+      "pest",
+      "roach"
+    ],
+    "cocktail": [
+      "alcohol",
+      "bar",
+      "booze",
+      "club",
+      "cocktail",
+      "drink",
+      "drinking",
+      "drinks",
+      "glass",
+      "mad",
+      "martini",
+      "men"
+    ],
+    "coconut": [
+      "colada",
+      "palm",
+      "piña"
+    ],
+    "coffee": [
+      "beverage",
+      "cafe",
+      "caffeine",
+      "chai",
+      "coffee",
+      "drink",
+      "hot",
+      "morning",
+      "steaming",
+      "tea"
+    ],
+    "coin": [
+      "dollar",
+      "euro",
+      "gold",
+      "metal",
+      "money",
+      "rich",
+      "silver",
+      "treasure"
+    ],
+    "comet": [
+      "space"
+    ],
+    "compass": [
+      "direction",
+      "magnetic",
+      "navigation",
+      "orienteering"
+    ],
+    "compression": [
+      "compress",
+      "tool",
+      "vice"
+    ],
+    "computer": [
+      "computer",
+      "office",
+      "pc",
+      "personal"
+    ],
+    "confetti_ball": [
+      "ball",
+      "celebrate",
+      "celebration",
+      "confetti",
+      "party",
+      "woohoo"
+    ],
+    "construction": [
+      "barrier"
+    ],
+    "construction_worker": [
+      "build",
+      "construction",
+      "fix",
+      "hardhat",
+      "hat",
+      "man",
+      "person",
+      "rebuild",
+      "remodel",
+      "repair",
+      "work",
+      "worker"
+    ],
+    "control_knobs": [
+      "control",
+      "knobs",
+      "music"
+    ],
+    "convenience_store": [
+      "24",
+      "building",
+      "convenience",
+      "hours",
+      "store"
+    ],
+    "cook": [
+      "chef"
+    ],
+    "cookie": [
+      "chip",
+      "chocolate",
+      "dessert",
+      "sweet"
+    ],
+    "cop": [
+      "apprehend",
+      "arrest",
+      "citation",
+      "cop",
+      "law",
+      "officer",
+      "over",
+      "police",
+      "pulled",
+      "undercover"
+    ],
+    "coral": [
+      "change",
+      "climate",
+      "ocean",
+      "reef",
+      "sea"
+    ],
+    "corn": [
+      "corn",
+      "crops",
+      "ear",
+      "farm",
+      "maize",
+      "maze"
+    ],
+    "couch_and_lamp": [
+      "couch",
+      "hotel",
+      "lamp"
+    ],
+    "couple_with_heart": [
+      "anniversary",
+      "babe",
+      "bae",
+      "couple",
+      "dating",
+      "heart",
+      "kiss",
+      "love",
+      "person",
+      "relationship",
+      "romance",
+      "together",
+      "you"
+    ],
+    "cow": [
+      "animal",
+      "cow",
+      "face",
+      "farm",
+      "milk",
+      "moo"
+    ],
+    "cow2": [
+      "animal",
+      "animals",
+      "farm",
+      "milk",
+      "moo"
+    ],
+    "crab": [
+      "cancer",
+      "zodiac"
+    ],
+    "credit_card": [
+      "bank",
+      "card",
+      "cash",
+      "charge",
+      "credit",
+      "money",
+      "pay"
+    ],
+    "crescent_moon": [
+      "crescent",
+      "moon",
+      "ramadan",
+      "space"
+    ],
+    "cricket": [
+      "animal",
+      "bug",
+      "grasshopper",
+      "insect",
+      "orthoptera"
+    ],
+    "cricket_bat_and_ball": [
+      "ball",
+      "bat",
+      "cricket",
+      "game"
+    ],
+    "crocodile": [
+      "animal",
+      "zoo"
+    ],
+    "croissant": [
+      "bread",
+      "breakfast",
+      "crescent",
+      "food",
+      "french",
+      "roll"
+    ],
+    "crossed_fingers": [
+      "cross",
+      "crossed",
+      "finger",
+      "fingers",
+      "hand",
+      "luck"
+    ],
+    "crown": [
+      "clothing",
+      "family",
+      "king",
+      "medieval",
+      "queen",
+      "royal",
+      "royalty",
+      "win"
+    ],
+    "crutch": [
+      "aid",
+      "cane",
+      "disability",
+      "help",
+      "hurt",
+      "injured",
+      "mobility",
+      "stick"
+    ],
+    "crystal_ball": [
+      "ball",
+      "crystal",
+      "fairy",
+      "fairytale",
+      "fantasy",
+      "fortune",
+      "future",
+      "magic",
+      "tale",
+      "tool"
+    ],
+    "cucumber": [
+      "food",
+      "pickle",
+      "vegetable"
+    ],
+    "cup_with_straw": [
+      "cup",
+      "drink",
+      "juice",
+      "malt",
+      "soda",
+      "soft",
+      "straw",
+      "water"
+    ],
+    "cupcake": [
+      "bakery",
+      "dessert",
+      "sprinkles",
+      "sugar",
+      "sweet",
+      "treat"
+    ],
+    "curling_stone": [
+      "curling",
+      "game",
+      "rock",
+      "stone"
+    ],
+    "curly_haired_person": [
+      "adult",
+      "curly hair",
+      "person"
+    ],
+    "curry": [
+      "curry",
+      "food",
+      "rice"
+    ],
+    "custard": [
+      "dessert",
+      "pudding",
+      "sweet"
+    ],
+    "customs": [
+      "packing"
+    ],
+    "cut_of_meat": [
+      "chop",
+      "cut",
+      "lambchop",
+      "meat",
+      "porkchop",
+      "red",
+      "steak"
+    ],
+    "cyclone": [
+      "dizzy",
+      "hurricane",
+      "twister",
+      "typhoon",
+      "weather"
+    ],
+    "dancer": [
+      "dance",
+      "dancer",
+      "dancing",
+      "elegant",
+      "festive",
+      "flair",
+      "flamenco",
+      "groove",
+      "let’s",
+      "salsa",
+      "tango",
+      "woman"
+    ],
+    "dancers": [
+      "bestie",
+      "bff",
+      "bunny",
+      "counterpart",
+      "dancer",
+      "double",
+      "ear",
+      "identical",
+      "pair",
+      "party",
+      "partying",
+      "people",
+      "soulmate",
+      "twin",
+      "twinsies"
+    ],
+    "dango": [
+      "dessert",
+      "japanese",
+      "skewer",
+      "stick",
+      "sweet"
+    ],
+    "dark_sunglasses": [
+      "dark",
+      "eye",
+      "eyewear",
+      "glasses"
+    ],
+    "dart": [
+      "bull",
+      "dart",
+      "direct",
+      "entertainment",
+      "game",
+      "hit",
+      "target"
+    ],
+    "date": [
+      "date"
+    ],
+    "deaf_person": [
+      "accessibility",
+      "deaf",
+      "ear",
+      "gesture",
+      "hear",
+      "person"
+    ],
+    "deciduous_tree": [
+      "deciduous",
+      "forest",
+      "green",
+      "habitat",
+      "shedding",
+      "tree"
+    ],
+    "deer": [
+      "animal"
+    ],
+    "department_store": [
+      "building",
+      "department",
+      "store"
+    ],
+    "derelict_house_building": [
+      "derelict",
+      "home",
+      "house"
+    ],
+    "desert": [
+      "desert"
+    ],
+    "desert_island": [
+      "desert",
+      "island"
+    ],
+    "desktop_computer": [
+      "computer",
+      "desktop",
+      "monitor"
+    ],
+    "diamonds": [
+      "card",
+      "diamond",
+      "game",
+      "suit"
+    ],
+    "diving_mask": [
+      "diving",
+      "mask",
+      "scuba",
+      "snorkeling"
+    ],
+    "diya_lamp": [
+      "diya",
+      "lamp",
+      "light",
+      "oil"
+    ],
+    "dna": [
+      "biologist",
+      "evolution",
+      "gene",
+      "genetics",
+      "life"
+    ],
+    "dodo": [
+      "animal",
+      "bird",
+      "extinction",
+      "large",
+      "ornithology"
+    ],
+    "dog": [
+      "adorbs",
+      "animal",
+      "dog",
+      "face",
+      "pet",
+      "puppies",
+      "puppy"
+    ],
+    "dog2": [
+      "animal",
+      "animals",
+      "dogs",
+      "pet"
+    ],
+    "dollar": [
+      "bank",
+      "banknote",
+      "bill",
+      "currency",
+      "dollar",
+      "money",
+      "note"
+    ],
+    "dolls": [
+      "celebration",
+      "doll",
+      "dolls",
+      "festival",
+      "japanese"
+    ],
+    "dolphin": [
+      "animal",
+      "beach",
+      "flipper",
+      "ocean"
+    ],
+    "donkey": [
+      "animal",
+      "ass",
+      "burro",
+      "hinny",
+      "mammal",
+      "mule",
+      "stubborn"
+    ],
+    "door": [
+      "back",
+      "closet",
+      "front"
+    ],
+    "doughnut": [
+      "breakfast",
+      "dessert",
+      "donut",
+      "food",
+      "sweet"
+    ],
+    "dove_of_peace": [
+      "bird",
+      "fly",
+      "ornithology",
+      "peace"
+    ],
+    "dragon": [
+      "animal",
+      "fairy",
+      "fairytale",
+      "knights",
+      "tale"
+    ],
+    "dragon_face": [
+      "animal",
+      "dragon",
+      "face",
+      "fairy",
+      "fairytale",
+      "tale"
+    ],
+    "dress": [
+      "clothes",
+      "clothing",
+      "dressed",
+      "fancy",
+      "shopping"
+    ],
+    "dromedary_camel": [
+      "animal",
+      "desert",
+      "dromedary",
+      "hump",
+      "one"
+    ],
+    "droplet": [
+      "cold",
+      "comic",
+      "drop",
+      "nature",
+      "sad",
+      "sweat",
+      "tear",
+      "water",
+      "weather"
+    ],
+    "drum_with_drumsticks": [
+      "drumsticks",
+      "music"
+    ],
+    "duck": [
+      "animal",
+      "bird",
+      "ornithology"
+    ],
+    "dumpling": [
+      "empanada",
+      "gyōza",
+      "jiaozi",
+      "pierogi",
+      "potsticker"
+    ],
+    "dvd": [
+      "blu-ray",
+      "cd",
+      "computer",
+      "disk",
+      "optical"
+    ],
+    "e-mail": [
+      "email",
+      "letter",
+      "mail"
+    ],
+    "eagle": [
+      "animal",
+      "bird",
+      "ornithology"
+    ],
+    "ear": [
+      "body",
+      "ears",
+      "hear",
+      "hearing",
+      "listen",
+      "listening",
+      "sound"
+    ],
+    "ear_of_rice": [
+      "ear",
+      "grain",
+      "grains",
+      "plant",
+      "rice",
+      "sheaf"
+    ],
+    "ear_with_hearing_aid": [
+      "accessibility",
+      "aid",
+      "ear",
+      "hard",
+      "hearing"
+    ],
+    "earth_africa": [
+      "africa",
+      "earth",
+      "europe",
+      "europe-africa",
+      "globe",
+      "showing",
+      "world"
+    ],
+    "earth_americas": [
+      "americas",
+      "earth",
+      "globe",
+      "showing",
+      "world"
+    ],
+    "earth_asia": [
+      "asia",
+      "asia-australia",
+      "australia",
+      "earth",
+      "globe",
+      "showing",
+      "world"
+    ],
+    "egg": [
+      "breakfast",
+      "food"
+    ],
+    "electric_plug": [
+      "electric",
+      "electricity",
+      "plug"
+    ],
+    "elephant": [
+      "animal"
+    ],
+    "elevator": [
+      "accessibility",
+      "hoist",
+      "lift"
+    ],
+    "elf": [
+      "elves",
+      "enchantment",
+      "fantasy",
+      "folklore",
+      "magic",
+      "magical",
+      "myth"
+    ],
+    "email": [
+      "e-mail",
+      "email",
+      "letter"
+    ],
+    "empty_nest": [
+      "branch",
+      "empty",
+      "home",
+      "nest",
+      "nesting"
+    ],
+    "end": [
+      "arrow",
+      "end"
+    ],
+    "envelope_with_arrow": [
+      "arrow",
+      "communication",
+      "down",
+      "e-mail",
+      "email",
+      "envelope",
+      "letter",
+      "mail",
+      "outgoing",
+      "send",
+      "sent"
+    ],
+    "euro": [
+      "100",
+      "bank",
+      "banknote",
+      "bill",
+      "currency",
+      "euro",
+      "money",
+      "note",
+      "rich"
+    ],
+    "european_castle": [
+      "building",
+      "european"
+    ],
+    "european_post_office": [
+      "building",
+      "european",
+      "office",
+      "post"
+    ],
+    "evergreen_tree": [
+      "christmas",
+      "evergreen",
+      "forest",
+      "pine",
+      "tree"
+    ],
+    "eye": [
+      "1",
+      "body",
+      "one"
+    ],
+    "eyeglasses": [
+      "clothing",
+      "eye",
+      "eyeglasses",
+      "eyewear"
+    ],
+    "eyes": [
+      "body",
+      "eye",
+      "face",
+      "googly",
+      "look",
+      "looking",
+      "omg",
+      "peep",
+      "see",
+      "seeing"
+    ],
+    "face_palm": [
+      "again",
+      "bewilder",
+      "disbelief",
+      "exasperation",
+      "facepalm",
+      "no",
+      "not",
+      "oh",
+      "omg",
+      "person",
+      "shock",
+      "smh"
+    ],
+    "factory": [
+      "building"
+    ],
+    "factory_worker": [
+      "assembly",
+      "factory",
+      "industrial",
+      "worker"
+    ],
+    "fairy": [
+      "fairytale",
+      "fantasy",
+      "myth",
+      "person",
+      "pixie",
+      "tale",
+      "wings"
+    ],
+    "falafel": [
+      "chickpea",
+      "meatball"
+    ],
+    "fallen_leaf": [
+      "autumn",
+      "fall",
+      "fallen",
+      "falling",
+      "leaf"
+    ],
+    "family": [
+      "child"
+    ],
+    "family_adult_adult_child": [
+      "adult",
+      "child",
+      "family"
+    ],
+    "family_adult_adult_child_child": [
+      "adult",
+      "child",
+      "family"
+    ],
+    "family_adult_child": [
+      "adult",
+      "child",
+      "family"
+    ],
+    "family_adult_child_child": [
+      "adult",
+      "child",
+      "family"
+    ],
+    "farmer": [
+      "gardener",
+      "rancher"
+    ],
+    "fax": [
+      "communication",
+      "fax",
+      "machine"
+    ],
+    "feather": [
+      "bird",
+      "flight",
+      "light",
+      "plumage"
+    ],
+    "feet": [
+      "feet",
+      "paw",
+      "paws",
+      "print",
+      "prints"
+    ],
+    "female-detective": [
+      "detective",
+      "sleuth",
+      "spy",
+      "woman"
+    ],
+    "female_sign": [
+      "female",
+      "sign",
+      "woman"
+    ],
+    "fencer": [
+      "fencer",
+      "fencing",
+      "person",
+      "sword"
+    ],
+    "ferris_wheel": [
+      "amusement",
+      "ferris",
+      "park",
+      "theme",
+      "wheel"
+    ],
+    "ferry": [
+      "boat",
+      "passenger"
+    ],
+    "field_hockey_stick_and_ball": [
+      "ball",
+      "field",
+      "game",
+      "hockey",
+      "stick"
+    ],
+    "file_cabinet": [
+      "cabinet",
+      "file",
+      "filing",
+      "paper"
+    ],
+    "file_folder": [
+      "file",
+      "folder"
+    ],
+    "film_frames": [
+      "cinema",
+      "film",
+      "frames",
+      "movie"
+    ],
+    "film_projector": [
+      "cinema",
+      "film",
+      "movie",
+      "projector",
+      "video"
+    ],
+    "fingerprint": [
+      "clue",
+      "crime",
+      "detective",
+      "forensics",
+      "identity",
+      "mystery",
+      "print",
+      "safety",
+      "trace"
+    ],
+    "fire": [
+      "af",
+      "burn",
+      "flame",
+      "hot",
+      "lit",
+      "litaf",
+      "tool"
+    ],
+    "fire_engine": [
+      "engine",
+      "fire",
+      "truck"
+    ],
+    "fire_extinguisher": [
+      "extinguish",
+      "extinguisher",
+      "fire",
+      "quench"
+    ],
+    "firecracker": [
+      "dynamite",
+      "explosive",
+      "fire",
+      "fireworks",
+      "light",
+      "pop",
+      "popping",
+      "spark"
+    ],
+    "firefighter": [
+      "fire",
+      "firetruck"
+    ],
+    "fireworks": [
+      "boom",
+      "celebration",
+      "entertainment",
+      "yolo"
+    ],
+    "first_place_medal": [
+      "1st",
+      "first",
+      "gold",
+      "medal",
+      "place"
+    ],
+    "first_quarter_moon": [
+      "first",
+      "moon",
+      "quarter",
+      "space"
+    ],
+    "first_quarter_moon_with_face": [
+      "face",
+      "first",
+      "moon",
+      "quarter",
+      "space"
+    ],
+    "fish": [
+      "animal",
+      "dinner",
+      "fishes",
+      "fishing",
+      "pisces",
+      "zodiac"
+    ],
+    "fish_cake": [
+      "cake",
+      "fish",
+      "food",
+      "pastry",
+      "restaurant",
+      "swirl"
+    ],
+    "fishing_pole_and_fish": [
+      "entertainment",
+      "fish",
+      "fishing",
+      "pole",
+      "sport"
+    ],
+    "fist": [
+      "clenched",
+      "fist",
+      "hand",
+      "punch",
+      "raised",
+      "solidarity"
+    ],
+    "flags": [
+      "carp",
+      "celebration",
+      "streamer"
+    ],
+    "flamingo": [
+      "animal",
+      "bird",
+      "flamboyant",
+      "ornithology",
+      "tropical"
+    ],
+    "flashlight": [
+      "electric",
+      "light",
+      "tool",
+      "torch"
+    ],
+    "flatbread": [
+      "arepa",
+      "bread",
+      "food",
+      "gordita",
+      "lavash",
+      "naan",
+      "pita"
+    ],
+    "floppy_disk": [
+      "computer",
+      "disk",
+      "floppy"
+    ],
+    "flower_playing_cards": [
+      "card",
+      "cards",
+      "flower",
+      "game",
+      "japanese",
+      "playing"
+    ],
+    "flute": [
+      "band",
+      "fife",
+      "flautist",
+      "instrument",
+      "marching",
+      "music",
+      "orchestra",
+      "piccolo",
+      "pipe",
+      "recorder",
+      "woodwind"
+    ],
+    "fly": [
+      "animal",
+      "disease",
+      "insect",
+      "maggot",
+      "pest",
+      "rotting"
+    ],
+    "flying_disc": [
+      "disc",
+      "flying",
+      "ultimate"
+    ],
+    "flying_saucer": [
+      "aliens",
+      "extra",
+      "flying",
+      "saucer",
+      "terrestrial",
+      "ufo"
+    ],
+    "fog": [
+      "cloud",
+      "weather"
+    ],
+    "foggy": [
+      "fog"
+    ],
+    "folding_hand_fan": [
+      "clack",
+      "clap",
+      "cool",
+      "cooling",
+      "dance",
+      "fan",
+      "flirt",
+      "flutter",
+      "folding",
+      "hand",
+      "hot",
+      "shy"
+    ],
+    "fondue": [
+      "cheese",
+      "chocolate",
+      "food",
+      "melted",
+      "pot",
+      "ski"
+    ],
+    "foot": [
+      "ankle",
+      "feet",
+      "kick",
+      "stomp"
+    ],
+    "football": [
+      "american",
+      "ball",
+      "bowl",
+      "football",
+      "sport",
+      "super"
+    ],
+    "footprints": [
+      "barefoot",
+      "clothing",
+      "footprint",
+      "omw",
+      "print",
+      "walk"
+    ],
+    "fork_and_knife": [
+      "breakfast",
+      "breaky",
+      "cooking",
+      "cutlery",
+      "delicious",
+      "dinner",
+      "eat",
+      "feed",
+      "food",
+      "fork",
+      "hungry",
+      "knife",
+      "lunch",
+      "restaurant",
+      "yum",
+      "yummy"
+    ],
+    "fortune_cookie": [
+      "cookie",
+      "fortune",
+      "prophecy"
+    ],
+    "fountain": [
+      "fountain"
+    ],
+    "four_leaf_clover": [
+      "4",
+      "clover",
+      "four",
+      "four-leaf",
+      "irish",
+      "leaf",
+      "lucky",
+      "plant"
+    ],
+    "fox_face": [
+      "animal",
+      "face"
+    ],
+    "frame_with_picture": [
+      "art",
+      "frame",
+      "framed",
+      "museum",
+      "painting",
+      "picture"
+    ],
+    "fried_egg": [
+      "breakfast",
+      "easy",
+      "egg",
+      "fry",
+      "frying",
+      "over",
+      "pan",
+      "restaurant",
+      "side",
+      "sunny",
+      "up"
+    ],
+    "fried_shrimp": [
+      "fried",
+      "prawn",
+      "shrimp",
+      "tempura"
+    ],
+    "fries": [
+      "fast",
+      "food",
+      "french",
+      "fries"
+    ],
+    "frog": [
+      "animal",
+      "face"
+    ],
+    "fuelpump": [
+      "diesel",
+      "fuel",
+      "fuelpump",
+      "gas",
+      "gasoline",
+      "pump",
+      "station"
+    ],
+    "full_moon": [
+      "full",
+      "moon",
+      "space"
+    ],
+    "full_moon_with_face": [
+      "bright",
+      "face",
+      "full",
+      "moon"
+    ],
+    "game_die": [
+      "dice",
+      "die",
+      "entertainment",
+      "game"
+    ],
+    "garlic": [
+      "flavoring"
+    ],
+    "gear": [
+      "cog",
+      "cogwheel",
+      "tool"
+    ],
+    "gem": [
+      "diamond",
+      "engagement",
+      "gem",
+      "jewel",
+      "money",
+      "romance",
+      "stone",
+      "wedding"
+    ],
+    "gemini": [
+      "gemini",
+      "horoscope",
+      "twins",
+      "zodiac"
+    ],
+    "genie": [
+      "djinn",
+      "fantasy",
+      "jinn",
+      "lamp",
+      "myth",
+      "rub",
+      "wishes"
+    ],
+    "gift": [
+      "birthday",
+      "bow",
+      "box",
+      "celebration",
+      "christmas",
+      "gift",
+      "present",
+      "surprise",
+      "wrapped"
+    ],
+    "ginger_root": [
+      "beer",
+      "ginger",
+      "health",
+      "herb",
+      "natural",
+      "root",
+      "spice"
+    ],
+    "giraffe_face": [
+      "animal",
+      "spots"
+    ],
+    "girl": [
+      "bright-eyed",
+      "child",
+      "daughter",
+      "granddaughter",
+      "kid",
+      "virgo",
+      "young",
+      "younger",
+      "zodiac"
+    ],
+    "glass_of_milk": [
+      "drink",
+      "glass",
+      "milk"
+    ],
+    "globe_with_meridians": [
+      "earth",
+      "globe",
+      "internet",
+      "meridians",
+      "web",
+      "world",
+      "worldwide"
+    ],
+    "gloves": [
+      "hand"
+    ],
+    "goal_net": [
+      "goal",
+      "net"
+    ],
+    "goat": [
+      "animal",
+      "capricorn",
+      "farm",
+      "milk",
+      "zodiac"
+    ],
+    "goggles": [
+      "dive",
+      "eye",
+      "protection",
+      "scuba",
+      "swimming",
+      "welding"
+    ],
+    "golf": [
+      "flag",
+      "golf",
+      "hole",
+      "sport"
+    ],
+    "golfer": [
+      "ball",
+      "birdie",
+      "caddy",
+      "driving",
+      "golf",
+      "golfing",
+      "green",
+      "person",
+      "pga",
+      "putt",
+      "range",
+      "tee"
+    ],
+    "goose": [
+      "animal",
+      "bird",
+      "duck",
+      "flock",
+      "fowl",
+      "gaggle",
+      "gander",
+      "geese",
+      "honk",
+      "ornithology",
+      "silly"
+    ],
+    "gorilla": [
+      "animal"
+    ],
+    "grapes": [
+      "dionysus",
+      "fruit",
+      "grape"
+    ],
+    "green_apple": [
+      "apple",
+      "fruit",
+      "green"
+    ],
+    "green_book": [
+      "book",
+      "education",
+      "fantasy",
+      "green",
+      "library",
+      "reading"
+    ],
+    "green_salad": [
+      "food",
+      "green",
+      "salad"
+    ],
+    "guardsman": [
+      "buckingham",
+      "helmet",
+      "london",
+      "palace"
+    ],
+    "guide_dog": [
+      "accessibility",
+      "animal",
+      "blind",
+      "dog",
+      "guide"
+    ],
+    "guitar": [
+      "instrument",
+      "music",
+      "strat"
+    ],
+    "hair_pick": [
+      "afro",
+      "comb",
+      "groom",
+      "hair",
+      "pick"
+    ],
+    "haircut": [
+      "barber",
+      "beauty",
+      "chop",
+      "cosmetology",
+      "cut",
+      "groom",
+      "hair",
+      "haircut",
+      "parlor",
+      "person",
+      "shears",
+      "style"
+    ],
+    "hamburger": [
+      "burger",
+      "eat",
+      "fast",
+      "food",
+      "hungry"
+    ],
+    "hammer": [
+      "home",
+      "improvement",
+      "repairs",
+      "tool"
+    ],
+    "hammer_and_pick": [
+      "hammer",
+      "pick",
+      "tool"
+    ],
+    "hammer_and_wrench": [
+      "hammer",
+      "spanner",
+      "tool",
+      "wrench"
+    ],
+    "hamsa": [
+      "amulet",
+      "fatima",
+      "fortune",
+      "guide",
+      "hand",
+      "mary",
+      "miriam",
+      "palm",
+      "protect",
+      "protection"
+    ],
+    "hamster": [
+      "animal",
+      "face",
+      "pet"
+    ],
+    "hand": [
+      "5",
+      "five",
+      "hand",
+      "high",
+      "raised",
+      "stop"
+    ],
+    "hand_with_index_finger_and_thumb_crossed": [
+      "<3",
+      "crossed",
+      "expensive",
+      "finger",
+      "hand",
+      "heart",
+      "index",
+      "love",
+      "money",
+      "snap",
+      "thumb"
+    ],
+    "handbag": [
+      "bag",
+      "clothes",
+      "clothing",
+      "dress",
+      "lady",
+      "purse",
+      "shopping"
+    ],
+    "handball": [
+      "athletics",
+      "ball",
+      "catch",
+      "chuck",
+      "handball",
+      "hurl",
+      "lob",
+      "person",
+      "pitch",
+      "playing",
+      "sport",
+      "throw",
+      "toss"
+    ],
+    "handshake": [
+      "agreement",
+      "deal",
+      "hand",
+      "meeting",
+      "shake"
+    ],
+    "harp": [
+      "cupid",
+      "instrument",
+      "love",
+      "music",
+      "orchestra"
+    ],
+    "hatched_chick": [
+      "animal",
+      "baby",
+      "bird",
+      "chick",
+      "front-facing",
+      "newborn",
+      "ornithology"
+    ],
+    "hatching_chick": [
+      "animal",
+      "baby",
+      "bird",
+      "chick",
+      "egg",
+      "hatching"
+    ],
+    "headphones": [
+      "earbud",
+      "sound"
+    ],
+    "health_worker": [
+      "doctor",
+      "health",
+      "healthcare",
+      "nurse",
+      "therapist",
+      "worker"
+    ],
+    "heart_hands": [
+      "<3",
+      "hands",
+      "heart",
+      "love",
+      "you"
+    ],
+    "hearts": [
+      "card",
+      "emotion",
+      "game",
+      "heart",
+      "hearts",
+      "suit"
+    ],
+    "hedgehog": [
+      "animal",
+      "spiny"
+    ],
+    "helicopter": [
+      "copter",
+      "roflcopter",
+      "travel",
+      "vehicle"
+    ],
+    "helmet_with_white_cross": [
+      "aid",
+      "cross",
+      "face",
+      "hat",
+      "helmet",
+      "rescue",
+      "worker’s"
+    ],
+    "herb": [
+      "leaf",
+      "plant"
+    ],
+    "hibiscus": [
+      "flower",
+      "plant"
+    ],
+    "high_heel": [
+      "clothes",
+      "clothing",
+      "dress",
+      "fashion",
+      "heel",
+      "heels",
+      "high-heeled",
+      "shoe",
+      "shoes",
+      "shopping",
+      "stiletto",
+      "woman"
+    ],
+    "hiking_boot": [
+      "backpacking",
+      "boot",
+      "brown",
+      "camping",
+      "hiking",
+      "outdoors",
+      "shoe"
+    ],
+    "hippopotamus": [
+      "animal",
+      "hippo"
+    ],
+    "honey_pot": [
+      "barrel",
+      "bear",
+      "food",
+      "honey",
+      "honeypot",
+      "jar",
+      "pot",
+      "sweet"
+    ],
+    "hook": [
+      "catch",
+      "crook",
+      "curve",
+      "ensnare",
+      "point",
+      "selling"
+    ],
+    "horse": [
+      "animal",
+      "dressage",
+      "equine",
+      "face",
+      "farm",
+      "horse",
+      "horses"
+    ],
+    "horse_racing": [
+      "horse",
+      "jockey",
+      "racehorse",
+      "racing",
+      "riding",
+      "sport"
+    ],
+    "hospital": [
+      "building",
+      "doctor",
+      "medicine"
+    ],
+    "hot_pepper": [
+      "hot",
+      "pepper"
+    ],
+    "hotdog": [
+      "dog",
+      "frankfurter",
+      "hot",
+      "hotdog",
+      "sausage"
+    ],
+    "hotel": [
+      "building"
+    ],
+    "hotsprings": [
+      "hot",
+      "hotsprings",
+      "springs",
+      "steaming"
+    ],
+    "house": [
+      "building",
+      "country",
+      "heart",
+      "home",
+      "ranch",
+      "settle",
+      "simple",
+      "suburban",
+      "suburbia",
+      "where"
+    ],
+    "house_buildings": [
+      "house"
+    ],
+    "house_with_garden": [
+      "building",
+      "country",
+      "garden",
+      "heart",
+      "home",
+      "house",
+      "ranch",
+      "settle",
+      "simple",
+      "suburban",
+      "suburbia",
+      "where"
+    ],
+    "hut": [
+      "home",
+      "house",
+      "roundhouse",
+      "shelter",
+      "yurt"
+    ],
+    "hyacinth": [
+      "bloom",
+      "bluebonnet",
+      "flower",
+      "indigo",
+      "lavender",
+      "lilac",
+      "lupine",
+      "plant",
+      "purple",
+      "shrub",
+      "snapdragon",
+      "spring",
+      "violet"
+    ],
+    "i_love_you_hand_sign": [
+      "fingers",
+      "gesture",
+      "hand",
+      "ily",
+      "love",
+      "love-you",
+      "three",
+      "you"
+    ],
+    "ice_cream": [
+      "cream",
+      "dessert",
+      "food",
+      "ice",
+      "restaurant",
+      "sweet"
+    ],
+    "ice_cube": [
+      "cold",
+      "cube",
+      "iceberg"
+    ],
+    "ice_hockey_stick_and_puck": [
+      "game",
+      "hockey",
+      "ice",
+      "puck",
+      "stick"
+    ],
+    "ice_skate": [
+      "ice",
+      "skate",
+      "skating"
+    ],
+    "icecream": [
+      "cream",
+      "dessert",
+      "food",
+      "ice",
+      "icecream",
+      "restaurant",
+      "serve",
+      "soft",
+      "sweet"
+    ],
+    "identification_card": [
+      "card",
+      "credentials",
+      "document",
+      "id",
+      "identification",
+      "license",
+      "security"
+    ],
+    "incoming_envelope": [
+      "delivering",
+      "e-mail",
+      "email",
+      "envelope",
+      "incoming",
+      "letter",
+      "mail",
+      "receive",
+      "sent"
+    ],
+    "index_pointing_at_the_viewer": [
+      "at",
+      "finger",
+      "hand",
+      "index",
+      "pointing",
+      "poke",
+      "viewer",
+      "you"
+    ],
+    "information_desk_person": [
+      "fetch",
+      "flick",
+      "flip",
+      "gossip",
+      "hand",
+      "person",
+      "sarcasm",
+      "sarcastic",
+      "sassy",
+      "seriously",
+      "tipping",
+      "whatever"
+    ],
+    "iphone": [
+      "cell",
+      "communication",
+      "mobile",
+      "phone",
+      "telephone"
+    ],
+    "izakaya_lantern": [
+      "bar",
+      "lantern",
+      "light",
+      "paper",
+      "red",
+      "restaurant"
+    ],
+    "jack_o_lantern": [
+      "celebration",
+      "halloween",
+      "jack",
+      "lantern",
+      "pumpkin"
+    ],
+    "japan": [
+      "japan",
+      "map"
+    ],
+    "japanese_castle": [
+      "building",
+      "castle",
+      "japanese"
+    ],
+    "jar": [
+      "condiment",
+      "container",
+      "empty",
+      "nothing",
+      "sauce",
+      "store"
+    ],
+    "jeans": [
+      "blue",
+      "casual",
+      "clothes",
+      "clothing",
+      "denim",
+      "dressed",
+      "pants",
+      "shopping",
+      "trousers",
+      "weekend"
+    ],
+    "jellyfish": [
+      "animal",
+      "aquarium",
+      "burn",
+      "invertebrate",
+      "jelly",
+      "life",
+      "marine",
+      "ocean",
+      "ouch",
+      "plankton",
+      "sea",
+      "sting",
+      "stinger",
+      "tentacles"
+    ],
+    "jigsaw": [
+      "clue",
+      "interlocking",
+      "jigsaw",
+      "piece",
+      "puzzle"
+    ],
+    "joystick": [
+      "game",
+      "video",
+      "videogame"
+    ],
+    "judge": [
+      "justice",
+      "law",
+      "scales"
+    ],
+    "juggling": [
+      "act",
+      "balance",
+      "balancing",
+      "handle",
+      "juggle",
+      "juggling",
+      "manage",
+      "multitask",
+      "person",
+      "skill"
+    ],
+    "kangaroo": [
+      "animal",
+      "joey",
+      "jump",
+      "marsupial"
+    ],
+    "key": [
+      "keys",
+      "lock",
+      "major",
+      "password",
+      "unlock"
+    ],
+    "keyboard": [
+      "computer"
+    ],
+    "kimono": [
+      "clothing",
+      "comfortable"
+    ],
+    "kite": [
+      "fly",
+      "soar"
+    ],
+    "kiwifruit": [
+      "food",
+      "fruit",
+      "kiwi"
+    ],
+    "kneeling_person": [
+      "kneel",
+      "kneeling",
+      "knees",
+      "person"
+    ],
+    "knife_fork_plate": [
+      "cooking",
+      "dinner",
+      "eat",
+      "fork",
+      "knife",
+      "plate"
+    ],
+    "knot": [
+      "cord",
+      "rope",
+      "tangled",
+      "tie",
+      "twine",
+      "twist"
+    ],
+    "koala": [
+      "animal",
+      "australia",
+      "bear",
+      "down",
+      "face",
+      "marsupial",
+      "under"
+    ],
+    "lab_coat": [
+      "clothes",
+      "coat",
+      "doctor",
+      "dr",
+      "experiment",
+      "jacket",
+      "lab",
+      "scientist",
+      "white"
+    ],
+    "label": [
+      "tag"
+    ],
+    "lacrosse": [
+      "ball",
+      "goal",
+      "sports",
+      "stick"
+    ],
+    "ladder": [
+      "climb",
+      "rung",
+      "step"
+    ],
+    "ladybug": [
+      "animal",
+      "beetle",
+      "garden",
+      "insect",
+      "lady",
+      "ladybird",
+      "ladybug",
+      "nature"
+    ],
+    "last_quarter_moon": [
+      "last",
+      "moon",
+      "quarter",
+      "space"
+    ],
+    "last_quarter_moon_with_face": [
+      "dreams",
+      "face",
+      "last",
+      "moon",
+      "quarter"
+    ],
+    "leafless_tree": [
+      "bare",
+      "barren",
+      "branches",
+      "dead",
+      "drought",
+      "leafless",
+      "tree",
+      "trunk",
+      "winter",
+      "wood"
+    ],
+    "leafy_green": [
+      "bok",
+      "burgers",
+      "cabbage",
+      "choy",
+      "green",
+      "kale",
+      "leafy",
+      "lettuce",
+      "salad"
+    ],
+    "leaves": [
+      "blow",
+      "flutter",
+      "fluttering",
+      "leaf",
+      "wind"
+    ],
+    "ledger": [
+      "notebook"
+    ],
+    "left-facing_fist": [
+      "fist",
+      "left-facing",
+      "leftwards"
+    ],
+    "left_luggage": [
+      "baggage",
+      "case",
+      "left",
+      "locker",
+      "luggage"
+    ],
+    "left_right_arrow": [
+      "arrow",
+      "left-right"
+    ],
+    "leftwards_arrow_with_hook": [
+      "arrow",
+      "curving",
+      "left",
+      "right"
+    ],
+    "leftwards_hand": [
+      "hand",
+      "handshake",
+      "hold",
+      "left",
+      "leftward",
+      "leftwards",
+      "reach",
+      "shake"
+    ],
+    "leftwards_pushing_hand": [
+      "block",
+      "five",
+      "halt",
+      "hand",
+      "high",
+      "hold",
+      "leftward",
+      "leftwards",
+      "pause",
+      "push",
+      "pushing",
+      "refuse",
+      "slap",
+      "stop",
+      "wait"
+    ],
+    "leg": [
+      "bent",
+      "foot",
+      "kick",
+      "knee",
+      "limb"
+    ],
+    "lemon": [
+      "citrus",
+      "fruit",
+      "sour"
+    ],
+    "leo": [
+      "horoscope",
+      "leo",
+      "lion",
+      "zodiac"
+    ],
+    "leopard": [
+      "animal",
+      "big",
+      "cat",
+      "predator",
+      "zoo"
+    ],
+    "level_slider": [
+      "level",
+      "music",
+      "slider"
+    ],
+    "libra": [
+      "balance",
+      "horoscope",
+      "justice",
+      "libra",
+      "scales",
+      "zodiac"
+    ],
+    "light_rail": [
+      "arrived",
+      "light",
+      "monorail",
+      "rail",
+      "railway"
+    ],
+    "lightning": [
+      "cloud",
+      "lightning",
+      "weather"
+    ],
+    "lime": [
+      "acidity",
+      "citrus",
+      "cocktail",
+      "fruit",
+      "garnish",
+      "key",
+      "mojito",
+      "refreshing",
+      "salsa",
+      "sour",
+      "tangy",
+      "tequila",
+      "tropical",
+      "zest"
+    ],
+    "link": [
+      "links"
+    ],
+    "linked_paperclips": [
+      "link",
+      "linked",
+      "paperclip",
+      "paperclips"
+    ],
+    "lion_face": [
+      "alpha",
+      "animal",
+      "face",
+      "leo",
+      "mane",
+      "order",
+      "rawr",
+      "roar",
+      "safari",
+      "strong",
+      "zodiac"
+    ],
+    "lips": [
+      "beauty",
+      "body",
+      "kiss",
+      "kissing",
+      "lips",
+      "lipstick"
+    ],
+    "lipstick": [
+      "cosmetics",
+      "date",
+      "makeup"
+    ],
+    "lizard": [
+      "animal",
+      "reptile"
+    ],
+    "llama": [
+      "alpaca",
+      "animal",
+      "guanaco",
+      "vicuña",
+      "wool"
+    ],
+    "lobster": [
+      "animal",
+      "bisque",
+      "claws",
+      "seafood"
+    ],
+    "lock": [
+      "closed",
+      "lock",
+      "private"
+    ],
+    "lock_with_ink_pen": [
+      "ink",
+      "lock",
+      "locked",
+      "nib",
+      "pen",
+      "privacy"
+    ],
+    "lollipop": [
+      "candy",
+      "dessert",
+      "food",
+      "restaurant",
+      "sweet"
+    ],
+    "long_drum": [
+      "beat",
+      "conga",
+      "drum",
+      "instrument",
+      "long",
+      "rhythm"
+    ],
+    "lotion_bottle": [
+      "bottle",
+      "lotion",
+      "moisturizer",
+      "shampoo",
+      "sunscreen"
+    ],
+    "lotus": [
+      "beauty",
+      "buddhism",
+      "calm",
+      "flower",
+      "hinduism",
+      "peace",
+      "purity",
+      "serenity"
+    ],
+    "loud_sound": [
+      "high",
+      "loud",
+      "music",
+      "sound",
+      "speaker",
+      "volume"
+    ],
+    "loudspeaker": [
+      "address",
+      "communication",
+      "loud",
+      "public",
+      "sound"
+    ],
+    "love_hotel": [
+      "building",
+      "hotel",
+      "love"
+    ],
+    "low_battery": [
+      "battery",
+      "drained",
+      "electronic",
+      "energy",
+      "low",
+      "power"
+    ],
+    "lower_left_ballpoint_pen": [
+      "ballpoint"
+    ],
+    "lower_left_crayon": [
+      "crayon"
+    ],
+    "lower_left_fountain_pen": [
+      "fountain",
+      "pen"
+    ],
+    "lower_left_paintbrush": [
+      "painting"
+    ],
+    "luggage": [
+      "bag",
+      "packing",
+      "roller",
+      "suitcase",
+      "travel"
+    ],
+    "lungs": [
+      "breath",
+      "breathe",
+      "exhalation",
+      "inhalation",
+      "lung",
+      "organ",
+      "respiration"
+    ],
+    "mag": [
+      "glass",
+      "lab",
+      "left",
+      "left-pointing",
+      "magnifying",
+      "science",
+      "search",
+      "tilted",
+      "tool"
+    ],
+    "mag_right": [
+      "contact",
+      "glass",
+      "lab",
+      "magnifying",
+      "right",
+      "right-pointing",
+      "science",
+      "search",
+      "tilted",
+      "tool"
+    ],
+    "mage": [
+      "fantasy",
+      "magic",
+      "play",
+      "sorcerer",
+      "sorceress",
+      "sorcery",
+      "spell",
+      "summon",
+      "witch",
+      "wizard"
+    ],
+    "magic_wand": [
+      "magic",
+      "magician",
+      "wand",
+      "witch",
+      "wizard"
+    ],
+    "magnet": [
+      "attraction",
+      "horseshoe",
+      "magnetic",
+      "negative",
+      "positive",
+      "shape",
+      "u"
+    ],
+    "mahjong": [
+      "dragon",
+      "game",
+      "mahjong",
+      "red"
+    ],
+    "mailbox": [
+      "closed",
+      "communication",
+      "flag",
+      "mail",
+      "mailbox",
+      "postbox",
+      "raised"
+    ],
+    "mailbox_closed": [
+      "closed",
+      "flag",
+      "lowered",
+      "mail",
+      "mailbox",
+      "postbox"
+    ],
+    "mailbox_with_mail": [
+      "flag",
+      "mail",
+      "mailbox",
+      "open",
+      "postbox",
+      "raised"
+    ],
+    "mailbox_with_no_mail": [
+      "flag",
+      "lowered",
+      "mail",
+      "mailbox",
+      "open",
+      "postbox"
+    ],
+    "male-detective": [
+      "detective",
+      "man",
+      "sleuth",
+      "spy"
+    ],
+    "male_sign": [
+      "male",
+      "man",
+      "sign"
+    ],
+    "mammoth": [
+      "animal",
+      "extinction",
+      "large",
+      "tusk",
+      "wooly"
+    ],
+    "man": [
+      "adult",
+      "bro"
+    ],
+    "man-bouncing-ball": [
+      "athletic",
+      "ball",
+      "basketball",
+      "bouncing",
+      "championship",
+      "dribble",
+      "man",
+      "net",
+      "player",
+      "throw"
+    ],
+    "man-boy": [
+      "boy",
+      "child",
+      "family",
+      "man"
+    ],
+    "man-boy-boy": [
+      "boy",
+      "child",
+      "family",
+      "man"
+    ],
+    "man-girl": [
+      "child",
+      "family",
+      "girl",
+      "man"
+    ],
+    "man-girl-boy": [
+      "boy",
+      "child",
+      "family",
+      "girl",
+      "man"
+    ],
+    "man-girl-girl": [
+      "child",
+      "family",
+      "girl",
+      "man"
+    ],
+    "man-golfing": [
+      "ball",
+      "birdie",
+      "caddy",
+      "driving",
+      "golf",
+      "golfing",
+      "green",
+      "man",
+      "pga",
+      "putt",
+      "range",
+      "tee"
+    ],
+    "man-heart-man": [
+      "anniversary",
+      "babe",
+      "bae",
+      "couple",
+      "dating",
+      "heart",
+      "kiss",
+      "love",
+      "man",
+      "person",
+      "relationship",
+      "romance",
+      "together",
+      "you"
+    ],
+    "man-lifting-weights": [
+      "barbell",
+      "bodybuilder",
+      "deadlift",
+      "lifter",
+      "lifting",
+      "man",
+      "powerlifting",
+      "weight",
+      "weightlifter",
+      "weights",
+      "workout"
+    ],
+    "man-man-boy": [
+      "boy",
+      "child",
+      "family",
+      "man"
+    ],
+    "man-man-boy-boy": [
+      "boy",
+      "child",
+      "family",
+      "man"
+    ],
+    "man-man-girl": [
+      "child",
+      "family",
+      "girl",
+      "man"
+    ],
+    "man-man-girl-boy": [
+      "boy",
+      "child",
+      "family",
+      "girl",
+      "man"
+    ],
+    "man-man-girl-girl": [
+      "child",
+      "family",
+      "girl",
+      "man"
+    ],
+    "man-woman-boy": [
+      "boy",
+      "child",
+      "family",
+      "man",
+      "woman"
+    ],
+    "man-woman-boy-boy": [
+      "boy",
+      "child",
+      "family",
+      "man",
+      "woman"
+    ],
+    "man-woman-girl": [
+      "child",
+      "family",
+      "girl",
+      "man",
+      "woman"
+    ],
+    "man-woman-girl-boy": [
+      "boy",
+      "child",
+      "family",
+      "girl",
+      "man",
+      "woman"
+    ],
+    "man-woman-girl-girl": [
+      "child",
+      "family",
+      "girl",
+      "man",
+      "woman"
+    ],
+    "man_and_woman_holding_hands": [
+      "bae",
+      "bestie",
+      "bff",
+      "couple",
+      "dating",
+      "flirt",
+      "friends",
+      "hand",
+      "hold",
+      "man",
+      "twins",
+      "woman"
+    ],
+    "man_dancing": [
+      "dance",
+      "dancer",
+      "dancing",
+      "elegant",
+      "festive",
+      "flair",
+      "flamenco",
+      "groove",
+      "let’s",
+      "man",
+      "salsa",
+      "tango"
+    ],
+    "man_in_business_suit_levitating": [
+      "business",
+      "levitating",
+      "person",
+      "suit"
+    ],
+    "man_kneeling_facing_right": [
+      "facing",
+      "kneel",
+      "kneeling",
+      "knees",
+      "man",
+      "right"
+    ],
+    "man_running_facing_right": [
+      "facing",
+      "fast",
+      "hurry",
+      "man",
+      "marathon",
+      "move",
+      "quick",
+      "race",
+      "racing",
+      "right",
+      "run",
+      "rush",
+      "speed"
+    ],
+    "man_walking_facing_right": [
+      "amble",
+      "facing",
+      "gait",
+      "hike",
+      "man",
+      "pace",
+      "pedestrian",
+      "right",
+      "stride",
+      "stroll",
+      "walk",
+      "walking"
+    ],
+    "man_with_gua_pi_mao": [
+      "cap",
+      "chinese",
+      "gua",
+      "guapi",
+      "hat",
+      "mao",
+      "person",
+      "pi",
+      "skullcap"
+    ],
+    "man_with_turban": [
+      "person",
+      "turban",
+      "wearing"
+    ],
+    "mango": [
+      "food",
+      "fruit",
+      "tropical"
+    ],
+    "mans_shoe": [
+      "brown",
+      "clothes",
+      "clothing",
+      "feet",
+      "foot",
+      "kick",
+      "man",
+      "man’s",
+      "shoe",
+      "shoes",
+      "shopping"
+    ],
+    "mantelpiece_clock": [
+      "clock",
+      "mantelpiece",
+      "time"
+    ],
+    "manual_wheelchair": [
+      "accessibility",
+      "manual",
+      "wheelchair"
+    ],
+    "maple_leaf": [
+      "falling",
+      "leaf",
+      "maple"
+    ],
+    "maracas": [
+      "cha",
+      "dance",
+      "instrument",
+      "music",
+      "party",
+      "percussion",
+      "rattle",
+      "shake",
+      "shaker"
+    ],
+    "martial_arts_uniform": [
+      "arts",
+      "judo",
+      "karate",
+      "martial",
+      "taekwondo",
+      "uniform"
+    ],
+    "massage": [
+      "face",
+      "getting",
+      "headache",
+      "massage",
+      "person",
+      "relax",
+      "relaxing",
+      "salon",
+      "soothe",
+      "spa",
+      "tension",
+      "therapy",
+      "treatment"
+    ],
+    "mate_drink": [
+      "drink"
+    ],
+    "meat_on_bone": [
+      "bone",
+      "meat"
+    ],
+    "mechanic": [
+      "electrician",
+      "plumber",
+      "tradesperson"
+    ],
+    "mechanical_arm": [
+      "accessibility",
+      "arm",
+      "mechanical",
+      "prosthetic"
+    ],
+    "mechanical_leg": [
+      "accessibility",
+      "leg",
+      "mechanical",
+      "prosthetic"
+    ],
+    "medal": [
+      "award",
+      "celebration",
+      "medal",
+      "military"
+    ],
+    "mega": [
+      "cheering",
+      "sound"
+    ],
+    "melon": [
+      "cantaloupe",
+      "fruit"
+    ],
+    "memo": [
+      "communication",
+      "media",
+      "notes",
+      "pencil"
+    ],
+    "mens": [
+      "bathroom",
+      "lavatory",
+      "man",
+      "men’s",
+      "restroom",
+      "room",
+      "toilet",
+      "wc"
+    ],
+    "merperson": [
+      "creature",
+      "fairytale",
+      "folklore",
+      "ocean",
+      "sea",
+      "siren",
+      "trident"
+    ],
+    "metro": [
+      "subway",
+      "travel"
+    ],
+    "microbe": [
+      "amoeba",
+      "bacteria",
+      "science",
+      "virus"
+    ],
+    "microphone": [
+      "karaoke",
+      "mic",
+      "music",
+      "sing",
+      "sound"
+    ],
+    "microscope": [
+      "experiment",
+      "lab",
+      "science",
+      "tool"
+    ],
+    "military_helmet": [
+      "army",
+      "helmet",
+      "military",
+      "soldier",
+      "war",
+      "warrior"
+    ],
+    "milky_way": [
+      "milky",
+      "space",
+      "way"
+    ],
+    "minibus": [
+      "bus",
+      "drive",
+      "van",
+      "vehicle"
+    ],
+    "minidisc": [
+      "computer",
+      "disk",
+      "minidisk",
+      "optical"
+    ],
+    "mirror": [
+      "makeup",
+      "reflection",
+      "reflector",
+      "speculum"
+    ],
+    "mirror_ball": [
+      "ball",
+      "dance",
+      "disco",
+      "glitter",
+      "mirror",
+      "party"
+    ],
+    "money_with_wings": [
+      "bank",
+      "banknote",
+      "bill",
+      "billion",
+      "cash",
+      "dollar",
+      "fly",
+      "million",
+      "money",
+      "note",
+      "pay",
+      "wings"
+    ],
+    "moneybag": [
+      "bag",
+      "bank",
+      "bet",
+      "billion",
+      "cash",
+      "cost",
+      "dollar",
+      "gold",
+      "million",
+      "money",
+      "moneybag",
+      "paid",
+      "paying",
+      "pot",
+      "rich",
+      "win"
+    ],
+    "monkey": [
+      "animal",
+      "banana"
+    ],
+    "monkey_face": [
+      "animal",
+      "banana",
+      "face",
+      "monkey"
+    ],
+    "monorail": [
+      "vehicle"
+    ],
+    "moon": [
+      "gibbous",
+      "moon",
+      "space",
+      "waxing"
+    ],
+    "moon_cake": [
+      "autumn",
+      "cake",
+      "festival",
+      "moon",
+      "yuèbǐng"
+    ],
+    "moose": [
+      "alces",
+      "animal",
+      "antlers",
+      "elk",
+      "mammal"
+    ],
+    "mortar_board": [
+      "cap",
+      "celebration",
+      "clothing",
+      "education",
+      "graduation",
+      "hat",
+      "scholar"
+    ],
+    "mosquito": [
+      "bite",
+      "disease",
+      "fever",
+      "insect",
+      "malaria",
+      "pest",
+      "virus"
+    ],
+    "mostly_sunny": [
+      "behind",
+      "cloud",
+      "sun",
+      "weather"
+    ],
+    "motor_boat": [
+      "boat",
+      "motor",
+      "motorboat"
+    ],
+    "motor_scooter": [
+      "motor",
+      "scooter"
+    ],
+    "motorized_wheelchair": [
+      "accessibility",
+      "motorized",
+      "wheelchair"
+    ],
+    "motorway": [
+      "highway",
+      "road"
+    ],
+    "mount_fuji": [
+      "fuji",
+      "mount",
+      "mountain",
+      "nature"
+    ],
+    "mountain": [
+      "mountain"
+    ],
+    "mountain_bicyclist": [
+      "bicycle",
+      "bicyclist",
+      "bike",
+      "biking",
+      "cycle",
+      "cyclist",
+      "mountain",
+      "person",
+      "riding",
+      "sport"
+    ],
+    "mountain_cableway": [
+      "cable",
+      "cableway",
+      "gondola",
+      "lift",
+      "mountain",
+      "ski"
+    ],
+    "mountain_railway": [
+      "car",
+      "mountain",
+      "railway",
+      "trip"
+    ],
+    "mouse": [
+      "animal",
+      "face",
+      "mouse"
+    ],
+    "mouse2": [
+      "animal",
+      "animals"
+    ],
+    "mouse_trap": [
+      "bait",
+      "cheese",
+      "lure",
+      "mouse",
+      "mousetrap",
+      "snare",
+      "trap"
+    ],
+    "movie_camera": [
+      "bollywood",
+      "camera",
+      "cinema",
+      "film",
+      "hollywood",
+      "movie",
+      "record"
+    ],
+    "moyai": [
+      "face",
+      "moyai",
+      "statue",
+      "stoneface",
+      "travel"
+    ],
+    "mrs_claus": [
+      "celebration",
+      "christmas",
+      "claus",
+      "fairy",
+      "fantasy",
+      "holiday",
+      "merry",
+      "mother",
+      "mrs",
+      "santa",
+      "tale",
+      "xmas"
+    ],
+    "muscle": [
+      "arm",
+      "beast",
+      "bench",
+      "biceps",
+      "bodybuilder",
+      "bro",
+      "curls",
+      "flex",
+      "gains",
+      "gym",
+      "jacked",
+      "muscle",
+      "press",
+      "ripped",
+      "strong",
+      "weightlift"
+    ],
+    "mushroom": [
+      "fungus",
+      "toadstool"
+    ],
+    "musical_keyboard": [
+      "instrument",
+      "keyboard",
+      "music",
+      "musical",
+      "piano"
+    ],
+    "musical_note": [
+      "music",
+      "musical",
+      "note",
+      "sound"
+    ],
+    "musical_score": [
+      "music",
+      "musical",
+      "note",
+      "score"
+    ],
+    "mute": [
+      "mute",
+      "muted",
+      "quiet",
+      "silent",
+      "sound",
+      "speaker"
+    ],
+    "mx_claus": [
+      "celebration",
+      "christmas",
+      "claus",
+      "fairy",
+      "fantasy",
+      "holiday",
+      "merry",
+      "mx",
+      "santa",
+      "tale",
+      "xmas"
+    ],
+    "nail_care": [
+      "bored",
+      "care",
+      "cosmetics",
+      "done",
+      "makeup",
+      "manicure",
+      "nail",
+      "polish",
+      "whatever"
+    ],
+    "national_park": [
+      "national",
+      "park"
+    ],
+    "nazar_amulet": [
+      "amulet",
+      "bead",
+      "blue",
+      "charm",
+      "evil-eye",
+      "nazar",
+      "talisman"
+    ],
+    "necktie": [
+      "clothing",
+      "employed",
+      "serious",
+      "shirt",
+      "tie"
+    ],
+    "nest_with_eggs": [
+      "bird",
+      "branch",
+      "egg",
+      "eggs",
+      "nest",
+      "nesting"
+    ],
+    "nesting_dolls": [
+      "babooshka",
+      "baboushka",
+      "babushka",
+      "doll",
+      "dolls",
+      "matryoshka",
+      "nesting",
+      "russia"
+    ],
+    "new_moon": [
+      "dark",
+      "moon",
+      "new",
+      "space"
+    ],
+    "new_moon_with_face": [
+      "face",
+      "moon",
+      "new",
+      "space"
+    ],
+    "newspaper": [
+      "communication",
+      "news",
+      "paper"
+    ],
+    "night_with_stars": [
+      "night",
+      "star",
+      "stars"
+    ],
+    "ninja": [
+      "assassin",
+      "fight",
+      "fighter",
+      "hidden",
+      "person",
+      "secret",
+      "skills",
+      "sly",
+      "soldier",
+      "stealth",
+      "war"
+    ],
+    "no_bell": [
+      "bell",
+      "forbidden",
+      "mute",
+      "no",
+      "not",
+      "prohibited",
+      "quiet",
+      "silent",
+      "slash",
+      "sound"
+    ],
+    "no_good": [
+      "forbidden",
+      "gesture",
+      "hand",
+      "no",
+      "not",
+      "person",
+      "prohibit"
+    ],
+    "nose": [
+      "body",
+      "noses",
+      "nosey",
+      "odor",
+      "smell",
+      "smells"
+    ],
+    "notebook": [
+      "notebook"
+    ],
+    "notebook_with_decorative_cover": [
+      "book",
+      "cover",
+      "decorated",
+      "decorative",
+      "education",
+      "notebook",
+      "school",
+      "writing"
+    ],
+    "notes": [
+      "music",
+      "musical",
+      "note",
+      "notes",
+      "sound"
+    ],
+    "nut_and_bolt": [
+      "bolt",
+      "home",
+      "improvement",
+      "nut",
+      "tool"
+    ],
+    "ocean": [
+      "nature",
+      "ocean",
+      "surf",
+      "surfer",
+      "surfing",
+      "water",
+      "wave"
+    ],
+    "octopus": [
+      "animal",
+      "creature",
+      "ocean"
+    ],
+    "oden": [
+      "food",
+      "kebab",
+      "restaurant",
+      "seafood",
+      "skewer",
+      "stick"
+    ],
+    "office": [
+      "building",
+      "city",
+      "cubical",
+      "job",
+      "office"
+    ],
+    "office_worker": [
+      "architect",
+      "business",
+      "manager",
+      "office",
+      "white-collar",
+      "worker"
+    ],
+    "oil_drum": [
+      "drum",
+      "oil"
+    ],
+    "ok_hand": [
+      "awesome",
+      "bet",
+      "dope",
+      "fleek",
+      "fosho",
+      "got",
+      "gotcha",
+      "hand",
+      "legit",
+      "ok",
+      "okay",
+      "pinch",
+      "rad",
+      "sure",
+      "sweet",
+      "three"
+    ],
+    "ok_woman": [
+      "exercise",
+      "gesture",
+      "gesturing",
+      "hand",
+      "ok",
+      "omg",
+      "person"
+    ],
+    "old_key": [
+      "clue",
+      "key",
+      "lock",
+      "old"
+    ],
+    "older_adult": [
+      "adult",
+      "elderly",
+      "grandparent",
+      "old",
+      "person",
+      "wise"
+    ],
+    "older_man": [
+      "adult",
+      "bald",
+      "elderly",
+      "gramps",
+      "grandfather",
+      "grandpa",
+      "man",
+      "old",
+      "wise"
+    ],
+    "older_woman": [
+      "adult",
+      "elderly",
+      "grandma",
+      "grandmother",
+      "granny",
+      "lady",
+      "old",
+      "wise",
+      "woman"
+    ],
+    "olive": [
+      "food"
+    ],
+    "on": [
+      "arrow",
+      "mark",
+      "on!"
+    ],
+    "oncoming_automobile": [
+      "automobile",
+      "car",
+      "cars",
+      "drove",
+      "oncoming",
+      "vehicle"
+    ],
+    "oncoming_bus": [
+      "bus",
+      "cars",
+      "oncoming"
+    ],
+    "oncoming_police_car": [
+      "car",
+      "oncoming",
+      "police"
+    ],
+    "oncoming_taxi": [
+      "cab",
+      "cabbie",
+      "cars",
+      "drove",
+      "hail",
+      "oncoming",
+      "taxi",
+      "yellow"
+    ],
+    "one-piece_swimsuit": [
+      "bathing",
+      "one-piece",
+      "suit",
+      "swimsuit"
+    ],
+    "onion": [
+      "flavoring"
+    ],
+    "open_file_folder": [
+      "file",
+      "folder",
+      "open"
+    ],
+    "open_hands": [
+      "hand",
+      "hands",
+      "hug",
+      "jazz",
+      "open",
+      "swerve"
+    ],
+    "ophiuchus": [
+      "bearer",
+      "ophiuchus",
+      "serpent",
+      "snake",
+      "zodiac"
+    ],
+    "orange_book": [
+      "book",
+      "education",
+      "fantasy",
+      "library",
+      "orange",
+      "reading"
+    ],
+    "orangutan": [
+      "animal",
+      "ape",
+      "monkey"
+    ],
+    "otter": [
+      "animal",
+      "fishing",
+      "playful"
+    ],
+    "outbox_tray": [
+      "box",
+      "email",
+      "letter",
+      "mail",
+      "outbox",
+      "sent",
+      "tray"
+    ],
+    "owl": [
+      "animal",
+      "bird",
+      "ornithology",
+      "wise"
+    ],
+    "ox": [
+      "animal",
+      "animals",
+      "bull",
+      "farm",
+      "taurus",
+      "zodiac"
+    ],
+    "oyster": [
+      "diving",
+      "pearl"
+    ],
+    "package": [
+      "box",
+      "communication",
+      "delivery",
+      "parcel",
+      "shipping"
+    ],
+    "page_facing_up": [
+      "document",
+      "facing",
+      "page",
+      "paper",
+      "up"
+    ],
+    "page_with_curl": [
+      "curl",
+      "document",
+      "page",
+      "paper"
+    ],
+    "pager": [
+      "communication"
+    ],
+    "palm_down_hand": [
+      "dismiss",
+      "down",
+      "drop",
+      "dropped",
+      "hand",
+      "palm",
+      "pick",
+      "shoo",
+      "up"
+    ],
+    "palm_tree": [
+      "beach",
+      "palm",
+      "plant",
+      "tree",
+      "tropical"
+    ],
+    "palm_up_hand": [
+      "beckon",
+      "catch",
+      "come",
+      "hand",
+      "hold",
+      "know",
+      "lift",
+      "me",
+      "offer",
+      "palm",
+      "tell"
+    ],
+    "palms_up_together": [
+      "cupped",
+      "dua",
+      "hands",
+      "palms",
+      "pray",
+      "prayer",
+      "together",
+      "up",
+      "wish"
+    ],
+    "pancakes": [
+      "breakfast",
+      "crêpe",
+      "food",
+      "hotcake",
+      "pancake"
+    ],
+    "panda_face": [
+      "animal",
+      "bamboo",
+      "face"
+    ],
+    "paperclip": [
+      "paperclip"
+    ],
+    "parachute": [
+      "hang-glide",
+      "parasail",
+      "skydive"
+    ],
+    "parrot": [
+      "animal",
+      "bird",
+      "ornithology",
+      "pirate",
+      "talk"
+    ],
+    "partly_sunny": [
+      "behind",
+      "cloud",
+      "cloudy",
+      "sun",
+      "weather"
+    ],
+    "partly_sunny_rain": [
+      "behind",
+      "cloud",
+      "rain",
+      "sun",
+      "weather"
+    ],
+    "passenger_ship": [
+      "passenger",
+      "ship"
+    ],
+    "passport_control": [
+      "control",
+      "passport"
+    ],
+    "pea_pod": [
+      "beans",
+      "beanstalk",
+      "edamame",
+      "legume",
+      "pea",
+      "pod",
+      "soybean",
+      "vegetable",
+      "veggie"
+    ],
+    "peace_symbol": [
+      "healing",
+      "peace",
+      "peaceful",
+      "symbol"
+    ],
+    "peacock": [
+      "animal",
+      "bird",
+      "colorful",
+      "ornithology",
+      "ostentatious",
+      "peahen",
+      "pretty",
+      "proud"
+    ],
+    "peanuts": [
+      "food",
+      "nut",
+      "peanut",
+      "vegetable"
+    ],
+    "pear": [
+      "fruit"
+    ],
+    "pencil2": [
+      "pencil"
+    ],
+    "penguin": [
+      "animal",
+      "antarctica",
+      "bird",
+      "ornithology"
+    ],
+    "people_holding_hands": [
+      "bae",
+      "bestie",
+      "bff",
+      "couple",
+      "dating",
+      "flirt",
+      "friends",
+      "hand",
+      "hold",
+      "people",
+      "twins"
+    ],
+    "people_hugging": [
+      "comfort",
+      "embrace",
+      "farewell",
+      "friendship",
+      "goodbye",
+      "hello",
+      "hug",
+      "hugging",
+      "love",
+      "people",
+      "thanks"
+    ],
+    "performing_arts": [
+      "actor",
+      "actress",
+      "art",
+      "arts",
+      "entertainment",
+      "mask",
+      "performing",
+      "theater",
+      "theatre",
+      "thespian"
+    ],
+    "person_climbing": [
+      "climb",
+      "climber",
+      "climbing",
+      "mountain",
+      "person",
+      "rock",
+      "scale",
+      "up"
+    ],
+    "person_doing_cartwheel": [
+      "active",
+      "cartwheel",
+      "cartwheeling",
+      "excited",
+      "flip",
+      "gymnastics",
+      "happy",
+      "person",
+      "somersault"
+    ],
+    "person_feeding_baby": [
+      "baby",
+      "feed",
+      "feeding",
+      "nanny",
+      "newborn",
+      "nursing",
+      "parent"
+    ],
+    "person_frowning": [
+      "annoyed",
+      "disappointed",
+      "disgruntled",
+      "disturbed",
+      "frown",
+      "frowning",
+      "frustrated",
+      "gesture",
+      "irritated",
+      "person",
+      "upset"
+    ],
+    "person_in_lotus_position": [
+      "cross",
+      "legged",
+      "legs",
+      "lotus",
+      "meditation",
+      "peace",
+      "person",
+      "position",
+      "relax",
+      "serenity",
+      "yoga",
+      "yogi",
+      "zen"
+    ],
+    "person_in_manual_wheelchair": [
+      "accessibility",
+      "manual",
+      "person",
+      "wheelchair"
+    ],
+    "person_in_manual_wheelchair_facing_right": [
+      "accessibility",
+      "facing",
+      "manual",
+      "person",
+      "right",
+      "wheelchair"
+    ],
+    "person_in_motorized_wheelchair": [
+      "accessibility",
+      "motorized",
+      "person",
+      "wheelchair"
+    ],
+    "person_in_motorized_wheelchair_facing_right": [
+      "accessibility",
+      "facing",
+      "motorized",
+      "person",
+      "right",
+      "wheelchair"
+    ],
+    "person_in_steamy_room": [
+      "day",
+      "luxurious",
+      "pamper",
+      "person",
+      "relax",
+      "room",
+      "sauna",
+      "spa",
+      "steam",
+      "steambath",
+      "unwind"
+    ],
+    "person_in_tuxedo": [
+      "formal",
+      "person",
+      "tuxedo",
+      "wedding"
+    ],
+    "person_kneeling_facing_right": [
+      "facing",
+      "kneel",
+      "kneeling",
+      "knees",
+      "person",
+      "right"
+    ],
+    "person_running_facing_right": [
+      "facing",
+      "fast",
+      "hurry",
+      "marathon",
+      "move",
+      "person",
+      "quick",
+      "race",
+      "racing",
+      "right",
+      "run",
+      "rush",
+      "speed"
+    ],
+    "person_walking_facing_right": [
+      "amble",
+      "facing",
+      "gait",
+      "hike",
+      "man",
+      "pace",
+      "pedestrian",
+      "person",
+      "right",
+      "stride",
+      "stroll",
+      "walk",
+      "walking"
+    ],
+    "person_with_ball": [
+      "athletic",
+      "ball",
+      "basketball",
+      "bouncing",
+      "championship",
+      "dribble",
+      "net",
+      "person",
+      "player",
+      "throw"
+    ],
+    "person_with_blond_hair": [
+      "blond",
+      "blond-haired",
+      "human",
+      "person"
+    ],
+    "person_with_crown": [
+      "crown",
+      "monarch",
+      "noble",
+      "person",
+      "regal",
+      "royal",
+      "royalty"
+    ],
+    "person_with_headscarf": [
+      "bandana",
+      "head",
+      "headscarf",
+      "hijab",
+      "kerchief",
+      "mantilla",
+      "tichel",
+      "woman"
+    ],
+    "person_with_pouting_face": [
+      "disappointed",
+      "downtrodden",
+      "frown",
+      "grimace",
+      "person",
+      "pouting",
+      "scowl",
+      "sulk",
+      "upset",
+      "whine"
+    ],
+    "person_with_probing_cane": [
+      "accessibility",
+      "blind",
+      "cane",
+      "person",
+      "probing",
+      "white"
+    ],
+    "person_with_white_cane_facing_right": [
+      "accessibility",
+      "blind",
+      "cane",
+      "facing",
+      "person",
+      "probing",
+      "right",
+      "white"
+    ],
+    "petri_dish": [
+      "bacteria",
+      "biologist",
+      "biology",
+      "culture",
+      "dish",
+      "lab",
+      "petri"
+    ],
+    "phoenix": [
+      "ascend",
+      "ascension",
+      "emerge",
+      "fantasy",
+      "firebird",
+      "glory",
+      "immortal",
+      "rebirth",
+      "reincarnation",
+      "reinvent",
+      "renewal",
+      "revival",
+      "revive",
+      "rise",
+      "transform"
+    ],
+    "phone": [
+      "phone"
+    ],
+    "pick": [
+      "hammer",
+      "mining",
+      "tool"
+    ],
+    "pickup_truck": [
+      "automobile",
+      "car",
+      "flatbed",
+      "pick-up",
+      "pickup",
+      "transportation",
+      "truck"
+    ],
+    "pie": [
+      "apple",
+      "filling",
+      "fruit",
+      "meat",
+      "pastry",
+      "pumpkin",
+      "slice"
+    ],
+    "pig": [
+      "animal",
+      "bacon",
+      "face",
+      "farm",
+      "pig",
+      "pork"
+    ],
+    "pig2": [
+      "animal",
+      "bacon",
+      "farm",
+      "pork",
+      "sow"
+    ],
+    "pig_nose": [
+      "animal",
+      "face",
+      "farm",
+      "nose",
+      "pig",
+      "smell",
+      "snout"
+    ],
+    "pilot": [
+      "plane"
+    ],
+    "pinata": [
+      "candy",
+      "celebrate",
+      "celebration",
+      "cinco",
+      "de",
+      "festive",
+      "mayo",
+      "party",
+      "pinada",
+      "pinata"
+    ],
+    "pinched_fingers": [
+      "fingers",
+      "gesture",
+      "hand",
+      "hold",
+      "huh",
+      "interrogation",
+      "patience",
+      "pinched",
+      "relax",
+      "sarcastic",
+      "ugh",
+      "what",
+      "zip"
+    ],
+    "pinching_hand": [
+      "amount",
+      "bit",
+      "fingers",
+      "hand",
+      "little",
+      "pinching",
+      "small",
+      "sort"
+    ],
+    "pineapple": [
+      "colada",
+      "fruit",
+      "pina",
+      "tropical"
+    ],
+    "pisces": [
+      "fish",
+      "horoscope",
+      "pisces",
+      "zodiac"
+    ],
+    "pizza": [
+      "cheese",
+      "food",
+      "hungry",
+      "pepperoni",
+      "slice"
+    ],
+    "placard": [
+      "card",
+      "demonstration",
+      "notice",
+      "picket",
+      "plaque",
+      "protest",
+      "sign"
+    ],
+    "playground_slide": [
+      "amusement",
+      "park",
+      "play",
+      "playground",
+      "playing",
+      "slide",
+      "sliding",
+      "theme"
+    ],
+    "plunger": [
+      "cup",
+      "force",
+      "plumber",
+      "poop",
+      "suction",
+      "toilet"
+    ],
+    "point_down": [
+      "backhand",
+      "down",
+      "finger",
+      "hand",
+      "index",
+      "point",
+      "pointing"
+    ],
+    "point_left": [
+      "backhand",
+      "finger",
+      "hand",
+      "index",
+      "left",
+      "point",
+      "pointing"
+    ],
+    "point_right": [
+      "backhand",
+      "finger",
+      "hand",
+      "index",
+      "point",
+      "pointing",
+      "right"
+    ],
+    "point_up": [
+      "finger",
+      "hand",
+      "index",
+      "point",
+      "pointing",
+      "this",
+      "up"
+    ],
+    "point_up_2": [
+      "backhand",
+      "finger",
+      "hand",
+      "index",
+      "point",
+      "pointing",
+      "up"
+    ],
+    "polar_bear": [
+      "animal",
+      "arctic",
+      "bear",
+      "polar",
+      "white"
+    ],
+    "police_car": [
+      "5–0",
+      "car",
+      "cops",
+      "patrol",
+      "police"
+    ],
+    "poodle": [
+      "animal",
+      "dog",
+      "fluffy"
+    ],
+    "popcorn": [
+      "corn",
+      "movie",
+      "pop"
+    ],
+    "post_office": [
+      "building",
+      "japanese",
+      "office",
+      "post"
+    ],
+    "postal_horn": [
+      "horn",
+      "post",
+      "postal"
+    ],
+    "postbox": [
+      "mail",
+      "mailbox"
+    ],
+    "potable_water": [
+      "drinking",
+      "potable",
+      "water"
+    ],
+    "potato": [
+      "food",
+      "vegetable"
+    ],
+    "potted_plant": [
+      "decor",
+      "grow",
+      "house",
+      "nurturing",
+      "plant",
+      "pot",
+      "potted"
+    ],
+    "pouch": [
+      "bag",
+      "clothes",
+      "clothing",
+      "clutch",
+      "dress",
+      "handbag",
+      "pouch",
+      "purse"
+    ],
+    "poultry_leg": [
+      "bone",
+      "chicken",
+      "drumstick",
+      "hungry",
+      "leg",
+      "poultry",
+      "turkey"
+    ],
+    "pound": [
+      "bank",
+      "banknote",
+      "bill",
+      "billion",
+      "cash",
+      "currency",
+      "money",
+      "note",
+      "pound",
+      "pounds"
+    ],
+    "pouring_liquid": [
+      "accident",
+      "drink",
+      "empty",
+      "glass",
+      "liquid",
+      "oops",
+      "pour",
+      "pouring",
+      "spill",
+      "water"
+    ],
+    "pray": [
+      "appreciate",
+      "ask",
+      "beg",
+      "blessed",
+      "bow",
+      "cmon",
+      "five",
+      "folded",
+      "gesture",
+      "hand",
+      "high",
+      "please",
+      "pray",
+      "thanks",
+      "thx"
+    ],
+    "pregnant_man": [
+      "belly",
+      "bloated",
+      "full",
+      "man",
+      "overeat",
+      "pregnant"
+    ],
+    "pregnant_person": [
+      "belly",
+      "bloated",
+      "full",
+      "overeat",
+      "person",
+      "pregnant",
+      "stuffed"
+    ],
+    "pregnant_woman": [
+      "pregnant",
+      "woman"
+    ],
+    "pretzel": [
+      "convoluted",
+      "twisted"
+    ],
+    "prince": [
+      "crown",
+      "fairy",
+      "fairytale",
+      "fantasy",
+      "king",
+      "royal",
+      "royalty",
+      "tale"
+    ],
+    "princess": [
+      "crown",
+      "fairy",
+      "fairytale",
+      "fantasy",
+      "queen",
+      "royal",
+      "royalty",
+      "tale"
+    ],
+    "printer": [
+      "computer"
+    ],
+    "probing_cane": [
+      "accessibility",
+      "blind",
+      "cane",
+      "probing",
+      "white"
+    ],
+    "purse": [
+      "clothes",
+      "clothing",
+      "coin",
+      "dress",
+      "fancy",
+      "handbag",
+      "shopping"
+    ],
+    "pushpin": [
+      "collage",
+      "pin"
+    ],
+    "put_litter_in_its_place": [
+      "bin",
+      "litter",
+      "litterbin",
+      "sign"
+    ],
+    "rabbit": [
+      "animal",
+      "bunny",
+      "face",
+      "pet",
+      "rabbit"
+    ],
+    "rabbit2": [
+      "animal",
+      "bunny",
+      "pet"
+    ],
+    "raccoon": [
+      "animal",
+      "curious",
+      "sly"
+    ],
+    "racehorse": [
+      "animal",
+      "equestrian",
+      "farm",
+      "racehorse",
+      "racing"
+    ],
+    "racing_car": [
+      "car",
+      "racing",
+      "zoom"
+    ],
+    "racing_motorcycle": [
+      "racing"
+    ],
+    "radio": [
+      "entertainment",
+      "tbt",
+      "video"
+    ],
+    "railway_car": [
+      "car",
+      "electric",
+      "railway",
+      "train",
+      "tram",
+      "travel",
+      "trolleybus"
+    ],
+    "railway_track": [
+      "railway",
+      "track",
+      "train"
+    ],
+    "rain_cloud": [
+      "cloud",
+      "rain",
+      "weather"
+    ],
+    "rainbow": [
+      "gay",
+      "genderqueer",
+      "glbt",
+      "glbtq",
+      "lesbian",
+      "lgbt",
+      "lgbtq",
+      "lgbtqia",
+      "nature",
+      "pride",
+      "queer",
+      "rain",
+      "trans",
+      "transgender",
+      "weather"
+    ],
+    "raised_back_of_hand": [
+      "back",
+      "backhand",
+      "hand",
+      "raised"
+    ],
+    "raised_hand_with_fingers_splayed": [
+      "finger",
+      "fingers",
+      "hand",
+      "raised",
+      "splayed",
+      "stop"
+    ],
+    "raising_hand": [
+      "gesture",
+      "hand",
+      "here",
+      "know",
+      "me",
+      "person",
+      "pick",
+      "question",
+      "raise",
+      "raising"
+    ],
+    "ram": [
+      "animal",
+      "aries",
+      "horns",
+      "male",
+      "sheep",
+      "zodiac",
+      "zoo"
+    ],
+    "ramen": [
+      "bowl",
+      "chopsticks",
+      "food",
+      "noodle",
+      "pho",
+      "ramen",
+      "soup",
+      "steaming"
+    ],
+    "rat": [
+      "animal"
+    ],
+    "razor": [
+      "sharp",
+      "shave"
+    ],
+    "receipt": [
+      "accounting",
+      "bookkeeping",
+      "evidence",
+      "invoice",
+      "proof"
+    ],
+    "red_envelope": [
+      "envelope",
+      "gift",
+      "good",
+      "hóngbāo",
+      "lai",
+      "luck",
+      "money",
+      "red",
+      "see"
+    ],
+    "red_haired_person": [
+      "adult",
+      "person",
+      "red hair"
+    ],
+    "reminder_ribbon": [
+      "celebration",
+      "reminder",
+      "ribbon"
+    ],
+    "restroom": [
+      "bathroom",
+      "lavatory",
+      "toilet",
+      "wc"
+    ],
+    "rhinoceros": [
+      "animal"
+    ],
+    "ribbon": [
+      "celebration"
+    ],
+    "rice": [
+      "cooked",
+      "food",
+      "rice"
+    ],
+    "rice_ball": [
+      "ball",
+      "food",
+      "japanese",
+      "rice"
+    ],
+    "rice_cracker": [
+      "cracker",
+      "food",
+      "rice"
+    ],
+    "rice_scene": [
+      "celebration",
+      "ceremony",
+      "moon",
+      "viewing"
+    ],
+    "right-facing_fist": [
+      "fist",
+      "right-facing",
+      "rightwards"
+    ],
+    "rightwards_hand": [
+      "hand",
+      "handshake",
+      "hold",
+      "reach",
+      "right",
+      "rightward",
+      "rightwards",
+      "shake"
+    ],
+    "rightwards_pushing_hand": [
+      "block",
+      "five",
+      "halt",
+      "hand",
+      "high",
+      "hold",
+      "pause",
+      "push",
+      "pushing",
+      "refuse",
+      "rightward",
+      "rightwards",
+      "slap",
+      "stop",
+      "wait"
+    ],
+    "ring": [
+      "diamond",
+      "engaged",
+      "engagement",
+      "married",
+      "romance",
+      "shiny",
+      "sparkling",
+      "wedding"
+    ],
+    "ring_buoy": [
+      "buoy",
+      "float",
+      "life",
+      "lifesaver",
+      "preserver",
+      "rescue",
+      "ring",
+      "safety",
+      "save",
+      "saver",
+      "swim"
+    ],
+    "ringed_planet": [
+      "planet",
+      "ringed",
+      "saturn",
+      "saturnine"
+    ],
+    "rock": [
+      "boulder",
+      "heavy",
+      "solid",
+      "stone",
+      "tough"
+    ],
+    "rocket": [
+      "launch",
+      "rockets",
+      "space",
+      "travel"
+    ],
+    "roll_of_paper": [
+      "paper",
+      "roll",
+      "toilet",
+      "towels"
+    ],
+    "rolled_up_newspaper": [
+      "news",
+      "newspaper",
+      "paper",
+      "rolled",
+      "rolled-up"
+    ],
+    "roller_coaster": [
+      "amusement",
+      "coaster",
+      "park",
+      "roller",
+      "theme"
+    ],
+    "roller_skate": [
+      "blades",
+      "roller",
+      "skate",
+      "skates",
+      "sport"
+    ],
+    "rooster": [
+      "animal",
+      "bird",
+      "ornithology"
+    ],
+    "root_vegetable": [
+      "beet",
+      "food",
+      "garden",
+      "radish",
+      "root",
+      "salad",
+      "turnip",
+      "vegetable",
+      "vegetarian"
+    ],
+    "rose": [
+      "beauty",
+      "elegant",
+      "flower",
+      "love",
+      "plant",
+      "red",
+      "valentine"
+    ],
+    "rosette": [
+      "plant"
+    ],
+    "rotating_light": [
+      "alarm",
+      "alert",
+      "beacon",
+      "car",
+      "emergency",
+      "light",
+      "police",
+      "revolving",
+      "siren"
+    ],
+    "round_pushpin": [
+      "location",
+      "map",
+      "pin",
+      "pushpin",
+      "round"
+    ],
+    "rowboat": [
+      "boat",
+      "canoe",
+      "cruise",
+      "fishing",
+      "lake",
+      "oar",
+      "paddle",
+      "person",
+      "raft",
+      "river",
+      "row",
+      "rowboat",
+      "rowing"
+    ],
+    "rugby_football": [
+      "ball",
+      "football",
+      "rugby",
+      "sport"
+    ],
+    "runner": [
+      "fast",
+      "hurry",
+      "marathon",
+      "move",
+      "person",
+      "quick",
+      "race",
+      "racing",
+      "run",
+      "rush",
+      "speed"
+    ],
+    "running_shirt_with_sash": [
+      "athletics",
+      "running",
+      "sash",
+      "shirt"
+    ],
+    "safety_pin": [
+      "diaper",
+      "pin",
+      "punk",
+      "rock",
+      "safety"
+    ],
+    "safety_vest": [
+      "emergency",
+      "safety",
+      "vest"
+    ],
+    "sagittarius": [
+      "archer",
+      "horoscope",
+      "sagittarius",
+      "zodiac"
+    ],
+    "sake": [
+      "bar",
+      "beverage",
+      "bottle",
+      "cup",
+      "drink",
+      "restaurant"
+    ],
+    "salt": [
+      "condiment",
+      "flavor",
+      "mad",
+      "salty",
+      "shaker",
+      "taste",
+      "upset"
+    ],
+    "sandal": [
+      "clothing",
+      "sandal",
+      "shoe",
+      "woman",
+      "woman’s"
+    ],
+    "sandwich": [
+      "bread"
+    ],
+    "santa": [
+      "celebration",
+      "christmas",
+      "claus",
+      "fairy",
+      "fantasy",
+      "father",
+      "holiday",
+      "merry",
+      "santa",
+      "tale",
+      "xmas"
+    ],
+    "sari": [
+      "clothing",
+      "dress"
+    ],
+    "satellite": [
+      "space"
+    ],
+    "satellite_antenna": [
+      "aliens",
+      "antenna",
+      "contact",
+      "dish",
+      "satellite",
+      "science"
+    ],
+    "sauropod": [
+      "brachiosaurus",
+      "brontosaurus",
+      "dinosaur",
+      "diplodocus"
+    ],
+    "saxophone": [
+      "instrument",
+      "music",
+      "sax"
+    ],
+    "scales": [
+      "balance",
+      "justice",
+      "libra",
+      "scale",
+      "scales",
+      "tool",
+      "weight",
+      "zodiac"
+    ],
+    "scarf": [
+      "bundle",
+      "cold",
+      "neck",
+      "up"
+    ],
+    "school": [
+      "building"
+    ],
+    "school_satchel": [
+      "backpacking",
+      "bag",
+      "bookbag",
+      "education",
+      "rucksack",
+      "satchel",
+      "school"
+    ],
+    "scientist": [
+      "biologist",
+      "chemist",
+      "engineer",
+      "mathematician",
+      "physicist"
+    ],
+    "scissors": [
+      "cut",
+      "cutting",
+      "paper",
+      "tool"
+    ],
+    "scooter": [
+      "kick",
+      "scooter"
+    ],
+    "scorpion": [
+      "scorpio",
+      "scorpius",
+      "zodiac"
+    ],
+    "scorpius": [
+      "horoscope",
+      "scorpio",
+      "scorpion",
+      "scorpius",
+      "zodiac"
+    ],
+    "screwdriver": [
+      "flathead",
+      "handy",
+      "screw",
+      "tool"
+    ],
+    "scroll": [
+      "paper"
+    ],
+    "seal": [
+      "animal",
+      "lion",
+      "ocean",
+      "sea"
+    ],
+    "seat": [
+      "chair"
+    ],
+    "second_place_medal": [
+      "2nd",
+      "medal",
+      "place",
+      "second",
+      "silver"
+    ],
+    "seedling": [
+      "plant",
+      "sapling",
+      "sprout",
+      "young"
+    ],
+    "selfie": [
+      "camera",
+      "phone"
+    ],
+    "service_dog": [
+      "accessibility",
+      "animal",
+      "assistance",
+      "dog",
+      "service"
+    ],
+    "sewing_needle": [
+      "embroidery",
+      "needle",
+      "sew",
+      "sewing",
+      "stitches",
+      "sutures",
+      "tailoring",
+      "thread"
+    ],
+    "shallow_pan_of_food": [
+      "casserole",
+      "food",
+      "paella",
+      "pan",
+      "shallow"
+    ],
+    "shamrock": [
+      "irish",
+      "plant"
+    ],
+    "shark": [
+      "animal",
+      "fish"
+    ],
+    "shaved_ice": [
+      "dessert",
+      "ice",
+      "restaurant",
+      "shaved",
+      "sweet"
+    ],
+    "sheep": [
+      "animal",
+      "baa",
+      "farm",
+      "female",
+      "fluffy",
+      "lamb",
+      "sheep",
+      "wool"
+    ],
+    "shell": [
+      "animal",
+      "beach",
+      "conch",
+      "sea",
+      "shell",
+      "spiral"
+    ],
+    "shield": [
+      "weapon"
+    ],
+    "ship": [
+      "boat",
+      "passenger",
+      "travel"
+    ],
+    "shirt": [
+      "blue",
+      "casual",
+      "clothes",
+      "clothing",
+      "collar",
+      "dressed",
+      "shirt",
+      "shopping",
+      "tshirt",
+      "weekend"
+    ],
+    "shopping_bags": [
+      "bag",
+      "bags",
+      "hotel",
+      "shopping"
+    ],
+    "shopping_trolley": [
+      "cart",
+      "shopping",
+      "trolley"
+    ],
+    "shorts": [
+      "bathing",
+      "pants",
+      "suit",
+      "swimsuit",
+      "underwear"
+    ],
+    "shovel": [
+      "bury",
+      "dig",
+      "garden",
+      "hole",
+      "plant",
+      "scoop",
+      "snow",
+      "spade"
+    ],
+    "shower": [
+      "water"
+    ],
+    "shrimp": [
+      "food",
+      "shellfish",
+      "small"
+    ],
+    "shrug": [
+      "doubt",
+      "dunno",
+      "guess",
+      "idk",
+      "ignorance",
+      "indifference",
+      "knows",
+      "maybe",
+      "person",
+      "shrug",
+      "shrugging",
+      "whatever",
+      "who"
+    ],
+    "shushing_face": [
+      "face",
+      "quiet",
+      "shh",
+      "shush",
+      "shushing"
+    ],
+    "singer": [
+      "actor",
+      "entertainer",
+      "rock",
+      "rockstar",
+      "star"
+    ],
+    "six_pointed_star": [
+      "dotted",
+      "fortune",
+      "jewish",
+      "judaism",
+      "six-pointed",
+      "star"
+    ],
+    "skateboard": [
+      "board",
+      "skate",
+      "skater",
+      "wheels"
+    ],
+    "ski": [
+      "ski",
+      "snow",
+      "sport"
+    ],
+    "skier": [
+      "ski",
+      "snow"
+    ],
+    "skunk": [
+      "animal",
+      "stink"
+    ],
+    "sled": [
+      "luge",
+      "sledge",
+      "sleigh",
+      "snow",
+      "toboggan"
+    ],
+    "sleeping_accommodation": [
+      "bed",
+      "bedtime",
+      "good",
+      "goodnight",
+      "hotel",
+      "nap",
+      "night",
+      "person",
+      "sleep",
+      "tired",
+      "zzz"
+    ],
+    "sleuth_or_spy": [
+      "sleuth",
+      "spy"
+    ],
+    "slot_machine": [
+      "casino",
+      "gamble",
+      "gambling",
+      "game",
+      "machine",
+      "slot",
+      "slots"
+    ],
+    "sloth": [
+      "lazy",
+      "slow"
+    ],
+    "small_airplane": [
+      "aeroplane",
+      "airplane",
+      "plane",
+      "small"
+    ],
+    "snail": [
+      "animal",
+      "escargot",
+      "garden",
+      "nature",
+      "slug"
+    ],
+    "snake": [
+      "animal",
+      "bearer",
+      "ophiuchus",
+      "serpent",
+      "zodiac"
+    ],
+    "snow_capped_mountain": [
+      "cold",
+      "mountain",
+      "snow",
+      "snow-capped"
+    ],
+    "snow_cloud": [
+      "cloud",
+      "cold",
+      "snow",
+      "weather"
+    ],
+    "snowboarder": [
+      "ski",
+      "snow",
+      "snowboard",
+      "sport"
+    ],
+    "snowflake": [
+      "cold",
+      "snow",
+      "weather"
+    ],
+    "snowman": [
+      "cold",
+      "man",
+      "snow"
+    ],
+    "snowman_without_snow": [
+      "cold",
+      "man",
+      "snow",
+      "snowman"
+    ],
+    "soap": [
+      "bar",
+      "bathing",
+      "clean",
+      "cleaning",
+      "lather",
+      "soapdish"
+    ],
+    "soccer": [
+      "ball",
+      "football",
+      "futbol",
+      "soccer",
+      "sport"
+    ],
+    "socks": [
+      "stocking"
+    ],
+    "softball": [
+      "ball",
+      "glove",
+      "sports",
+      "underarm"
+    ],
+    "soon": [
+      "arrow",
+      "brb",
+      "omw",
+      "soon"
+    ],
+    "sound": [
+      "medium",
+      "sound",
+      "speaker",
+      "volume"
+    ],
+    "spades": [
+      "card",
+      "game",
+      "spade",
+      "suit"
+    ],
+    "spaghetti": [
+      "food",
+      "meatballs",
+      "pasta",
+      "restaurant"
+    ],
+    "sparkler": [
+      "boom",
+      "celebration",
+      "fireworks",
+      "sparkle"
+    ],
+    "sparkles": [
+      "*",
+      "magic",
+      "sparkle",
+      "star"
+    ],
+    "speaker": [
+      "low",
+      "soft",
+      "sound",
+      "speaker",
+      "volume"
+    ],
+    "speaking_head_in_silhouette": [
+      "face",
+      "head",
+      "silhouette",
+      "speak",
+      "speaking"
+    ],
+    "speech_balloon": [
+      "balloon",
+      "bubble",
+      "comic",
+      "dialog",
+      "message",
+      "sms",
+      "speech",
+      "talk",
+      "text",
+      "typing"
+    ],
+    "speedboat": [
+      "billionaire",
+      "boat",
+      "lake",
+      "luxury",
+      "millionaire",
+      "summer",
+      "travel"
+    ],
+    "spider": [
+      "animal",
+      "insect"
+    ],
+    "spider_web": [
+      "spider",
+      "web"
+    ],
+    "spiral_calendar_pad": [
+      "calendar",
+      "pad",
+      "spiral"
+    ],
+    "spiral_note_pad": [
+      "note",
+      "notepad",
+      "pad",
+      "spiral"
+    ],
+    "spock-hand": [
+      "finger",
+      "hand",
+      "hands",
+      "salute",
+      "vulcan"
+    ],
+    "sponge": [
+      "absorbing",
+      "cleaning",
+      "porous",
+      "soak"
+    ],
+    "spoon": [
+      "eat",
+      "tableware"
+    ],
+    "sports_medal": [
+      "award",
+      "gold",
+      "medal",
+      "sports",
+      "winner"
+    ],
+    "squid": [
+      "animal",
+      "food",
+      "mollusk"
+    ],
+    "stadium": [
+      "stadium"
+    ],
+    "standing_person": [
+      "person",
+      "stand",
+      "standing"
+    ],
+    "star": [
+      "astronomy",
+      "medium",
+      "stars",
+      "white"
+    ],
+    "star2": [
+      "glittery",
+      "glow",
+      "glowing",
+      "night",
+      "shining",
+      "sparkle",
+      "star",
+      "win"
+    ],
+    "stars": [
+      "falling",
+      "night",
+      "shooting",
+      "space",
+      "star"
+    ],
+    "station": [
+      "railway",
+      "train"
+    ],
+    "statue_of_liberty": [
+      "liberty",
+      "new",
+      "ny",
+      "nyc",
+      "statue",
+      "york"
+    ],
+    "steam_locomotive": [
+      "caboose",
+      "engine",
+      "railway",
+      "steam",
+      "train",
+      "trains",
+      "travel"
+    ],
+    "stethoscope": [
+      "doctor",
+      "heart",
+      "medicine"
+    ],
+    "stew": [
+      "food",
+      "pot",
+      "soup",
+      "stew"
+    ],
+    "straight_ruler": [
+      "angle",
+      "edge",
+      "math",
+      "ruler",
+      "straight",
+      "straightedge"
+    ],
+    "strawberry": [
+      "berry",
+      "fruit"
+    ],
+    "student": [
+      "graduate"
+    ],
+    "studio_microphone": [
+      "mic",
+      "microphone",
+      "music",
+      "studio"
+    ],
+    "stuffed_flatbread": [
+      "falafel",
+      "flatbread",
+      "food",
+      "gyro",
+      "kebab",
+      "stuffed"
+    ],
+    "sun_with_face": [
+      "beach",
+      "bright",
+      "day",
+      "face",
+      "heat",
+      "shine",
+      "sun",
+      "sunny",
+      "sunshine",
+      "weather"
+    ],
+    "sunflower": [
+      "flower",
+      "outdoors",
+      "plant",
+      "sun"
+    ],
+    "sunny": [
+      "bright",
+      "rays",
+      "space",
+      "sunny",
+      "weather"
+    ],
+    "sunrise": [
+      "morning",
+      "nature",
+      "sun"
+    ],
+    "sunrise_over_mountains": [
+      "morning",
+      "mountains",
+      "over",
+      "sun",
+      "sunrise"
+    ],
+    "superhero": [
+      "good",
+      "hero",
+      "superpower"
+    ],
+    "supervillain": [
+      "bad",
+      "criminal",
+      "evil",
+      "superpower",
+      "villain"
+    ],
+    "surfer": [
+      "beach",
+      "ocean",
+      "person",
+      "sport",
+      "surf",
+      "surfer",
+      "surfing",
+      "swell",
+      "waves"
+    ],
+    "sushi": [
+      "food"
+    ],
+    "suspension_railway": [
+      "railway",
+      "suspension"
+    ],
+    "swan": [
+      "animal",
+      "bird",
+      "cygnet",
+      "duckling",
+      "ornithology",
+      "ugly"
+    ],
+    "sweet_potato": [
+      "food",
+      "potato",
+      "roasted",
+      "sweet"
+    ],
+    "swimmer": [
+      "freestyle",
+      "person",
+      "sport",
+      "swim",
+      "swimmer",
+      "swimming",
+      "triathlon"
+    ],
+    "t-rex": [
+      "dinosaur",
+      "rex",
+      "t",
+      "t-rex",
+      "tyrannosaurus"
+    ],
+    "table_tennis_paddle_and_ball": [
+      "ball",
+      "bat",
+      "game",
+      "paddle",
+      "ping",
+      "pingpong",
+      "pong",
+      "table",
+      "tennis"
+    ],
+    "taco": [
+      "mexican"
+    ],
+    "tada": [
+      "awesome",
+      "birthday",
+      "celebrate",
+      "celebration",
+      "excited",
+      "hooray",
+      "party",
+      "popper",
+      "tada",
+      "woohoo"
+    ],
+    "takeout_box": [
+      "box",
+      "chopsticks",
+      "delivery",
+      "food",
+      "oyster",
+      "pail",
+      "takeout"
+    ],
+    "tamale": [
+      "food",
+      "mexican",
+      "pamonha",
+      "wrapped"
+    ],
+    "tanabata_tree": [
+      "banner",
+      "celebration",
+      "japanese",
+      "tanabata",
+      "tree"
+    ],
+    "tangerine": [
+      "c",
+      "citrus",
+      "fruit",
+      "nectarine",
+      "orange",
+      "vitamin"
+    ],
+    "taurus": [
+      "bull",
+      "horoscope",
+      "ox",
+      "taurus",
+      "zodiac"
+    ],
+    "taxi": [
+      "cab",
+      "cabbie",
+      "car",
+      "drive",
+      "vehicle",
+      "yellow"
+    ],
+    "tea": [
+      "beverage",
+      "cup",
+      "drink",
+      "handle",
+      "oolong",
+      "tea",
+      "teacup"
+    ],
+    "teacher": [
+      "instructor",
+      "lecturer",
+      "professor"
+    ],
+    "teapot": [
+      "brew",
+      "drink",
+      "food",
+      "pot",
+      "tea"
+    ],
+    "technologist": [
+      "coder",
+      "computer",
+      "developer",
+      "inventor",
+      "software"
+    ],
+    "teddy_bear": [
+      "bear",
+      "plaything",
+      "plush",
+      "stuffed",
+      "teddy",
+      "toy"
+    ],
+    "telephone_receiver": [
+      "communication",
+      "phone",
+      "receiver",
+      "telephone",
+      "voip"
+    ],
+    "telescope": [
+      "contact",
+      "extraterrestrial",
+      "science",
+      "tool"
+    ],
+    "tennis": [
+      "ball",
+      "racquet",
+      "sport"
+    ],
+    "tent": [
+      "camping"
+    ],
+    "test_tube": [
+      "chemist",
+      "chemistry",
+      "experiment",
+      "lab",
+      "science",
+      "test",
+      "tube"
+    ],
+    "the_horns": [
+      "finger",
+      "hand",
+      "horns",
+      "rock-on",
+      "sign"
+    ],
+    "thermometer": [
+      "weather"
+    ],
+    "thinking_face": [
+      "chin",
+      "consider",
+      "face",
+      "hmm",
+      "ponder",
+      "pondering",
+      "thinking",
+      "wondering"
+    ],
+    "third_place_medal": [
+      "3rd",
+      "bronze",
+      "medal",
+      "place",
+      "third"
+    ],
+    "thong_sandal": [
+      "beach",
+      "flip",
+      "flop",
+      "sandal",
+      "sandals",
+      "shoe",
+      "thong",
+      "thongs",
+      "zōri"
+    ],
+    "thought_balloon": [
+      "balloon",
+      "bubble",
+      "cartoon",
+      "cloud",
+      "comic",
+      "daydream",
+      "decisions",
+      "dream",
+      "idea",
+      "invent",
+      "invention",
+      "realize",
+      "think",
+      "thoughts",
+      "wonder"
+    ],
+    "thread": [
+      "needle",
+      "sewing",
+      "spool",
+      "string"
+    ],
+    "three_button_mouse": [
+      "computer",
+      "mouse"
+    ],
+    "thunder_cloud_and_rain": [
+      "cloud",
+      "lightning",
+      "rain",
+      "thunder",
+      "thunderstorm"
+    ],
+    "ticket": [
+      "admission",
+      "stub"
+    ],
+    "tiger": [
+      "animal",
+      "big",
+      "cat",
+      "face",
+      "predator",
+      "tiger"
+    ],
+    "tiger2": [
+      "animal",
+      "big",
+      "cat",
+      "predator",
+      "zoo"
+    ],
+    "timer_clock": [
+      "clock",
+      "timer"
+    ],
+    "toilet": [
+      "bathroom"
+    ],
+    "tokyo_tower": [
+      "tokyo",
+      "tower"
+    ],
+    "tomato": [
+      "food",
+      "fruit",
+      "vegetable"
+    ],
+    "toolbox": [
+      "box",
+      "chest",
+      "mechanic",
+      "red",
+      "tool"
+    ],
+    "tooth": [
+      "dentist",
+      "pearly",
+      "teeth",
+      "white"
+    ],
+    "toothbrush": [
+      "bathroom",
+      "brush",
+      "clean",
+      "dental",
+      "hygiene",
+      "teeth",
+      "toiletry"
+    ],
+    "top": [
+      "arrow",
+      "homie",
+      "top",
+      "up"
+    ],
+    "tophat": [
+      "clothes",
+      "clothing",
+      "fancy",
+      "formal",
+      "hat",
+      "magic",
+      "top",
+      "tophat"
+    ],
+    "tornado": [
+      "cloud",
+      "weather",
+      "whirlwind"
+    ],
+    "trackball": [
+      "computer"
+    ],
+    "tractor": [
+      "vehicle"
+    ],
+    "traffic_light": [
+      "horizontal",
+      "intersection",
+      "light",
+      "signal",
+      "stop",
+      "stoplight",
+      "traffic"
+    ],
+    "train": [
+      "bus",
+      "car",
+      "tram",
+      "trolley",
+      "trolleybus"
+    ],
+    "train2": [
+      "arrived",
+      "choo",
+      "railway"
+    ],
+    "tram": [
+      "trolleybus"
+    ],
+    "transgender_symbol": [
+      "symbol",
+      "transgender"
+    ],
+    "triangular_ruler": [
+      "angle",
+      "math",
+      "rule",
+      "ruler",
+      "set",
+      "slide",
+      "triangle",
+      "triangular"
+    ],
+    "troll": [
+      "fairy",
+      "fantasy",
+      "monster",
+      "tale",
+      "trolling"
+    ],
+    "trolleybus": [
+      "bus",
+      "tram",
+      "trolley"
+    ],
+    "trophy": [
+      "champion",
+      "champs",
+      "prize",
+      "slay",
+      "sport",
+      "victory",
+      "win",
+      "winning"
+    ],
+    "tropical_drink": [
+      "alcohol",
+      "bar",
+      "booze",
+      "club",
+      "cocktail",
+      "drink",
+      "drinking",
+      "drinks",
+      "drunk",
+      "mai",
+      "party",
+      "tai",
+      "tropical",
+      "tropics"
+    ],
+    "tropical_fish": [
+      "animal",
+      "fish",
+      "fishes",
+      "tropical"
+    ],
+    "truck": [
+      "car",
+      "delivery",
+      "drive",
+      "truck",
+      "vehicle"
+    ],
+    "trumpet": [
+      "instrument",
+      "music"
+    ],
+    "tulip": [
+      "blossom",
+      "flower",
+      "growth",
+      "plant"
+    ],
+    "tumbler_glass": [
+      "glass",
+      "liquor",
+      "scotch",
+      "shot",
+      "tumbler",
+      "whiskey",
+      "whisky"
+    ],
+    "turkey": [
+      "bird",
+      "gobble",
+      "thanksgiving"
+    ],
+    "turtle": [
+      "animal",
+      "terrapin",
+      "tortoise"
+    ],
+    "tv": [
+      "tv",
+      "video"
+    ],
+    "twisted_rightwards_arrows": [
+      "arrow",
+      "button",
+      "crossed",
+      "shuffle",
+      "tracks"
+    ],
+    "two_men_holding_hands": [
+      "bae",
+      "bestie",
+      "bff",
+      "boys",
+      "brothers",
+      "couple",
+      "dating",
+      "flirt",
+      "friends",
+      "hand",
+      "hold",
+      "men",
+      "twins"
+    ],
+    "two_women_holding_hands": [
+      "bae",
+      "bestie",
+      "bff",
+      "couple",
+      "dating",
+      "flirt",
+      "friends",
+      "girls",
+      "hand",
+      "hold",
+      "sisters",
+      "twins",
+      "women"
+    ],
+    "umbrella": [
+      "clothing",
+      "rain"
+    ],
+    "umbrella_on_ground": [
+      "ground",
+      "rain",
+      "sun",
+      "umbrella"
+    ],
+    "umbrella_with_rain_drops": [
+      "clothing",
+      "drop",
+      "drops",
+      "rain",
+      "umbrella",
+      "weather"
+    ],
+    "unicorn_face": [
+      "face"
+    ],
+    "unlock": [
+      "cracked",
+      "lock",
+      "open",
+      "unlock"
+    ],
+    "v": [
+      "hand",
+      "peace",
+      "v",
+      "victory"
+    ],
+    "vampire": [
+      "blood",
+      "dracula",
+      "fangs",
+      "halloween",
+      "scary",
+      "supernatural",
+      "teeth",
+      "undead"
+    ],
+    "vertical_traffic_light": [
+      "drove",
+      "intersection",
+      "light",
+      "signal",
+      "stop",
+      "stoplight",
+      "traffic",
+      "vertical"
+    ],
+    "vhs": [
+      "old",
+      "school",
+      "tape",
+      "vcr",
+      "vhs",
+      "video"
+    ],
+    "video_camera": [
+      "camcorder",
+      "camera",
+      "tbt",
+      "video"
+    ],
+    "video_game": [
+      "controller",
+      "entertainment",
+      "game",
+      "video"
+    ],
+    "violin": [
+      "instrument",
+      "music"
+    ],
+    "virgo": [
+      "horoscope",
+      "virgo",
+      "zodiac"
+    ],
+    "volcano": [
+      "eruption",
+      "mountain",
+      "nature"
+    ],
+    "volleyball": [
+      "ball",
+      "game"
+    ],
+    "waffle": [
+      "breakfast",
+      "indecisive",
+      "iron"
+    ],
+    "walking": [
+      "amble",
+      "gait",
+      "hike",
+      "man",
+      "pace",
+      "pedestrian",
+      "person",
+      "stride",
+      "stroll",
+      "walk",
+      "walking"
+    ],
+    "waning_crescent_moon": [
+      "crescent",
+      "moon",
+      "space",
+      "waning"
+    ],
+    "waning_gibbous_moon": [
+      "gibbous",
+      "moon",
+      "space",
+      "waning"
+    ],
+    "wastebasket": [
+      "can",
+      "garbage",
+      "trash",
+      "waste"
+    ],
+    "watch": [
+      "clock",
+      "time"
+    ],
+    "water_buffalo": [
+      "animal",
+      "buffalo",
+      "water",
+      "zoo"
+    ],
+    "water_polo": [
+      "person",
+      "playing",
+      "polo",
+      "sport",
+      "swimming",
+      "water",
+      "waterpolo"
+    ],
+    "watermelon": [
+      "fruit"
+    ],
+    "wave": [
+      "bye",
+      "cya",
+      "g2g",
+      "greetings",
+      "gtg",
+      "hand",
+      "hello",
+      "hey",
+      "hi",
+      "later",
+      "outtie",
+      "ttfn",
+      "ttyl",
+      "wave",
+      "yo",
+      "you"
+    ],
+    "waxing_crescent_moon": [
+      "crescent",
+      "dreams",
+      "moon",
+      "space",
+      "waxing"
+    ],
+    "wc": [
+      "bathroom",
+      "closet",
+      "lavatory",
+      "restroom",
+      "toilet",
+      "water",
+      "wc"
+    ],
+    "wedding": [
+      "chapel",
+      "hitched",
+      "nuptials",
+      "romance"
+    ],
+    "weight_lifter": [
+      "barbell",
+      "bodybuilder",
+      "deadlift",
+      "lifter",
+      "lifting",
+      "person",
+      "powerlifting",
+      "weight",
+      "weightlifter",
+      "weights",
+      "workout"
+    ],
+    "whale": [
+      "animal",
+      "beach",
+      "face",
+      "ocean",
+      "spouting",
+      "whale"
+    ],
+    "whale2": [
+      "animal",
+      "beach",
+      "ocean"
+    ],
+    "wheel": [
+      "car",
+      "circle",
+      "tire",
+      "turn",
+      "vehicle"
+    ],
+    "wheelchair": [
+      "access",
+      "handicap",
+      "symbol",
+      "wheelchair"
+    ],
+    "white_flower": [
+      "flower",
+      "white"
+    ],
+    "white_haired_person": [
+      "adult",
+      "person",
+      "white hair"
+    ],
+    "wilted_flower": [
+      "dying",
+      "flower",
+      "wilted"
+    ],
+    "wind_blowing_face": [
+      "blow",
+      "cloud",
+      "face",
+      "wind"
+    ],
+    "wind_chime": [
+      "bell",
+      "celebration",
+      "chime",
+      "wind"
+    ],
+    "window": [
+      "air",
+      "frame",
+      "fresh",
+      "opening",
+      "transparent",
+      "view"
+    ],
+    "wine_glass": [
+      "alcohol",
+      "bar",
+      "beverage",
+      "booze",
+      "club",
+      "drink",
+      "drinking",
+      "drinks",
+      "glass",
+      "restaurant",
+      "wine"
+    ],
+    "wing": [
+      "angelic",
+      "ascend",
+      "aviation",
+      "bird",
+      "fly",
+      "flying",
+      "heavenly",
+      "mythology",
+      "soar"
+    ],
+    "wolf": [
+      "animal",
+      "face"
+    ],
+    "woman": [
+      "adult",
+      "lady"
+    ],
+    "woman-bouncing-ball": [
+      "athletic",
+      "ball",
+      "basketball",
+      "bouncing",
+      "championship",
+      "dribble",
+      "net",
+      "player",
+      "throw",
+      "woman"
+    ],
+    "woman-boy": [
+      "boy",
+      "child",
+      "family",
+      "woman"
+    ],
+    "woman-boy-boy": [
+      "boy",
+      "child",
+      "family",
+      "woman"
+    ],
+    "woman-girl": [
+      "child",
+      "family",
+      "girl",
+      "woman"
+    ],
+    "woman-girl-boy": [
+      "boy",
+      "child",
+      "family",
+      "girl",
+      "woman"
+    ],
+    "woman-girl-girl": [
+      "child",
+      "family",
+      "girl",
+      "woman"
+    ],
+    "woman-golfing": [
+      "ball",
+      "birdie",
+      "caddy",
+      "driving",
+      "golf",
+      "golfing",
+      "green",
+      "pga",
+      "putt",
+      "range",
+      "tee",
+      "woman"
+    ],
+    "woman-heart-man": [
+      "anniversary",
+      "babe",
+      "bae",
+      "couple",
+      "dating",
+      "heart",
+      "kiss",
+      "love",
+      "man",
+      "person",
+      "relationship",
+      "romance",
+      "together",
+      "woman",
+      "you"
+    ],
+    "woman-heart-woman": [
+      "anniversary",
+      "babe",
+      "bae",
+      "couple",
+      "dating",
+      "heart",
+      "kiss",
+      "love",
+      "person",
+      "relationship",
+      "romance",
+      "together",
+      "woman",
+      "you"
+    ],
+    "woman-lifting-weights": [
+      "barbell",
+      "bodybuilder",
+      "deadlift",
+      "lifter",
+      "lifting",
+      "powerlifting",
+      "weight",
+      "weightlifter",
+      "weights",
+      "woman",
+      "workout"
+    ],
+    "woman-woman-boy": [
+      "boy",
+      "child",
+      "family",
+      "woman"
+    ],
+    "woman-woman-boy-boy": [
+      "boy",
+      "child",
+      "family",
+      "woman"
+    ],
+    "woman-woman-girl": [
+      "child",
+      "family",
+      "girl",
+      "woman"
+    ],
+    "woman-woman-girl-boy": [
+      "boy",
+      "child",
+      "family",
+      "girl",
+      "woman"
+    ],
+    "woman-woman-girl-girl": [
+      "child",
+      "family",
+      "girl",
+      "woman"
+    ],
+    "woman_kneeling_facing_right": [
+      "facing",
+      "kneel",
+      "kneeling",
+      "knees",
+      "right",
+      "woman"
+    ],
+    "woman_running_facing_right": [
+      "facing",
+      "fast",
+      "hurry",
+      "marathon",
+      "move",
+      "quick",
+      "race",
+      "racing",
+      "right",
+      "run",
+      "rush",
+      "speed",
+      "woman"
+    ],
+    "woman_walking_facing_right": [
+      "amble",
+      "facing",
+      "gait",
+      "hike",
+      "man",
+      "pace",
+      "pedestrian",
+      "right",
+      "stride",
+      "stroll",
+      "walk",
+      "walking",
+      "woman"
+    ],
+    "womans_clothes": [
+      "blouse",
+      "clothes",
+      "clothing",
+      "collar",
+      "dress",
+      "dressed",
+      "lady",
+      "shirt",
+      "shopping",
+      "woman",
+      "woman’s"
+    ],
+    "womans_flat_shoe": [
+      "ballet",
+      "comfy",
+      "flat",
+      "flats",
+      "shoe",
+      "slip-on",
+      "slipper"
+    ],
+    "womans_hat": [
+      "clothes",
+      "clothing",
+      "garden",
+      "hat",
+      "hats",
+      "party",
+      "woman",
+      "woman’s"
+    ],
+    "womens": [
+      "bathroom",
+      "lavatory",
+      "restroom",
+      "room",
+      "toilet",
+      "wc",
+      "woman",
+      "women’s"
+    ],
+    "wood": [
+      "log",
+      "lumber",
+      "timber"
+    ],
+    "world_map": [
+      "map",
+      "world"
+    ],
+    "worm": [
+      "animal",
+      "annelid",
+      "earthworm",
+      "parasite"
+    ],
+    "wrench": [
+      "home",
+      "improvement",
+      "spanner",
+      "tool"
+    ],
+    "wrestlers": [
+      "combat",
+      "duel",
+      "grapple",
+      "people",
+      "ring",
+      "tournament",
+      "wrestle",
+      "wrestling"
+    ],
+    "writing_hand": [
+      "hand",
+      "write",
+      "writing"
+    ],
+    "x-ray": [
+      "bones",
+      "doctor",
+      "medical",
+      "skeleton",
+      "skull",
+      "xray"
+    ],
+    "yarn": [
+      "ball",
+      "crochet",
+      "knit"
+    ],
+    "yen": [
+      "bank",
+      "banknote",
+      "bill",
+      "currency",
+      "money",
+      "note",
+      "yen"
+    ],
+    "yo-yo": [
+      "fluctuate",
+      "toy"
+    ],
+    "zap": [
+      "danger",
+      "electric",
+      "electricity",
+      "high",
+      "lightning",
+      "nature",
+      "thunder",
+      "thunderbolt",
+      "voltage",
+      "zap"
+    ],
+    "zebra_face": [
+      "animal",
+      "stripe"
+    ],
+    "zombie": [
+      "apocalypse",
+      "dead",
+      "halloween",
+      "horror",
+      "scary",
+      "undead",
+      "walking"
+    ],
+    "zzz": [
+      "comic",
+      "good",
+      "goodnight",
+      "night",
+      "sleep",
+      "sleeping",
+      "sleepy",
+      "tired",
+      "zzz"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "status-telegram-stopped",
+  "fn": "statusOps",
+  "args": {
+    "state": "stopped",
+    "current": [],
+    "surface": "telegram"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["snowman"],
+    "remove": []
+  }
+}

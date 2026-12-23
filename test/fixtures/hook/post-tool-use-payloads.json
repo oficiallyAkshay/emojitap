@@ -1,0 +1,35 @@
+[
+  {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Read",
+    "tool_input": { "file_path": "/path/to/cwd/notes.txt" },
+    "tool_use_id": "tool-use-id-1"
+  },
+  {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "grep -rn \"hello\" . 2>/dev/null",
+      "description": "Search for the word hello in this directory"
+    },
+    "tool_use_id": "tool-use-id-2"
+  },
+  {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Write",
+    "tool_input": { "file_path": "/path/to/cwd/todo.txt", "content": "a\nb\n" },
+    "tool_use_id": "tool-use-id-3"
+  },
+  {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Bash",
+    "tool_input": { "command": "ls -la", "description": "List files in current directory" },
+    "tool_use_id": "tool-use-id-4"
+  },
+  {
+    "hook_event_name": "PostToolUse",
+    "tool_name": "WebFetch",
+    "tool_input": { "url": "https://example.com", "prompt": "What is the title of this page?" },
+    "tool_use_id": "tool-use-id-5"
+  }
+]

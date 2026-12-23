@@ -1,0 +1,348 @@
+import crypto from "node:crypto";
+import { constants } from "node:fs";
+import { link, lstat, mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+
+export interface Pick {
+  name: string;
+  glyph: string;
+  label: string;
+}
+
+export interface SessionState {
+  /**
+   * Picks decided but not yet shown on a message, oldest first (appended on each
+   * step's PostToolUse, so the order is true completion order). A message shows only
+   * the LAST entry — the most recently completed tool — and clears the rest: a step's
+   * PostToolUse hook can decide and queue its pick before an earlier step's message has
+   * actually been displayed (confirmed live, 2026-10-11: MessageDisplay for one step's
+   * text can be dispatched after PostToolUse for the step that follows it already ran),
+   * and a reply that follows several tools must show the one that finished most
+   * recently, not the one queued first (see runHook's PostToolUse comment in cli.ts).
+   */
+  pickQueue?: Pick[];
+  /** The last pick actually shown, reused when a message has no new pick queued (no
+   * tool completed since the last message was shown). */
+  lastPick?: Pick;
+  /** The status (state-based) emoji + label last shown for this session. */
+  status?: { glyph: string; label: string };
+  /** The message_id a MessageDisplay reply was last prefixed for, so later chunks pass through. */
+  lastPrefixedMessageId?: string;
+  /** The main agent's current tool call, so a model pick that lands late never shows over the next step. */
+  call?: string;
+  /** The last main-agent call whose model pick was queued, so a second pick for that call queues nothing. */
+  queuedCall?: string;
+}
+
+function cacheDir(): string {
+  const base = process.env.XDG_CACHE_HOME || path.join(os.homedir(), ".cache");
+  return path.join(base, "emojitap");
+}
+
+/** Session ids are untrusted input; hashing them is what keeps a hostile one from escaping the cache directory. */
+function sessionFileStem(sessionId: string): string {
+  return crypto.createHash("sha256").update(sessionId).digest("hex");
+}
+
+async function ensureCacheDir(): Promise<string> {
+  const dir = cacheDir();
+  await mkdir(dir, { recursive: true, mode: 0o700 });
+  return dir;
+}
+
+async function refuseSymlink(targetPath: string): Promise<void> {
+  try {
+    const stat = await lstat(targetPath);
+    if (stat.isSymbolicLink()) {
+      throw new Error(`emojitap: refusing to follow symlink at ${targetPath}`);
+    }
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+  }
+}
+
+function sessionFilePath(dir: string, sessionId: string): string {
+  return path.join(dir, `${sessionFileStem(sessionId)}.json`);
+}
+
+function pickLockFilePath(dir: string, sessionId: string, step: string): string {
+  return path.join(dir, `${sessionFileStem(sessionId)}.${sessionFileStem(step)}.lock`);
+}
+
+/**
+ * The session's folder for what many agents write at once: one file per subagent mark
+ * (`<agent>.start`, `<agent>.stop`) and per cached pick (`<step>.pick`), so no two
+ * agents ever write one file and none waits on the session file's lock.
+ */
+function swarmDirPath(dir: string, sessionId: string): string {
+  return path.join(dir, `${sessionFileStem(sessionId)}.swarm`);
+}
+
+async function ensureSwarmDir(sessionId: string): Promise<string> {
+  const dir = swarmDirPath(await ensureCacheDir(), sessionId);
+  await mkdir(dir, { recursive: true, mode: 0o700 });
+  await refuseSymlink(dir);
+  return dir;
+}
+
+function stateLockFilePath(dir: string, sessionId: string): string {
+  return path.join(dir, `${sessionFileStem(sessionId)}.state.lock`);
+}
+
+/** The session's state, or undefined when it has no file; a corrupt file reads as empty. */
+async function readStateFile(file: string): Promise<SessionState | undefined> {
+  await refuseSymlink(file);
+  let raw: string;
+  try {
+    raw = await readFile(file, "utf8");
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+    throw err;
+  }
+  try {
+    const state: unknown = JSON.parse(raw);
+    return state && typeof state === "object" && !Array.isArray(state) ? (state as SessionState) : {};
+  } catch {
+    return {};
+  }
+}
+
+export async function readSessionState(sessionId: string): Promise<SessionState> {
+  const dir = await ensureCacheDir();
+  return (await readStateFile(sessionFilePath(dir, sessionId))) ?? {};
+}
+
+export async function writeSessionState(sessionId: string, state: SessionState): Promise<void> {
+  const dir = await ensureCacheDir();
+  const file = sessionFilePath(dir, sessionId);
+  await refuseSymlink(file);
+  const tmp = path.join(dir, `.${sessionFileStem(sessionId)}.${process.pid}.tmp`);
+  await writeFile(tmp, JSON.stringify(state), { mode: 0o600 });
+  await rename(tmp, file);
+}
+
+// A lock is a file created with O_EXCL that names its holder and when its claim ends:
+// "<pid> <expiresAtMs>". A lock whose holder has exited, or whose claim has ended, is
+// stale and taken over, so a hook killed mid-hold never wedges the session.
+
+type Release = () => Promise<void>;
+
+// How long the state lock may be held. Its hold is one local read and write, and
+// Claude Code gives SessionEnd hooks 1.5 s in all, its tightest budget for a hook that
+// takes this lock (https://code.claude.com/docs/en/hooks); a holder still on it after
+// that has been killed or is stuck.
+export const STATE_LOCK_HOLD_MS = 1500;
+// The wait between tries for a held lock: 120 concurrent hooks for one session
+// serialized through it with no lost write (correctness audit, 2026-10-11).
+const LOCK_POLL_MS = 5;
+
+function isAlive(pid: number): boolean {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (err) {
+    // EPERM: the process exists but belongs to another user.
+    return (err as NodeJS.ErrnoException).code === "EPERM";
+  }
+}
+
+/**
+ * True when the lock's holder has exited or its claim has ended. A lock with no claim
+ * of its own (caught between its creation and its write, or left by an older version)
+ * is held for `fallbackHoldMs` from when it was written.
+ */
+function isStale(claim: string, writtenAtMs: number, fallbackHoldMs: number): boolean {
+  const [pid, expiresAtMs] = claim.split(" ").map(Number);
+  // pid 0 is never a holder: kill(0) would signal this process's own group.
+  if (Number.isInteger(pid) && pid > 0 && !isAlive(pid)) return true;
+  return Date.now() >= (Number.isFinite(expiresAtMs) ? expiresAtMs : writtenAtMs + fallbackHoldMs);
+}
+
+/**
+ * Removes the lock at `file` only if it is still the file with inode `ino`: a lock
+ * another process took in the meantime is put back, never deleted.
+ */
+async function removeIfSame(file: string, ino: number): Promise<void> {
+  const aside = `${file}.${crypto.randomUUID()}.stale`;
+  try {
+    await rename(file, aside);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return;
+    throw err;
+  }
+  if ((await stat(aside)).ino !== ino) await link(aside, file).catch(() => undefined);
+  await rm(aside, { force: true });
+}
+
+/** Removes the lock if it is stale; true when the lock is gone, whoever removed it. */
+async function removeIfStale(file: string, fallbackHoldMs: number): Promise<boolean> {
+  let handle: Awaited<ReturnType<typeof open>>;
+  try {
+    handle = await open(file, constants.O_RDONLY | constants.O_NOFOLLOW);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return true;
+    throw err;
+  }
+  try {
+    const { ino, mtimeMs } = await handle.stat();
+    if (!isStale(await handle.readFile("utf8"), mtimeMs, fallbackHoldMs)) return false;
+    await removeIfSame(file, ino);
+    return true;
+  } finally {
+    await handle.close();
+  }
+}
+
+async function tryLock(file: string, holdMs: number): Promise<Release | undefined> {
+  let handle: Awaited<ReturnType<typeof open>>;
+  try {
+    handle = await open(file, "wx", 0o600);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== "EEXIST") throw err;
+    return (await removeIfStale(file, holdMs)) ? tryLock(file, holdMs) : undefined;
+  }
+  try {
+    await handle.writeFile(`${process.pid} ${Date.now() + holdMs}`);
+    const { ino } = await handle.stat();
+    return () => removeIfSame(file, ino);
+  } finally {
+    await handle.close();
+  }
+}
+
+/** Takes the lock, waiting at most one hold for a live holder; undefined if it never frees. */
+async function acquireLock(file: string, holdMs: number): Promise<Release | undefined> {
+  const deadline = Date.now() + holdMs;
+  for (;;) {
+    // The last try comes at or after the deadline, when any claim made before this wait
+    // began has ended, so a slow poll never gives up on a lock that is about to free.
+    const isLastTry = Date.now() >= deadline;
+    const release = await tryLock(file, holdMs);
+    if (release || isLastTry) return release;
+    await new Promise((resolve) => setTimeout(resolve, LOCK_POLL_MS));
+  }
+}
+
+/**
+ * The lock one step's model pick is decided under, held for `holdMs`, so a second pick
+ * for the same step (another agent's, or the mod's for the same call) waits and reuses
+ * the first one's answer instead of asking the model again. Undefined when the holder
+ * kept it the whole hold.
+ */
+export async function acquirePickLock(
+  sessionId: string,
+  step: string,
+  holdMs: number,
+): Promise<Release | undefined> {
+  return acquireLock(pickLockFilePath(await ensureCacheDir(), sessionId, step), holdMs);
+}
+
+/**
+ * Records that a subagent started or stopped. Each mark is its own file, created once and
+ * never rewritten, so any number of agents' hooks mark at once with no lock and no lost
+ * mark, and a stop that lands before its start still counts.
+ */
+export async function markAgent(sessionId: string, agentId: string, mark: "start" | "stop"): Promise<void> {
+  const dir = await ensureSwarmDir(sessionId);
+  // "wx" never follows a link and fails on a mark already made, which is the same mark.
+  await writeFile(path.join(dir, `${sessionFileStem(agentId)}.${mark}`), "", {
+    flag: "wx",
+    mode: 0o600,
+  }).catch((err: NodeJS.ErrnoException) => {
+    if (err.code !== "EEXIST") throw err;
+  });
+}
+
+/** How many of the session's subagents have started and not stopped. */
+export async function runningAgents(sessionId: string): Promise<number> {
+  let names: string[];
+  try {
+    names = await readdir(swarmDirPath(cacheDir(), sessionId));
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return 0;
+    throw err;
+  }
+  const marks = new Set(names);
+  return names.filter((name) => name.endsWith(".start") && !marks.has(name.replace(/start$/, "stop"))).length;
+}
+
+function pickFilePath(dir: string, step: string): string {
+  return path.join(dir, `${sessionFileStem(step)}.pick`);
+}
+
+/** The pick cached for a step this session (pickKey in step.ts), or undefined. */
+export async function readCachedPick(sessionId: string, step: string): Promise<Pick | undefined> {
+  const file = pickFilePath(swarmDirPath(cacheDir(), sessionId), step);
+  try {
+    await refuseSymlink(file);
+    return JSON.parse(await readFile(file, "utf8")) as Pick;
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+    throw err;
+  }
+}
+
+/**
+ * Caches a step's pick for the session, written whole and renamed into place so a reader
+ * never sees half of it. Only a session the hook plugin keeps gets one: the mod alone, or
+ * a pick that lands after SessionEnd, leaves nothing behind.
+ */
+export async function cachePick(sessionId: string, step: string, pick: Pick): Promise<void> {
+  if (!(await readStateFile(sessionFilePath(await ensureCacheDir(), sessionId)))) return;
+  const file = pickFilePath(await ensureSwarmDir(sessionId), step);
+  const tmp = `${file}.${crypto.randomUUID()}.tmp`;
+  await writeFile(tmp, JSON.stringify(pick), { flag: "wx", mode: 0o600 });
+  await rename(tmp, file);
+}
+
+async function withStateLock<T>(sessionId: string, work: (dir: string) => Promise<T>): Promise<T> {
+  const dir = await ensureCacheDir();
+  const release = await acquireLock(stateLockFilePath(dir, sessionId), STATE_LOCK_HOLD_MS);
+  if (!release) throw new Error("timed out waiting for the session state lock");
+  try {
+    return await work(dir);
+  } finally {
+    await release();
+  }
+}
+
+/**
+ * Deletes the session file and any of the session's locks whose holder has exited. A
+ * lock still held is left to its holder, and a pick that lands afterwards writes
+ * nothing (see updateSessionState's `create`).
+ */
+export async function clearSessionState(sessionId: string): Promise<void> {
+  await withStateLock(sessionId, async (dir) => {
+    await rm(sessionFilePath(dir, sessionId), { force: true });
+    await rm(swarmDirPath(dir, sessionId), { recursive: true, force: true });
+    const prefix = `${sessionFileStem(sessionId)}.`;
+    for (const name of await readdir(dir)) {
+      if (name.startsWith(prefix) && name.endsWith(".lock")) {
+        await removeIfStale(path.join(dir, name), Number.POSITIVE_INFINITY);
+      }
+    }
+  });
+}
+
+/**
+ * Reads, transforms and writes session state as one atomic step, serialized against
+ * every other updateSessionState call for the same session (handleMessageDisplay's
+ * dequeue, runHook's status/pick-seed write, and runPick's final queue append all go
+ * through this). `update` must stay fast and network-free: it runs while the lock is
+ * held. With `create: false`, a session with no file (ended, or never started by the
+ * hook plugin) is left without one.
+ */
+export async function updateSessionState(
+  sessionId: string,
+  update: (state: SessionState) => SessionState | Promise<SessionState>,
+  { create = true }: { create?: boolean } = {},
+): Promise<SessionState> {
+  return withStateLock(sessionId, async (dir) => {
+    const prior = await readStateFile(sessionFilePath(dir, sessionId));
+    if (!prior && !create) return {};
+    const next = await update(prior ?? {});
+    await writeSessionState(sessionId, next);
+    return next;
+  });
+}
