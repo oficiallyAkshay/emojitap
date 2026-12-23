@@ -33,7 +33,7 @@
     "build": "tsc -p tsconfig.json && node scripts/build-plugin.mjs && node scripts/build-site.mjs",
     "lint": "biome check .",
     "test": "node --test --experimental-strip-types 'test/**/*.test.ts'",
-    "coverage": "node --test --experimental-strip-types --experimental-test-coverage --test-coverage-lines=70 --test-coverage-branches=70 --test-coverage-functions=70 'test/**/*.test.ts'",
+    "coverage": "node --test --experimental-strip-types --experimental-test-coverage --test-coverage-lines=70 --test-coverage-branches=70 --test-coverage-functions=70 --test-coverage-exclude='test/**' 'test/**/*.test.ts'",
     "spec": "node --experimental-strip-types spec/run.ts",
     "check-dist": "npm run build && git diff --exit-code -- dist plugins/emojitap/dist plugins/emojitap/data site/vendor/emojitap site/data && test -z \"$(git status --porcelain -- dist plugins/emojitap site/vendor/emojitap site/data)\"",
     "eval": "node eval/score.mjs"
