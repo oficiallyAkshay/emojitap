@@ -50,7 +50,7 @@ uv run pre-commit run --all-files   # ruff, actionlint, zizmor: the same hooks C
 
 ## Workflows (`.github/workflows/`)
 
-- `ci.yml`: a `checks` job (pre-commit hooks plus a full-history secrets scan), a `test` job
+- `ci.yml`: a `checks` job (pre-commit hooks, a full-history secrets scan and the Spillproof leak guard on new commits), a `test` job
   (pytest and the Python conformance run, across Python 3.11/3.12/3.14 on `main`), a `node` job
   (lint, `check-dist`, coverage, the TypeScript conformance run, across Node 22/24 on `main`),
   and a gating `ci` job the branch ruleset requires.
