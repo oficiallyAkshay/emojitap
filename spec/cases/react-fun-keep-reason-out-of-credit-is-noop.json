@@ -1,0 +1,23 @@
+{
+  "name": "react-fun-keep-reason-out-of-credit-is-noop",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "x"
+    },
+    "current": ["tada"],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["package"]
+    }
+  },
+  "decider": {
+    "answer": "keep",
+    "reason": "out_of_credit"
+  },
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

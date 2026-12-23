@@ -1,0 +1,23 @@
+{
+  "name": "react-fun-keep-reason-timeout-is-noop",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "x"
+    },
+    "current": ["tada"],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["package"]
+    }
+  },
+  "decider": {
+    "answer": "keep",
+    "reason": "timeout"
+  },
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

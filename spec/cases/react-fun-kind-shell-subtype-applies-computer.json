@@ -1,0 +1,23 @@
+{
+  "name": "react-fun-kind-shell-subtype-applies-computer",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "running npm install",
+      "kind": "shell:npm"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["computer"]
+    }
+  },
+  "decider": {
+    "answer": "computer"
+  },
+  "expect": {
+    "add": ["computer"],
+    "remove": []
+  }
+}

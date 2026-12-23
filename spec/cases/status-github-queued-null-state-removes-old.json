@@ -1,0 +1,14 @@
+{
+  "name": "status-github-queued-null-state-removes-old",
+  "fn": "statusOps",
+  "args": {
+    "state": "queued",
+    "current": ["eyes"],
+    "surface": "github"
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": ["eyes"]
+  }
+}

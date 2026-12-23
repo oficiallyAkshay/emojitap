@@ -1,0 +1,14 @@
+{
+  "name": "status-github-done",
+  "fn": "statusOps",
+  "args": {
+    "state": "done",
+    "current": [],
+    "surface": "github"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["rocket"],
+    "remove": []
+  }
+}

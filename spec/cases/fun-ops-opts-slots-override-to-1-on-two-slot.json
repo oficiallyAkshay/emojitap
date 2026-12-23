@@ -1,0 +1,17 @@
+{
+  "name": "fun-ops-opts-slots-override-to-1-on-two-slot",
+  "fn": "funOps",
+  "args": {
+    "pick": "tada",
+    "current": ["eyes", "rocket"],
+    "surface": "github",
+    "opts": {
+      "slots": 1
+    }
+  },
+  "decider": null,
+  "expect": {
+    "add": ["tada"],
+    "remove": ["eyes", "rocket"]
+  }
+}

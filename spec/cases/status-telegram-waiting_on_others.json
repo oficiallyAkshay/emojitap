@@ -1,0 +1,14 @@
+{
+  "name": "status-telegram-waiting_on_others",
+  "fn": "statusOps",
+  "args": {
+    "state": "waiting_on_others",
+    "current": [],
+    "surface": "telegram"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["handshake"],
+    "remove": []
+  }
+}

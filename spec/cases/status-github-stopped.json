@@ -1,0 +1,14 @@
+{
+  "name": "status-github-stopped",
+  "fn": "statusOps",
+  "args": {
+    "state": "stopped",
+    "current": [],
+    "surface": "github"
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

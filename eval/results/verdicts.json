@@ -1,0 +1,7450 @@
+{
+  "meta": {
+    "generated": "2026-10-11T08:36:50.359Z",
+    "rubric": "The better emoji is the one a glance reads as the action being done; an emotion, a mood or an unrelated object loses; equal quality is a tie.",
+    "calls": 75,
+    "rows": 744
+  },
+  "verdicts": [
+    {
+      "rowId": 1,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 1,
+      "order": "straight",
+      "text": "adding an event to a calendar",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 2,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 1,
+      "order": "flipped",
+      "text": "adding an event to a calendar",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 3,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 2,
+      "order": "straight",
+      "text": "answering a box on a web page",
+      "nameA": "ballot_box_with_ballot",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 4,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 2,
+      "order": "flipped",
+      "text": "answering a box on a web page",
+      "nameA": "writing_hand",
+      "nameB": "ballot_box_with_ballot",
+      "winner": "A"
+    },
+    {
+      "rowId": 5,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 3,
+      "order": "straight",
+      "text": "answering a calendar invite",
+      "nameA": "calendar",
+      "nameB": "office_worker",
+      "winner": "A"
+    },
+    {
+      "rowId": 6,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 3,
+      "order": "flipped",
+      "text": "answering a calendar invite",
+      "nameA": "office_worker",
+      "nameB": "calendar",
+      "winner": "B"
+    },
+    {
+      "rowId": 7,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 4,
+      "order": "straight",
+      "text": "changing an event on a calendar",
+      "nameA": "calendar",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 8,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 4,
+      "order": "flipped",
+      "text": "changing an event on a calendar",
+      "nameA": "writing_hand",
+      "nameB": "calendar",
+      "winner": "B"
+    },
+    {
+      "rowId": 9,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 5,
+      "order": "straight",
+      "text": "checking a calendar",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 10,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 5,
+      "order": "flipped",
+      "text": "checking a calendar",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 11,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 6,
+      "order": "straight",
+      "text": "checking a contact card",
+      "nameA": "identification_card",
+      "nameB": "identification_card",
+      "winner": "tie"
+    },
+    {
+      "rowId": 12,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 6,
+      "order": "flipped",
+      "text": "checking a contact card",
+      "nameA": "identification_card",
+      "nameB": "identification_card",
+      "winner": "tie"
+    },
+    {
+      "rowId": 13,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 7,
+      "order": "straight",
+      "text": "checking a group in a shared expense tracker",
+      "nameA": "ledger",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 14,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 7,
+      "order": "flipped",
+      "text": "checking a group in a shared expense tracker",
+      "nameA": "technologist",
+      "nameB": "ledger",
+      "winner": "B"
+    },
+    {
+      "rowId": 15,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 8,
+      "order": "straight",
+      "text": "checking a set of calendars",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 16,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 8,
+      "order": "flipped",
+      "text": "checking a set of calendars",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 17,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 9,
+      "order": "straight",
+      "text": "checking a shared expense tracker",
+      "nameA": "ledger",
+      "nameB": "sleuth_or_spy",
+      "winner": "A"
+    },
+    {
+      "rowId": 18,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 9,
+      "order": "flipped",
+      "text": "checking a shared expense tracker",
+      "nameA": "sleuth_or_spy",
+      "nameB": "ledger",
+      "winner": "B"
+    },
+    {
+      "rowId": 19,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 10,
+      "order": "straight",
+      "text": "checking balances in a shared expense tracker",
+      "nameA": "ledger",
+      "nameB": "scales",
+      "winner": "A"
+    },
+    {
+      "rowId": 20,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 10,
+      "order": "flipped",
+      "text": "checking balances in a shared expense tracker",
+      "nameA": "scales",
+      "nameB": "ledger",
+      "winner": "B"
+    },
+    {
+      "rowId": 21,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 11,
+      "order": "straight",
+      "text": "checking groups in a shared expense tracker",
+      "nameA": "busts_in_silhouette",
+      "nameB": "sleuth_or_spy",
+      "winner": "A"
+    },
+    {
+      "rowId": 22,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 11,
+      "order": "flipped",
+      "text": "checking groups in a shared expense tracker",
+      "nameA": "sleuth_or_spy",
+      "nameB": "busts_in_silhouette",
+      "winner": "B"
+    },
+    {
+      "rowId": 23,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 12,
+      "order": "straight",
+      "text": "checking the state of a web page",
+      "nameA": "page_facing_up",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 24,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 12,
+      "order": "flipped",
+      "text": "checking the state of a web page",
+      "nameA": "technologist",
+      "nameB": "page_facing_up",
+      "winner": "B"
+    },
+    {
+      "rowId": 25,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 13,
+      "order": "straight",
+      "text": "checking when someone is free",
+      "nameA": "calendar",
+      "nameB": "date",
+      "winner": "tie"
+    },
+    {
+      "rowId": 26,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 13,
+      "order": "flipped",
+      "text": "checking when someone is free",
+      "nameA": "date",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 27,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 14,
+      "order": "straight",
+      "text": "checking whether it is signed in",
+      "nameA": "eye",
+      "nameB": "key",
+      "winner": "B"
+    },
+    {
+      "rowId": 28,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 14,
+      "order": "flipped",
+      "text": "checking whether it is signed in",
+      "nameA": "key",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 29,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 15,
+      "order": "straight",
+      "text": "checking which logins are saved",
+      "nameA": "eye",
+      "nameB": "mag_right",
+      "winner": "B"
+    },
+    {
+      "rowId": 30,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 15,
+      "order": "flipped",
+      "text": "checking which logins are saved",
+      "nameA": "mag_right",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 31,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 16,
+      "order": "straight",
+      "text": "checking which web page is open",
+      "nameA": "globe_with_meridians",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 32,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 16,
+      "order": "flipped",
+      "text": "checking which web page is open",
+      "nameA": "technologist",
+      "nameB": "globe_with_meridians",
+      "winner": "B"
+    },
+    {
+      "rowId": 33,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 17,
+      "order": "straight",
+      "text": "clicking or typing on a web page",
+      "nameA": "three_button_mouse",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 34,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 17,
+      "order": "flipped",
+      "text": "clicking or typing on a web page",
+      "nameA": "technologist",
+      "nameB": "three_button_mouse",
+      "winner": "B"
+    },
+    {
+      "rowId": 35,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 18,
+      "order": "straight",
+      "text": "closing a browser tab",
+      "nameA": "window",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 36,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 18,
+      "order": "flipped",
+      "text": "closing a browser tab",
+      "nameA": "technologist",
+      "nameB": "window",
+      "winner": "B"
+    },
+    {
+      "rowId": 37,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 19,
+      "order": "straight",
+      "text": "copying a file in a cloud drive",
+      "nameA": "clipboard",
+      "nameB": "twisted_rightwards_arrows",
+      "winner": "A"
+    },
+    {
+      "rowId": 38,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 19,
+      "order": "flipped",
+      "text": "copying a file in a cloud drive",
+      "nameA": "twisted_rightwards_arrows",
+      "nameB": "clipboard",
+      "winner": "B"
+    },
+    {
+      "rowId": 39,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 20,
+      "order": "straight",
+      "text": "downloading a file from a cloud drive",
+      "nameA": "cloud",
+      "nameB": "arrow_down",
+      "winner": "B"
+    },
+    {
+      "rowId": 40,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 20,
+      "order": "flipped",
+      "text": "downloading a file from a cloud drive",
+      "nameA": "arrow_down",
+      "nameB": "cloud",
+      "winner": "A"
+    },
+    {
+      "rowId": 41,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 21,
+      "order": "straight",
+      "text": "downloading a file from a web page",
+      "nameA": "point_down",
+      "nameB": "arrow_down",
+      "winner": "B"
+    },
+    {
+      "rowId": 42,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 21,
+      "order": "flipped",
+      "text": "downloading a file from a web page",
+      "nameA": "arrow_down",
+      "nameB": "point_down",
+      "winner": "A"
+    },
+    {
+      "rowId": 43,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 22,
+      "order": "straight",
+      "text": "entering a sign-in code",
+      "nameA": "keyboard",
+      "nameB": "keyboard",
+      "winner": "tie"
+    },
+    {
+      "rowId": 44,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 22,
+      "order": "flipped",
+      "text": "entering a sign-in code",
+      "nameA": "keyboard",
+      "nameB": "keyboard",
+      "winner": "tie"
+    },
+    {
+      "rowId": 45,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 23,
+      "order": "straight",
+      "text": "entering payment details",
+      "nameA": "credit_card",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 46,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 23,
+      "order": "flipped",
+      "text": "entering payment details",
+      "nameA": "writing_hand",
+      "nameB": "credit_card",
+      "winner": "B"
+    },
+    {
+      "rowId": 47,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 24,
+      "order": "straight",
+      "text": "fetching a web page",
+      "nameA": "globe_with_meridians",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 48,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 24,
+      "order": "flipped",
+      "text": "fetching a web page",
+      "nameA": "technologist",
+      "nameB": "globe_with_meridians",
+      "winner": "B"
+    },
+    {
+      "rowId": 49,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 25,
+      "order": "straight",
+      "text": "filling in a form on a web page",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 50,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 25,
+      "order": "flipped",
+      "text": "filling in a form on a web page",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 51,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 26,
+      "order": "straight",
+      "text": "filling in a saved detail",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 52,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 26,
+      "order": "flipped",
+      "text": "filling in a saved detail",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 53,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 27,
+      "order": "straight",
+      "text": "finding a tool to use",
+      "nameA": "toolbox",
+      "nameB": "mag_right",
+      "winner": "B"
+    },
+    {
+      "rowId": 54,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 27,
+      "order": "flipped",
+      "text": "finding a tool to use",
+      "nameA": "mag_right",
+      "nameB": "toolbox",
+      "winner": "A"
+    },
+    {
+      "rowId": 55,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 28,
+      "order": "straight",
+      "text": "keeping a browser tab open",
+      "nameA": "bookmark_tabs",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 56,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 28,
+      "order": "flipped",
+      "text": "keeping a browser tab open",
+      "nameA": "technologist",
+      "nameB": "bookmark_tabs",
+      "winner": "B"
+    },
+    {
+      "rowId": 57,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 29,
+      "order": "straight",
+      "text": "looking over a web page",
+      "nameA": "eye",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 58,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 29,
+      "order": "flipped",
+      "text": "looking over a web page",
+      "nameA": "technologist",
+      "nameB": "eye",
+      "winner": "B"
+    },
+    {
+      "rowId": 59,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 30,
+      "order": "straight",
+      "text": "looking through a database in a shared workspace",
+      "nameA": "eye",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 60,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 30,
+      "order": "flipped",
+      "text": "looking through a database in a shared workspace",
+      "nameA": "technologist",
+      "nameB": "eye",
+      "winner": "B"
+    },
+    {
+      "rowId": 61,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 31,
+      "order": "straight",
+      "text": "looking through contacts",
+      "nameA": "phone",
+      "nameB": "face_with_peeking_eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 62,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 31,
+      "order": "flipped",
+      "text": "looking through contacts",
+      "nameA": "face_with_peeking_eye",
+      "nameB": "phone",
+      "winner": "B"
+    },
+    {
+      "rowId": 63,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 32,
+      "order": "straight",
+      "text": "looking through saved logins",
+      "nameA": "eye",
+      "nameB": "mag",
+      "winner": "B"
+    },
+    {
+      "rowId": 64,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 32,
+      "order": "flipped",
+      "text": "looking through saved logins",
+      "nameA": "mag",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 65,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 33,
+      "order": "straight",
+      "text": "looking through shared expenses",
+      "nameA": "ledger",
+      "nameB": "mag_right",
+      "winner": "B"
+    },
+    {
+      "rowId": 66,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 33,
+      "order": "flipped",
+      "text": "looking through shared expenses",
+      "nameA": "mag_right",
+      "nameB": "ledger",
+      "winner": "A"
+    },
+    {
+      "rowId": 67,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 34,
+      "order": "straight",
+      "text": "looking through text message chats",
+      "nameA": "phone",
+      "nameB": "face_with_peeking_eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 68,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 34,
+      "order": "flipped",
+      "text": "looking through text message chats",
+      "nameA": "face_with_peeking_eye",
+      "nameB": "phone",
+      "winner": "B"
+    },
+    {
+      "rowId": 69,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 35,
+      "order": "straight",
+      "text": "looking up a contact",
+      "nameA": "phone",
+      "nameB": "mag_right",
+      "winner": "B"
+    },
+    {
+      "rowId": 70,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 35,
+      "order": "flipped",
+      "text": "looking up a contact",
+      "nameA": "mag_right",
+      "nameB": "phone",
+      "winner": "A"
+    },
+    {
+      "rowId": 71,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 36,
+      "order": "straight",
+      "text": "moving a file in a cloud drive",
+      "nameA": "file_folder",
+      "nameB": "rightwards_pushing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 72,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 36,
+      "order": "flipped",
+      "text": "moving a file in a cloud drive",
+      "nameA": "rightwards_pushing_hand",
+      "nameB": "file_folder",
+      "winner": "B"
+    },
+    {
+      "rowId": 73,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 37,
+      "order": "straight",
+      "text": "opening a new browser tab",
+      "nameA": "window",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 74,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 37,
+      "order": "flipped",
+      "text": "opening a new browser tab",
+      "nameA": "technologist",
+      "nameB": "window",
+      "winner": "B"
+    },
+    {
+      "rowId": 75,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 38,
+      "order": "straight",
+      "text": "opening a website",
+      "nameA": "globe_with_meridians",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 76,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 38,
+      "order": "flipped",
+      "text": "opening a website",
+      "nameA": "technologist",
+      "nameB": "globe_with_meridians",
+      "winner": "B"
+    },
+    {
+      "rowId": 77,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 39,
+      "order": "straight",
+      "text": "reading a database in a shared workspace",
+      "nameA": "computer",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 78,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 39,
+      "order": "flipped",
+      "text": "reading a database in a shared workspace",
+      "nameA": "book",
+      "nameB": "computer",
+      "winner": "A"
+    },
+    {
+      "rowId": 79,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 40,
+      "order": "straight",
+      "text": "reading a file in a cloud drive",
+      "nameA": "cloud",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 80,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 40,
+      "order": "flipped",
+      "text": "reading a file in a cloud drive",
+      "nameA": "book",
+      "nameB": "cloud",
+      "winner": "A"
+    },
+    {
+      "rowId": 81,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 41,
+      "order": "straight",
+      "text": "reading a page in a shared workspace",
+      "nameA": "page_facing_up",
+      "nameB": "book",
+      "winner": "A"
+    },
+    {
+      "rowId": 82,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 41,
+      "order": "flipped",
+      "text": "reading a page in a shared workspace",
+      "nameA": "book",
+      "nameB": "page_facing_up",
+      "winner": "B"
+    },
+    {
+      "rowId": 83,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 42,
+      "order": "straight",
+      "text": "reading a saved detail",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "tie"
+    },
+    {
+      "rowId": 84,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 42,
+      "order": "flipped",
+      "text": "reading a saved detail",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "tie"
+    },
+    {
+      "rowId": 85,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 43,
+      "order": "straight",
+      "text": "reading a shared expense",
+      "nameA": "receipt",
+      "nameB": "book",
+      "winner": "A"
+    },
+    {
+      "rowId": 86,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 43,
+      "order": "flipped",
+      "text": "reading a shared expense",
+      "nameA": "book",
+      "nameB": "receipt",
+      "winner": "B"
+    },
+    {
+      "rowId": 87,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 44,
+      "order": "straight",
+      "text": "reading an email",
+      "nameA": "email",
+      "nameB": "book",
+      "winner": "A"
+    },
+    {
+      "rowId": 88,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 44,
+      "order": "flipped",
+      "text": "reading an email",
+      "nameA": "book",
+      "nameB": "email",
+      "winner": "B"
+    },
+    {
+      "rowId": 89,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 45,
+      "order": "straight",
+      "text": "reading details off a web page",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "tie"
+    },
+    {
+      "rowId": 90,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 45,
+      "order": "flipped",
+      "text": "reading details off a web page",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "tie"
+    },
+    {
+      "rowId": 91,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 46,
+      "order": "straight",
+      "text": "reading its instructions",
+      "nameA": "book",
+      "nameB": "book",
+      "winner": "tie"
+    },
+    {
+      "rowId": 92,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 46,
+      "order": "flipped",
+      "text": "reading its instructions",
+      "nameA": "book",
+      "nameB": "book",
+      "winner": "tie"
+    },
+    {
+      "rowId": 93,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 47,
+      "order": "straight",
+      "text": "reading messages with a contact",
+      "nameA": "phone",
+      "nameB": "eye-in-speech-bubble",
+      "winner": "B"
+    },
+    {
+      "rowId": 94,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 47,
+      "order": "flipped",
+      "text": "reading messages with a contact",
+      "nameA": "eye-in-speech-bubble",
+      "nameB": "phone",
+      "winner": "A"
+    },
+    {
+      "rowId": 95,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 48,
+      "order": "straight",
+      "text": "reading text messages",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 96,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 48,
+      "order": "flipped",
+      "text": "reading text messages",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 97,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 49,
+      "order": "straight",
+      "text": "reading the errand ticket",
+      "nameA": "ticket",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 98,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 49,
+      "order": "flipped",
+      "text": "reading the errand ticket",
+      "nameA": "book",
+      "nameB": "ticket",
+      "winner": "A"
+    },
+    {
+      "rowId": 99,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 50,
+      "order": "straight",
+      "text": "reading the errand ticket comments",
+      "nameA": "ticket",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 100,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 50,
+      "order": "flipped",
+      "text": "reading the errand ticket comments",
+      "nameA": "book",
+      "nameB": "ticket",
+      "winner": "A"
+    },
+    {
+      "rowId": 101,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 51,
+      "order": "straight",
+      "text": "removing an event from a calendar",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 102,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 51,
+      "order": "flipped",
+      "text": "removing an event from a calendar",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 103,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 52,
+      "order": "straight",
+      "text": "renaming a file in a cloud drive",
+      "nameA": "file_folder",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 104,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 52,
+      "order": "flipped",
+      "text": "renaming a file in a cloud drive",
+      "nameA": "writing_hand",
+      "nameB": "file_folder",
+      "winner": "A"
+    },
+    {
+      "rowId": 105,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 53,
+      "order": "straight",
+      "text": "reporting back to the user",
+      "nameA": "speech_balloon",
+      "nameB": "speech_balloon",
+      "winner": "tie"
+    },
+    {
+      "rowId": 106,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 53,
+      "order": "flipped",
+      "text": "reporting back to the user",
+      "nameA": "speech_balloon",
+      "nameB": "speech_balloon",
+      "winner": "tie"
+    },
+    {
+      "rowId": 107,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 54,
+      "order": "straight",
+      "text": "running a command",
+      "nameA": "computer",
+      "nameB": "runner",
+      "winner": "A"
+    },
+    {
+      "rowId": 108,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 54,
+      "order": "flipped",
+      "text": "running a command",
+      "nameA": "runner",
+      "nameB": "computer",
+      "winner": "B"
+    },
+    {
+      "rowId": 109,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 55,
+      "order": "straight",
+      "text": "saving a PDF to a cloud drive",
+      "nameA": "cloud",
+      "nameB": "arrow_up",
+      "winner": "A"
+    },
+    {
+      "rowId": 110,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 55,
+      "order": "flipped",
+      "text": "saving a PDF to a cloud drive",
+      "nameA": "arrow_up",
+      "nameB": "cloud",
+      "winner": "B"
+    },
+    {
+      "rowId": 111,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 56,
+      "order": "straight",
+      "text": "saving a file to a cloud drive",
+      "nameA": "cloud",
+      "nameB": "arrow_up_small",
+      "winner": "A"
+    },
+    {
+      "rowId": 112,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 56,
+      "order": "flipped",
+      "text": "saving a file to a cloud drive",
+      "nameA": "arrow_up_small",
+      "nameB": "cloud",
+      "winner": "B"
+    },
+    {
+      "rowId": 113,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 57,
+      "order": "straight",
+      "text": "saving a snapshot of a web page",
+      "nameA": "camera",
+      "nameB": "black_circle_for_record",
+      "winner": "A"
+    },
+    {
+      "rowId": 114,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 57,
+      "order": "flipped",
+      "text": "saving a snapshot of a web page",
+      "nameA": "black_circle_for_record",
+      "nameB": "camera",
+      "winner": "B"
+    },
+    {
+      "rowId": 115,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 58,
+      "order": "straight",
+      "text": "saving a web page as a PDF",
+      "nameA": "printer",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 116,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 58,
+      "order": "flipped",
+      "text": "saving a web page as a PDF",
+      "nameA": "technologist",
+      "nameB": "printer",
+      "winner": "B"
+    },
+    {
+      "rowId": 117,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 59,
+      "order": "straight",
+      "text": "saving the new key",
+      "nameA": "floppy_disk",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 118,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 59,
+      "order": "flipped",
+      "text": "saving the new key",
+      "nameA": "writing_hand",
+      "nameB": "floppy_disk",
+      "winner": "B"
+    },
+    {
+      "rowId": 119,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 60,
+      "order": "straight",
+      "text": "saving the new login",
+      "nameA": "floppy_disk",
+      "nameB": "floppy_disk",
+      "winner": "tie"
+    },
+    {
+      "rowId": 120,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 60,
+      "order": "flipped",
+      "text": "saving the new login",
+      "nameA": "floppy_disk",
+      "nameB": "floppy_disk",
+      "winner": "tie"
+    },
+    {
+      "rowId": 121,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 61,
+      "order": "straight",
+      "text": "searching a cloud drive",
+      "nameA": "cloud",
+      "nameB": "mag_right",
+      "winner": "B"
+    },
+    {
+      "rowId": 122,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 61,
+      "order": "flipped",
+      "text": "searching a cloud drive",
+      "nameA": "mag_right",
+      "nameB": "cloud",
+      "winner": "A"
+    },
+    {
+      "rowId": 123,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 62,
+      "order": "straight",
+      "text": "searching a shared workspace",
+      "nameA": "flashlight",
+      "nameB": "mag_right",
+      "winner": "B"
+    },
+    {
+      "rowId": 124,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 62,
+      "order": "flipped",
+      "text": "searching a shared workspace",
+      "nameA": "mag_right",
+      "nameB": "flashlight",
+      "winner": "A"
+    },
+    {
+      "rowId": 125,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 63,
+      "order": "straight",
+      "text": "searching and navigating a web page",
+      "nameA": "compass",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 126,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 63,
+      "order": "flipped",
+      "text": "searching and navigating a web page",
+      "nameA": "technologist",
+      "nameB": "compass",
+      "winner": "B"
+    },
+    {
+      "rowId": 127,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 64,
+      "order": "straight",
+      "text": "searching email",
+      "nameA": "email",
+      "nameB": "mag_right",
+      "winner": "B"
+    },
+    {
+      "rowId": 128,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 64,
+      "order": "flipped",
+      "text": "searching email",
+      "nameA": "mag_right",
+      "nameB": "email",
+      "winner": "A"
+    },
+    {
+      "rowId": 129,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 65,
+      "order": "straight",
+      "text": "searching text messages",
+      "nameA": "phone",
+      "nameB": "mag_right",
+      "winner": "B"
+    },
+    {
+      "rowId": 130,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 65,
+      "order": "flipped",
+      "text": "searching text messages",
+      "nameA": "mag_right",
+      "nameB": "phone",
+      "winner": "A"
+    },
+    {
+      "rowId": 131,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 66,
+      "order": "straight",
+      "text": "searching the web",
+      "nameA": "globe_with_meridians",
+      "nameB": "mag",
+      "winner": "B"
+    },
+    {
+      "rowId": 132,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 66,
+      "order": "flipped",
+      "text": "searching the web",
+      "nameA": "mag",
+      "nameB": "globe_with_meridians",
+      "winner": "A"
+    },
+    {
+      "rowId": 133,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 67,
+      "order": "straight",
+      "text": "sending an email",
+      "nameA": "envelope_with_arrow",
+      "nameB": "outbox_tray",
+      "winner": "A"
+    },
+    {
+      "rowId": 134,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 67,
+      "order": "flipped",
+      "text": "sending an email",
+      "nameA": "outbox_tray",
+      "nameB": "envelope_with_arrow",
+      "winner": "B"
+    },
+    {
+      "rowId": 135,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 68,
+      "order": "straight",
+      "text": "sending an email that was approved",
+      "nameA": "envelope_with_arrow",
+      "nameB": "outbox_tray",
+      "winner": "A"
+    },
+    {
+      "rowId": 136,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 68,
+      "order": "flipped",
+      "text": "sending an email that was approved",
+      "nameA": "outbox_tray",
+      "nameB": "envelope_with_arrow",
+      "winner": "B"
+    },
+    {
+      "rowId": 137,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 69,
+      "order": "straight",
+      "text": "sharing a file in a cloud drive",
+      "nameA": "cloud",
+      "nameB": "outbox_tray",
+      "winner": "B"
+    },
+    {
+      "rowId": 138,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 69,
+      "order": "flipped",
+      "text": "sharing a file in a cloud drive",
+      "nameA": "outbox_tray",
+      "nameB": "cloud",
+      "winner": "A"
+    },
+    {
+      "rowId": 139,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 70,
+      "order": "straight",
+      "text": "signing in with a saved login",
+      "nameA": "old_key",
+      "nameB": "key",
+      "winner": "B"
+    },
+    {
+      "rowId": 140,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 70,
+      "order": "flipped",
+      "text": "signing in with a saved login",
+      "nameA": "key",
+      "nameB": "old_key",
+      "winner": "A"
+    },
+    {
+      "rowId": 141,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 71,
+      "order": "straight",
+      "text": "skimming a web page",
+      "nameA": "eye",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 142,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 71,
+      "order": "flipped",
+      "text": "skimming a web page",
+      "nameA": "technologist",
+      "nameB": "eye",
+      "winner": "B"
+    },
+    {
+      "rowId": 143,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 72,
+      "order": "straight",
+      "text": "sorting a list of contacts",
+      "nameA": "card_index_dividers",
+      "nameB": "twisted_rightwards_arrows",
+      "winner": "A"
+    },
+    {
+      "rowId": 144,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 72,
+      "order": "flipped",
+      "text": "sorting a list of contacts",
+      "nameA": "twisted_rightwards_arrows",
+      "nameB": "card_index_dividers",
+      "winner": "B"
+    },
+    {
+      "rowId": 145,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 73,
+      "order": "straight",
+      "text": "submitting a payment",
+      "nameA": "credit_card",
+      "nameB": "credit_card",
+      "winner": "tie"
+    },
+    {
+      "rowId": 146,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 73,
+      "order": "flipped",
+      "text": "submitting a payment",
+      "nameA": "credit_card",
+      "nameB": "credit_card",
+      "winner": "tie"
+    },
+    {
+      "rowId": 147,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 74,
+      "order": "straight",
+      "text": "taking a picture of a web page",
+      "nameA": "camera",
+      "nameB": "camera",
+      "winner": "tie"
+    },
+    {
+      "rowId": 148,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 74,
+      "order": "flipped",
+      "text": "taking a picture of a web page",
+      "nameA": "camera",
+      "nameB": "camera",
+      "winner": "tie"
+    },
+    {
+      "rowId": 149,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 75,
+      "order": "straight",
+      "text": "tidying an inbox",
+      "nameA": "broom",
+      "nameB": "female-office-worker",
+      "winner": "A"
+    },
+    {
+      "rowId": 150,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 75,
+      "order": "flipped",
+      "text": "tidying an inbox",
+      "nameA": "female-office-worker",
+      "nameB": "broom",
+      "winner": "B"
+    },
+    {
+      "rowId": 151,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 76,
+      "order": "straight",
+      "text": "updating a contact card",
+      "nameA": "identification_card",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 152,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 76,
+      "order": "flipped",
+      "text": "updating a contact card",
+      "nameA": "writing_hand",
+      "nameB": "identification_card",
+      "winner": "B"
+    },
+    {
+      "rowId": 153,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 77,
+      "order": "straight",
+      "text": "updating a contact's labels",
+      "nameA": "label",
+      "nameB": "label",
+      "winner": "tie"
+    },
+    {
+      "rowId": 154,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 77,
+      "order": "flipped",
+      "text": "updating a contact's labels",
+      "nameA": "label",
+      "nameB": "label",
+      "winner": "tie"
+    },
+    {
+      "rowId": 155,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 78,
+      "order": "straight",
+      "text": "uploading a file to a web page",
+      "nameA": "file_folder",
+      "nameB": "arrow_up",
+      "winner": "B"
+    },
+    {
+      "rowId": 156,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 78,
+      "order": "flipped",
+      "text": "uploading a file to a web page",
+      "nameA": "arrow_up",
+      "nameB": "file_folder",
+      "winner": "A"
+    },
+    {
+      "rowId": 157,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 79,
+      "order": "straight",
+      "text": "waiting for a sign-in code",
+      "nameA": "phone",
+      "nameB": "watch",
+      "winner": "B"
+    },
+    {
+      "rowId": 158,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 79,
+      "order": "flipped",
+      "text": "waiting for a sign-in code",
+      "nameA": "watch",
+      "nameB": "phone",
+      "winner": "A"
+    },
+    {
+      "rowId": 159,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 80,
+      "order": "straight",
+      "text": "waiting for someone's go-ahead",
+      "nameA": "ok_hand",
+      "nameB": "standing_person",
+      "winner": "A"
+    },
+    {
+      "rowId": 160,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 80,
+      "order": "flipped",
+      "text": "waiting for someone's go-ahead",
+      "nameA": "standing_person",
+      "nameB": "ok_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 161,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 81,
+      "order": "straight",
+      "text": "working through several steps on a web page",
+      "nameA": "computer",
+      "nameB": "technologist",
+      "winner": "B"
+    },
+    {
+      "rowId": 162,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 81,
+      "order": "flipped",
+      "text": "working through several steps on a web page",
+      "nameA": "technologist",
+      "nameB": "computer",
+      "winner": "A"
+    },
+    {
+      "rowId": 163,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 82,
+      "order": "straight",
+      "text": "writing an email draft",
+      "nameA": "email",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 164,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 82,
+      "order": "flipped",
+      "text": "writing an email draft",
+      "nameA": "writing_hand",
+      "nameB": "email",
+      "winner": "B"
+    },
+    {
+      "rowId": 165,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 83,
+      "order": "straight",
+      "text": "answering a customer email",
+      "nameA": "email",
+      "nameB": "office_worker",
+      "winner": "A"
+    },
+    {
+      "rowId": 166,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 83,
+      "order": "flipped",
+      "text": "answering a customer email",
+      "nameA": "office_worker",
+      "nameB": "email",
+      "winner": "B"
+    },
+    {
+      "rowId": 167,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 84,
+      "order": "straight",
+      "text": "answering a question",
+      "nameA": "speech_balloon",
+      "nameB": "thinking_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 168,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 84,
+      "order": "flipped",
+      "text": "answering a question",
+      "nameA": "thinking_face",
+      "nameB": "speech_balloon",
+      "winner": "B"
+    },
+    {
+      "rowId": 169,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 85,
+      "order": "straight",
+      "text": "answering a support ticket",
+      "nameA": "writing_hand",
+      "nameB": "information_desk_person",
+      "winner": "B"
+    },
+    {
+      "rowId": 170,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 85,
+      "order": "flipped",
+      "text": "answering a support ticket",
+      "nameA": "information_desk_person",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 171,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 86,
+      "order": "straight",
+      "text": "answering a survey",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 172,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 86,
+      "order": "flipped",
+      "text": "answering a survey",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 173,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 87,
+      "order": "straight",
+      "text": "answering an interview request",
+      "nameA": "e-mail",
+      "nameB": "speaking_head_in_silhouette",
+      "winner": "A"
+    },
+    {
+      "rowId": 174,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 87,
+      "order": "flipped",
+      "text": "answering an interview request",
+      "nameA": "speaking_head_in_silhouette",
+      "nameB": "e-mail",
+      "winner": "B"
+    },
+    {
+      "rowId": 175,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 88,
+      "order": "straight",
+      "text": "booking a dinner reservation",
+      "nameA": "calendar",
+      "nameB": "telephone_receiver",
+      "winner": "B"
+    },
+    {
+      "rowId": 176,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 88,
+      "order": "flipped",
+      "text": "booking a dinner reservation",
+      "nameA": "telephone_receiver",
+      "nameB": "calendar",
+      "winner": "A"
+    },
+    {
+      "rowId": 177,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 89,
+      "order": "straight",
+      "text": "booking a flight",
+      "nameA": "book",
+      "nameB": "airplane_departure",
+      "winner": "B"
+    },
+    {
+      "rowId": 178,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 89,
+      "order": "flipped",
+      "text": "booking a flight",
+      "nameA": "airplane_departure",
+      "nameB": "book",
+      "winner": "A"
+    },
+    {
+      "rowId": 179,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 90,
+      "order": "straight",
+      "text": "booking a hotel room",
+      "nameA": "hotel",
+      "nameB": "information_desk_person",
+      "winner": "A"
+    },
+    {
+      "rowId": 180,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 90,
+      "order": "flipped",
+      "text": "booking a hotel room",
+      "nameA": "information_desk_person",
+      "nameB": "hotel",
+      "winner": "B"
+    },
+    {
+      "rowId": 181,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 91,
+      "order": "straight",
+      "text": "booking a rental car",
+      "nameA": "book",
+      "nameB": "car",
+      "winner": "B"
+    },
+    {
+      "rowId": 182,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 91,
+      "order": "flipped",
+      "text": "booking a rental car",
+      "nameA": "car",
+      "nameB": "book",
+      "winner": "A"
+    },
+    {
+      "rowId": 183,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 92,
+      "order": "straight",
+      "text": "booking a ride",
+      "nameA": "taxi",
+      "nameB": "taxi",
+      "winner": "tie"
+    },
+    {
+      "rowId": 184,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 92,
+      "order": "flipped",
+      "text": "booking a ride",
+      "nameA": "taxi",
+      "nameB": "taxi",
+      "winner": "tie"
+    },
+    {
+      "rowId": 185,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 93,
+      "order": "straight",
+      "text": "booking an appointment slot",
+      "nameA": "calendar",
+      "nameB": "date",
+      "winner": "tie"
+    },
+    {
+      "rowId": 186,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 93,
+      "order": "flipped",
+      "text": "booking an appointment slot",
+      "nameA": "date",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 187,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 94,
+      "order": "straight",
+      "text": "cancelling a meeting",
+      "nameA": "calendar",
+      "nameB": "man-gesturing-no",
+      "winner": "B"
+    },
+    {
+      "rowId": 188,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 94,
+      "order": "flipped",
+      "text": "cancelling a meeting",
+      "nameA": "man-gesturing-no",
+      "nameB": "calendar",
+      "winner": "A"
+    },
+    {
+      "rowId": 189,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 95,
+      "order": "straight",
+      "text": "cancelling a reservation",
+      "nameA": "scissors",
+      "nameB": "man-gesturing-no",
+      "winner": "B"
+    },
+    {
+      "rowId": 190,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 95,
+      "order": "flipped",
+      "text": "cancelling a reservation",
+      "nameA": "man-gesturing-no",
+      "nameB": "scissors",
+      "winner": "A"
+    },
+    {
+      "rowId": 191,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 96,
+      "order": "straight",
+      "text": "cancelling an order",
+      "nameA": "no_good",
+      "nameB": "man-gesturing-no",
+      "winner": "tie"
+    },
+    {
+      "rowId": 192,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 96,
+      "order": "flipped",
+      "text": "cancelling an order",
+      "nameA": "man-gesturing-no",
+      "nameB": "no_good",
+      "winner": "tie"
+    },
+    {
+      "rowId": 193,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 97,
+      "order": "straight",
+      "text": "comparing a few insurance plans",
+      "nameA": "scales",
+      "nameB": "office_worker",
+      "winner": "A"
+    },
+    {
+      "rowId": 194,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 97,
+      "order": "flipped",
+      "text": "comparing a few insurance plans",
+      "nameA": "office_worker",
+      "nameB": "scales",
+      "winner": "B"
+    },
+    {
+      "rowId": 195,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 98,
+      "order": "straight",
+      "text": "comparing several hotel listings",
+      "nameA": "scales",
+      "nameB": "palms_up_together",
+      "winner": "A"
+    },
+    {
+      "rowId": 196,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 98,
+      "order": "flipped",
+      "text": "comparing several hotel listings",
+      "nameA": "palms_up_together",
+      "nameB": "scales",
+      "winner": "B"
+    },
+    {
+      "rowId": 197,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 99,
+      "order": "straight",
+      "text": "comparing two flight options",
+      "nameA": "scales",
+      "nameB": "airplane_departure",
+      "winner": "A"
+    },
+    {
+      "rowId": 198,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 99,
+      "order": "flipped",
+      "text": "comparing two flight options",
+      "nameA": "airplane_departure",
+      "nameB": "scales",
+      "winner": "B"
+    },
+    {
+      "rowId": 199,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 100,
+      "order": "straight",
+      "text": "drafting a cover letter",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 200,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 100,
+      "order": "flipped",
+      "text": "drafting a cover letter",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 201,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 101,
+      "order": "straight",
+      "text": "drafting a press release",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 202,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 101,
+      "order": "flipped",
+      "text": "drafting a press release",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 203,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 102,
+      "order": "straight",
+      "text": "drafting a project proposal",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 204,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 102,
+      "order": "flipped",
+      "text": "drafting a project proposal",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 205,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 103,
+      "order": "straight",
+      "text": "drafting a resignation letter",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 206,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 103,
+      "order": "flipped",
+      "text": "drafting a resignation letter",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 207,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 104,
+      "order": "straight",
+      "text": "looking up a hotel booking",
+      "nameA": "hotel",
+      "nameB": "sleuth_or_spy",
+      "winner": "B"
+    },
+    {
+      "rowId": 208,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 104,
+      "order": "flipped",
+      "text": "looking up a hotel booking",
+      "nameA": "sleuth_or_spy",
+      "nameB": "hotel",
+      "winner": "A"
+    },
+    {
+      "rowId": 209,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 105,
+      "order": "straight",
+      "text": "looking up a prior conversation",
+      "nameA": "eye",
+      "nameB": "sleuth_or_spy",
+      "winner": "B"
+    },
+    {
+      "rowId": 210,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 105,
+      "order": "flipped",
+      "text": "looking up a prior conversation",
+      "nameA": "sleuth_or_spy",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 211,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 106,
+      "order": "straight",
+      "text": "looking up a saved password",
+      "nameA": "unlock",
+      "nameB": "sleuth_or_spy",
+      "winner": "A"
+    },
+    {
+      "rowId": 212,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 106,
+      "order": "flipped",
+      "text": "looking up a saved password",
+      "nameA": "sleuth_or_spy",
+      "nameB": "unlock",
+      "winner": "B"
+    },
+    {
+      "rowId": 213,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 107,
+      "order": "straight",
+      "text": "looking up a warranty",
+      "nameA": "book",
+      "nameB": "sleuth_or_spy",
+      "winner": "A"
+    },
+    {
+      "rowId": 214,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 107,
+      "order": "flipped",
+      "text": "looking up a warranty",
+      "nameA": "sleuth_or_spy",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 215,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 108,
+      "order": "straight",
+      "text": "looking up an old invoice",
+      "nameA": "receipt",
+      "nameB": "office_worker",
+      "winner": "A"
+    },
+    {
+      "rowId": 216,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 108,
+      "order": "flipped",
+      "text": "looking up an old invoice",
+      "nameA": "office_worker",
+      "nameB": "receipt",
+      "winner": "B"
+    },
+    {
+      "rowId": 217,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 109,
+      "order": "straight",
+      "text": "negotiating a lease renewal",
+      "nameA": "handshake",
+      "nameB": "handshake",
+      "winner": "tie"
+    },
+    {
+      "rowId": 218,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 109,
+      "order": "flipped",
+      "text": "negotiating a lease renewal",
+      "nameA": "handshake",
+      "nameB": "handshake",
+      "winner": "tie"
+    },
+    {
+      "rowId": 219,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 110,
+      "order": "straight",
+      "text": "negotiating a salary offer",
+      "nameA": "handshake",
+      "nameB": "handshake",
+      "winner": "tie"
+    },
+    {
+      "rowId": 220,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 110,
+      "order": "flipped",
+      "text": "negotiating a salary offer",
+      "nameA": "handshake",
+      "nameB": "handshake",
+      "winner": "tie"
+    },
+    {
+      "rowId": 221,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 111,
+      "order": "straight",
+      "text": "negotiating a vendor contract",
+      "nameA": "handshake",
+      "nameB": "handshake",
+      "winner": "tie"
+    },
+    {
+      "rowId": 222,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 111,
+      "order": "flipped",
+      "text": "negotiating a vendor contract",
+      "nameA": "handshake",
+      "nameB": "handshake",
+      "winner": "tie"
+    },
+    {
+      "rowId": 223,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 112,
+      "order": "straight",
+      "text": "ordering a gift",
+      "nameA": "gift",
+      "nameB": "gift",
+      "winner": "tie"
+    },
+    {
+      "rowId": 224,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 112,
+      "order": "flipped",
+      "text": "ordering a gift",
+      "nameA": "gift",
+      "nameB": "gift",
+      "winner": "tie"
+    },
+    {
+      "rowId": 225,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 113,
+      "order": "straight",
+      "text": "ordering a new charger",
+      "nameA": "electric_plug",
+      "nameB": "package",
+      "winner": "B"
+    },
+    {
+      "rowId": 226,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 113,
+      "order": "flipped",
+      "text": "ordering a new charger",
+      "nameA": "package",
+      "nameB": "electric_plug",
+      "winner": "A"
+    },
+    {
+      "rowId": 227,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 114,
+      "order": "straight",
+      "text": "ordering a replacement part",
+      "nameA": "shopping_trolley",
+      "nameB": "package",
+      "winner": "tie"
+    },
+    {
+      "rowId": 228,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 114,
+      "order": "flipped",
+      "text": "ordering a replacement part",
+      "nameA": "package",
+      "nameB": "shopping_trolley",
+      "winner": "tie"
+    },
+    {
+      "rowId": 229,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 115,
+      "order": "straight",
+      "text": "ordering groceries",
+      "nameA": "shopping_trolley",
+      "nameB": "shopping_trolley",
+      "winner": "tie"
+    },
+    {
+      "rowId": 230,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 115,
+      "order": "flipped",
+      "text": "ordering groceries",
+      "nameA": "shopping_trolley",
+      "nameB": "shopping_trolley",
+      "winner": "tie"
+    },
+    {
+      "rowId": 231,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 116,
+      "order": "straight",
+      "text": "ordering office supplies",
+      "nameA": "shopping_trolley",
+      "nameB": "office_worker",
+      "winner": "A"
+    },
+    {
+      "rowId": 232,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 116,
+      "order": "flipped",
+      "text": "ordering office supplies",
+      "nameA": "office_worker",
+      "nameB": "shopping_trolley",
+      "winner": "B"
+    },
+    {
+      "rowId": 233,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 117,
+      "order": "straight",
+      "text": "organizing a file archive",
+      "nameA": "file_folder",
+      "nameB": "office_worker",
+      "winner": "A"
+    },
+    {
+      "rowId": 234,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 117,
+      "order": "flipped",
+      "text": "organizing a file archive",
+      "nameA": "office_worker",
+      "nameB": "file_folder",
+      "winner": "B"
+    },
+    {
+      "rowId": 235,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 118,
+      "order": "straight",
+      "text": "organizing a music playlist",
+      "nameA": "file_folder",
+      "nameB": "twisted_rightwards_arrows",
+      "winner": "B"
+    },
+    {
+      "rowId": 236,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 118,
+      "order": "flipped",
+      "text": "organizing a music playlist",
+      "nameA": "twisted_rightwards_arrows",
+      "nameB": "file_folder",
+      "winner": "A"
+    },
+    {
+      "rowId": 237,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 119,
+      "order": "straight",
+      "text": "organizing a photo library",
+      "nameA": "file_folder",
+      "nameB": "camera",
+      "winner": "A"
+    },
+    {
+      "rowId": 238,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 119,
+      "order": "flipped",
+      "text": "organizing a photo library",
+      "nameA": "camera",
+      "nameB": "file_folder",
+      "winner": "B"
+    },
+    {
+      "rowId": 239,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 120,
+      "order": "straight",
+      "text": "organizing a reading list",
+      "nameA": "books",
+      "nameB": "student",
+      "winner": "A"
+    },
+    {
+      "rowId": 240,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 120,
+      "order": "flipped",
+      "text": "organizing a reading list",
+      "nameA": "student",
+      "nameB": "books",
+      "winner": "B"
+    },
+    {
+      "rowId": 241,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 121,
+      "order": "straight",
+      "text": "organizing a recipe collection",
+      "nameA": "file_folder",
+      "nameB": "cook",
+      "winner": "A"
+    },
+    {
+      "rowId": 242,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 121,
+      "order": "flipped",
+      "text": "organizing a recipe collection",
+      "nameA": "cook",
+      "nameB": "file_folder",
+      "winner": "B"
+    },
+    {
+      "rowId": 243,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 122,
+      "order": "straight",
+      "text": "paying a credit card balance",
+      "nameA": "credit_card",
+      "nameB": "credit_card",
+      "winner": "tie"
+    },
+    {
+      "rowId": 244,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 122,
+      "order": "flipped",
+      "text": "paying a credit card balance",
+      "nameA": "credit_card",
+      "nameB": "credit_card",
+      "winner": "tie"
+    },
+    {
+      "rowId": 245,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 123,
+      "order": "straight",
+      "text": "paying a subscription renewal",
+      "nameA": "credit_card",
+      "nameB": "credit_card",
+      "winner": "tie"
+    },
+    {
+      "rowId": 246,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 123,
+      "order": "flipped",
+      "text": "paying a subscription renewal",
+      "nameA": "credit_card",
+      "nameB": "credit_card",
+      "winner": "tie"
+    },
+    {
+      "rowId": 247,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 124,
+      "order": "straight",
+      "text": "paying a utility bill",
+      "nameA": "dollar",
+      "nameB": "credit_card",
+      "winner": "tie"
+    },
+    {
+      "rowId": 248,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 124,
+      "order": "flipped",
+      "text": "paying a utility bill",
+      "nameA": "credit_card",
+      "nameB": "dollar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 249,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 125,
+      "order": "straight",
+      "text": "paying an invoice",
+      "nameA": "dollar",
+      "nameB": "credit_card",
+      "winner": "tie"
+    },
+    {
+      "rowId": 250,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 125,
+      "order": "flipped",
+      "text": "paying an invoice",
+      "nameA": "credit_card",
+      "nameB": "dollar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 251,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 126,
+      "order": "straight",
+      "text": "paying rent",
+      "nameA": "dollar",
+      "nameB": "credit_card",
+      "winner": "A"
+    },
+    {
+      "rowId": 252,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 126,
+      "order": "flipped",
+      "text": "paying rent",
+      "nameA": "credit_card",
+      "nameB": "dollar",
+      "winner": "B"
+    },
+    {
+      "rowId": 253,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 127,
+      "order": "straight",
+      "text": "planning a product launch",
+      "nameA": "rocket",
+      "nameB": "thinking_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 254,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 127,
+      "order": "flipped",
+      "text": "planning a product launch",
+      "nameA": "thinking_face",
+      "nameB": "rocket",
+      "winner": "B"
+    },
+    {
+      "rowId": 255,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 128,
+      "order": "straight",
+      "text": "planning a weekend getaway",
+      "nameA": "calendar",
+      "nameB": "spiral_calendar_pad",
+      "winner": "tie"
+    },
+    {
+      "rowId": 256,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 128,
+      "order": "flipped",
+      "text": "planning a weekend getaway",
+      "nameA": "spiral_calendar_pad",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 257,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 129,
+      "order": "straight",
+      "text": "renewing a driver's license",
+      "nameA": "identification_card",
+      "nameB": "passport_control",
+      "winner": "A"
+    },
+    {
+      "rowId": 258,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 129,
+      "order": "flipped",
+      "text": "renewing a driver's license",
+      "nameA": "passport_control",
+      "nameB": "identification_card",
+      "winner": "B"
+    },
+    {
+      "rowId": 259,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 130,
+      "order": "straight",
+      "text": "renewing a passport",
+      "nameA": "identification_card",
+      "nameB": "passport_control",
+      "winner": "B"
+    },
+    {
+      "rowId": 260,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 130,
+      "order": "flipped",
+      "text": "renewing a passport",
+      "nameA": "passport_control",
+      "nameB": "identification_card",
+      "winner": "A"
+    },
+    {
+      "rowId": 261,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 131,
+      "order": "straight",
+      "text": "researching a legal term",
+      "nameA": "book",
+      "nameB": "face_with_monocle",
+      "winner": "A"
+    },
+    {
+      "rowId": 262,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 131,
+      "order": "flipped",
+      "text": "researching a legal term",
+      "nameA": "face_with_monocle",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 263,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 132,
+      "order": "straight",
+      "text": "researching a medical symptom",
+      "nameA": "computer",
+      "nameB": "scientist",
+      "winner": "B"
+    },
+    {
+      "rowId": 264,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 132,
+      "order": "flipped",
+      "text": "researching a medical symptom",
+      "nameA": "scientist",
+      "nameB": "computer",
+      "winner": "A"
+    },
+    {
+      "rowId": 265,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 133,
+      "order": "straight",
+      "text": "researching a new laptop",
+      "nameA": "computer",
+      "nameB": "sleuth_or_spy",
+      "winner": "A"
+    },
+    {
+      "rowId": 266,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 133,
+      "order": "flipped",
+      "text": "researching a new laptop",
+      "nameA": "sleuth_or_spy",
+      "nameB": "computer",
+      "winner": "B"
+    },
+    {
+      "rowId": 267,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 134,
+      "order": "straight",
+      "text": "researching a tax question",
+      "nameA": "book",
+      "nameB": "sleuth_or_spy",
+      "winner": "A"
+    },
+    {
+      "rowId": 268,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 134,
+      "order": "flipped",
+      "text": "researching a tax question",
+      "nameA": "sleuth_or_spy",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 269,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 135,
+      "order": "straight",
+      "text": "researching a vacation destination",
+      "nameA": "world_map",
+      "nameB": "sleuth_or_spy",
+      "winner": "A"
+    },
+    {
+      "rowId": 270,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 135,
+      "order": "flipped",
+      "text": "researching a vacation destination",
+      "nameA": "sleuth_or_spy",
+      "nameB": "world_map",
+      "winner": "B"
+    },
+    {
+      "rowId": 271,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 136,
+      "order": "straight",
+      "text": "scheduling a car service",
+      "nameA": "calendar",
+      "nameB": "mechanic",
+      "winner": "A"
+    },
+    {
+      "rowId": 272,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 136,
+      "order": "flipped",
+      "text": "scheduling a car service",
+      "nameA": "mechanic",
+      "nameB": "calendar",
+      "winner": "B"
+    },
+    {
+      "rowId": 273,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 137,
+      "order": "straight",
+      "text": "scheduling a haircut",
+      "nameA": "calendar",
+      "nameB": "haircut",
+      "winner": "A"
+    },
+    {
+      "rowId": 274,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 137,
+      "order": "flipped",
+      "text": "scheduling a haircut",
+      "nameA": "haircut",
+      "nameB": "calendar",
+      "winner": "B"
+    },
+    {
+      "rowId": 275,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 138,
+      "order": "straight",
+      "text": "scheduling a video call",
+      "nameA": "calendar",
+      "nameB": "calling",
+      "winner": "A"
+    },
+    {
+      "rowId": 276,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 138,
+      "order": "flipped",
+      "text": "scheduling a video call",
+      "nameA": "calling",
+      "nameB": "calendar",
+      "winner": "B"
+    },
+    {
+      "rowId": 277,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 139,
+      "order": "straight",
+      "text": "tracking a flight status",
+      "nameA": "airplane",
+      "nameB": "airplane_departure",
+      "winner": "tie"
+    },
+    {
+      "rowId": 278,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 139,
+      "order": "flipped",
+      "text": "tracking a flight status",
+      "nameA": "airplane_departure",
+      "nameB": "airplane",
+      "winner": "tie"
+    },
+    {
+      "rowId": 279,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 140,
+      "order": "straight",
+      "text": "tracking a refund",
+      "nameA": "watch",
+      "nameB": "sleuth_or_spy",
+      "winner": "B"
+    },
+    {
+      "rowId": 280,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 140,
+      "order": "flipped",
+      "text": "tracking a refund",
+      "nameA": "sleuth_or_spy",
+      "nameB": "watch",
+      "winner": "A"
+    },
+    {
+      "rowId": 281,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 141,
+      "order": "straight",
+      "text": "tracking a reimbursement",
+      "nameA": "ledger",
+      "nameB": "sleuth_or_spy",
+      "winner": "A"
+    },
+    {
+      "rowId": 282,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 141,
+      "order": "flipped",
+      "text": "tracking a reimbursement",
+      "nameA": "sleuth_or_spy",
+      "nameB": "ledger",
+      "winner": "B"
+    },
+    {
+      "rowId": 283,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 142,
+      "order": "straight",
+      "text": "Bash cargo",
+      "nameA": "luggage",
+      "nameB": "technologist",
+      "winner": "B"
+    },
+    {
+      "rowId": 284,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 142,
+      "order": "flipped",
+      "text": "Bash cargo",
+      "nameA": "technologist",
+      "nameB": "luggage",
+      "winner": "A"
+    },
+    {
+      "rowId": 285,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 143,
+      "order": "straight",
+      "text": "Bash curl",
+      "nameA": "page_with_curl",
+      "nameB": "technologist",
+      "winner": "B"
+    },
+    {
+      "rowId": 286,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 143,
+      "order": "flipped",
+      "text": "Bash curl",
+      "nameA": "technologist",
+      "nameB": "page_with_curl",
+      "winner": "A"
+    },
+    {
+      "rowId": 287,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 144,
+      "order": "straight",
+      "text": "Bash docker",
+      "nameA": "whale",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 288,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 144,
+      "order": "flipped",
+      "text": "Bash docker",
+      "nameA": "technologist",
+      "nameB": "whale",
+      "winner": "B"
+    },
+    {
+      "rowId": 289,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 145,
+      "order": "straight",
+      "text": "Bash git",
+      "nameA": "computer",
+      "nameB": "technologist",
+      "winner": "tie"
+    },
+    {
+      "rowId": 290,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 145,
+      "order": "flipped",
+      "text": "Bash git",
+      "nameA": "technologist",
+      "nameB": "computer",
+      "winner": "tie"
+    },
+    {
+      "rowId": 291,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 146,
+      "order": "straight",
+      "text": "Bash make",
+      "nameA": "building_construction",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 292,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 146,
+      "order": "flipped",
+      "text": "Bash make",
+      "nameA": "technologist",
+      "nameB": "building_construction",
+      "winner": "B"
+    },
+    {
+      "rowId": 293,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 147,
+      "order": "straight",
+      "text": "Bash node",
+      "nameA": "computer",
+      "nameB": "technologist",
+      "winner": "tie"
+    },
+    {
+      "rowId": 294,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 147,
+      "order": "flipped",
+      "text": "Bash node",
+      "nameA": "technologist",
+      "nameB": "computer",
+      "winner": "tie"
+    },
+    {
+      "rowId": 295,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 148,
+      "order": "straight",
+      "text": "Bash npm",
+      "nameA": "keyboard",
+      "nameB": "technologist",
+      "winner": "tie"
+    },
+    {
+      "rowId": 296,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 148,
+      "order": "flipped",
+      "text": "Bash npm",
+      "nameA": "technologist",
+      "nameB": "keyboard",
+      "winner": "tie"
+    },
+    {
+      "rowId": 297,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 149,
+      "order": "straight",
+      "text": "Bash pytest",
+      "nameA": "test_tube",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 298,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 149,
+      "order": "flipped",
+      "text": "Bash pytest",
+      "nameA": "technologist",
+      "nameB": "test_tube",
+      "winner": "B"
+    },
+    {
+      "rowId": 299,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 150,
+      "order": "straight",
+      "text": "Bash python3",
+      "nameA": "computer",
+      "nameB": "technologist",
+      "winner": "tie"
+    },
+    {
+      "rowId": 300,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 150,
+      "order": "flipped",
+      "text": "Bash python3",
+      "nameA": "technologist",
+      "nameB": "computer",
+      "winner": "tie"
+    },
+    {
+      "rowId": 301,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 151,
+      "order": "straight",
+      "text": "Bash rm",
+      "nameA": "wastebasket",
+      "nameB": "wastebasket",
+      "winner": "tie"
+    },
+    {
+      "rowId": 302,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 151,
+      "order": "flipped",
+      "text": "Bash rm",
+      "nameA": "wastebasket",
+      "nameB": "wastebasket",
+      "winner": "tie"
+    },
+    {
+      "rowId": 303,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 152,
+      "order": "straight",
+      "text": "Bash ruff",
+      "nameA": "haircut",
+      "nameB": "man-getting-haircut",
+      "winner": "tie"
+    },
+    {
+      "rowId": 304,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 152,
+      "order": "flipped",
+      "text": "Bash ruff",
+      "nameA": "man-getting-haircut",
+      "nameB": "haircut",
+      "winner": "tie"
+    },
+    {
+      "rowId": 305,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 153,
+      "order": "straight",
+      "text": "Bash uv",
+      "nameA": "umbrella",
+      "nameB": "technologist",
+      "winner": "B"
+    },
+    {
+      "rowId": 306,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 153,
+      "order": "flipped",
+      "text": "Bash uv",
+      "nameA": "technologist",
+      "nameB": "umbrella",
+      "winner": "A"
+    },
+    {
+      "rowId": 307,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 154,
+      "order": "straight",
+      "text": "create_issue step",
+      "nameA": "bug",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 308,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 154,
+      "order": "flipped",
+      "text": "create_issue step",
+      "nameA": "writing_hand",
+      "nameB": "bug",
+      "winner": "A"
+    },
+    {
+      "rowId": 309,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 155,
+      "order": "straight",
+      "text": "drive_search step",
+      "nameA": "car",
+      "nameB": "mag_right",
+      "winner": "B"
+    },
+    {
+      "rowId": 310,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 155,
+      "order": "flipped",
+      "text": "drive_search step",
+      "nameA": "mag_right",
+      "nameB": "car",
+      "winner": "A"
+    },
+    {
+      "rowId": 311,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 156,
+      "order": "straight",
+      "text": "Edit go",
+      "nameA": "pencil2",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 312,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 156,
+      "order": "flipped",
+      "text": "Edit go",
+      "nameA": "writing_hand",
+      "nameB": "pencil2",
+      "winner": "B"
+    },
+    {
+      "rowId": 313,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 157,
+      "order": "straight",
+      "text": "Edit json",
+      "nameA": "pencil2",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 314,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 157,
+      "order": "flipped",
+      "text": "Edit json",
+      "nameA": "writing_hand",
+      "nameB": "pencil2",
+      "winner": "B"
+    },
+    {
+      "rowId": 315,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 158,
+      "order": "straight",
+      "text": "Edit md",
+      "nameA": "pencil2",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 316,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 158,
+      "order": "flipped",
+      "text": "Edit md",
+      "nameA": "writing_hand",
+      "nameB": "pencil2",
+      "winner": "B"
+    },
+    {
+      "rowId": 317,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 159,
+      "order": "straight",
+      "text": "Edit no-extension",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 318,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 159,
+      "order": "flipped",
+      "text": "Edit no-extension",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 319,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 160,
+      "order": "straight",
+      "text": "Edit py",
+      "nameA": "pencil2",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 320,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 160,
+      "order": "flipped",
+      "text": "Edit py",
+      "nameA": "writing_hand",
+      "nameB": "pencil2",
+      "winner": "B"
+    },
+    {
+      "rowId": 321,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 161,
+      "order": "straight",
+      "text": "Edit rs",
+      "nameA": "pencil2",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 322,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 161,
+      "order": "flipped",
+      "text": "Edit rs",
+      "nameA": "writing_hand",
+      "nameB": "pencil2",
+      "winner": "B"
+    },
+    {
+      "rowId": 323,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 162,
+      "order": "straight",
+      "text": "Edit secret-file",
+      "nameA": "pencil2",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 324,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 162,
+      "order": "flipped",
+      "text": "Edit secret-file",
+      "nameA": "writing_hand",
+      "nameB": "pencil2",
+      "winner": "B"
+    },
+    {
+      "rowId": 325,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 163,
+      "order": "straight",
+      "text": "Edit sh",
+      "nameA": "pencil2",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 326,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 163,
+      "order": "flipped",
+      "text": "Edit sh",
+      "nameA": "writing_hand",
+      "nameB": "pencil2",
+      "winner": "B"
+    },
+    {
+      "rowId": 327,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 164,
+      "order": "straight",
+      "text": "Edit ts",
+      "nameA": "pencil2",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 328,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 164,
+      "order": "flipped",
+      "text": "Edit ts",
+      "nameA": "writing_hand",
+      "nameB": "pencil2",
+      "winner": "B"
+    },
+    {
+      "rowId": 329,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 165,
+      "order": "straight",
+      "text": "Edit yaml",
+      "nameA": "pencil2",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 330,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 165,
+      "order": "flipped",
+      "text": "Edit yaml",
+      "nameA": "writing_hand",
+      "nameB": "pencil2",
+      "winner": "B"
+    },
+    {
+      "rowId": 331,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 166,
+      "order": "straight",
+      "text": "get_issue step",
+      "nameA": "pick",
+      "nameB": "sleuth_or_spy",
+      "winner": "B"
+    },
+    {
+      "rowId": 332,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 166,
+      "order": "flipped",
+      "text": "get_issue step",
+      "nameA": "sleuth_or_spy",
+      "nameB": "pick",
+      "winner": "A"
+    },
+    {
+      "rowId": 333,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 167,
+      "order": "straight",
+      "text": "get_weather step",
+      "nameA": "cloud",
+      "nameB": "thermometer",
+      "winner": "A"
+    },
+    {
+      "rowId": 334,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 167,
+      "order": "flipped",
+      "text": "get_weather step",
+      "nameA": "thermometer",
+      "nameB": "cloud",
+      "winner": "B"
+    },
+    {
+      "rowId": 335,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 168,
+      "order": "straight",
+      "text": "Glob path-pattern",
+      "nameA": "file_folder",
+      "nameB": "mag_right",
+      "winner": "B"
+    },
+    {
+      "rowId": 336,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 168,
+      "order": "flipped",
+      "text": "Glob path-pattern",
+      "nameA": "mag_right",
+      "nameB": "file_folder",
+      "winner": "A"
+    },
+    {
+      "rowId": 337,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 169,
+      "order": "straight",
+      "text": "Grep content",
+      "nameA": "flashlight",
+      "nameB": "mag_right",
+      "winner": "B"
+    },
+    {
+      "rowId": 338,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 169,
+      "order": "flipped",
+      "text": "Grep content",
+      "nameA": "mag_right",
+      "nameB": "flashlight",
+      "winner": "A"
+    },
+    {
+      "rowId": 339,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 170,
+      "order": "straight",
+      "text": "list_comments step",
+      "nameA": "speech_balloon",
+      "nameB": "speech_balloon",
+      "winner": "tie"
+    },
+    {
+      "rowId": 340,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 170,
+      "order": "flipped",
+      "text": "list_comments step",
+      "nameA": "speech_balloon",
+      "nameB": "speech_balloon",
+      "winner": "tie"
+    },
+    {
+      "rowId": 341,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 171,
+      "order": "straight",
+      "text": "list_events step",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 342,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 171,
+      "order": "flipped",
+      "text": "list_events step",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 343,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 172,
+      "order": "straight",
+      "text": "list_pulls step",
+      "nameA": "computer",
+      "nameB": "arrow_down",
+      "winner": "B"
+    },
+    {
+      "rowId": 344,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 172,
+      "order": "flipped",
+      "text": "list_pulls step",
+      "nameA": "arrow_down",
+      "nameB": "computer",
+      "winner": "A"
+    },
+    {
+      "rowId": 345,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 173,
+      "order": "straight",
+      "text": "Read go",
+      "nameA": "book",
+      "nameB": "book",
+      "winner": "tie"
+    },
+    {
+      "rowId": 346,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 173,
+      "order": "flipped",
+      "text": "Read go",
+      "nameA": "book",
+      "nameB": "book",
+      "winner": "tie"
+    },
+    {
+      "rowId": 347,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 174,
+      "order": "straight",
+      "text": "Read json",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 348,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 174,
+      "order": "flipped",
+      "text": "Read json",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 349,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 175,
+      "order": "straight",
+      "text": "Read md",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 350,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 175,
+      "order": "flipped",
+      "text": "Read md",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 351,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 176,
+      "order": "straight",
+      "text": "Read no-extension",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 352,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 176,
+      "order": "flipped",
+      "text": "Read no-extension",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 353,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 177,
+      "order": "straight",
+      "text": "Read py",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 354,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 177,
+      "order": "flipped",
+      "text": "Read py",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 355,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 178,
+      "order": "straight",
+      "text": "Read rs",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 356,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 178,
+      "order": "flipped",
+      "text": "Read rs",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 357,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 179,
+      "order": "straight",
+      "text": "Read secret-file",
+      "nameA": "file_folder",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 358,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 179,
+      "order": "flipped",
+      "text": "Read secret-file",
+      "nameA": "book",
+      "nameB": "file_folder",
+      "winner": "A"
+    },
+    {
+      "rowId": 359,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 180,
+      "order": "straight",
+      "text": "Read sh",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 360,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 180,
+      "order": "flipped",
+      "text": "Read sh",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 361,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 181,
+      "order": "straight",
+      "text": "Read ts",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 362,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 181,
+      "order": "flipped",
+      "text": "Read ts",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 363,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 182,
+      "order": "straight",
+      "text": "read_query step",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 364,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 182,
+      "order": "flipped",
+      "text": "read_query step",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 365,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 183,
+      "order": "straight",
+      "text": "search_emails step",
+      "nameA": "mailbox",
+      "nameB": "mag_right",
+      "winner": "B"
+    },
+    {
+      "rowId": 366,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 183,
+      "order": "flipped",
+      "text": "search_emails step",
+      "nameA": "mag_right",
+      "nameB": "mailbox",
+      "winner": "A"
+    },
+    {
+      "rowId": 367,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 184,
+      "order": "straight",
+      "text": "search_repos step",
+      "nameA": "telescope",
+      "nameB": "mag_right",
+      "winner": "B"
+    },
+    {
+      "rowId": 368,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 184,
+      "order": "flipped",
+      "text": "search_repos step",
+      "nameA": "mag_right",
+      "nameB": "telescope",
+      "winner": "A"
+    },
+    {
+      "rowId": 369,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 185,
+      "order": "straight",
+      "text": "send_email step",
+      "nameA": "envelope_with_arrow",
+      "nameB": "outbox_tray",
+      "winner": "B"
+    },
+    {
+      "rowId": 370,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 185,
+      "order": "flipped",
+      "text": "send_email step",
+      "nameA": "outbox_tray",
+      "nameB": "envelope_with_arrow",
+      "winner": "A"
+    },
+    {
+      "rowId": 371,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 186,
+      "order": "straight",
+      "text": "stagehand_navigate step",
+      "nameA": "walking",
+      "nameB": "person_walking_facing_right",
+      "winner": "tie"
+    },
+    {
+      "rowId": 372,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 186,
+      "order": "flipped",
+      "text": "stagehand_navigate step",
+      "nameA": "person_walking_facing_right",
+      "nameB": "walking",
+      "winner": "tie"
+    },
+    {
+      "rowId": 373,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 187,
+      "order": "straight",
+      "text": "sw_list_expenses step",
+      "nameA": "ledger",
+      "nameB": "office_worker",
+      "winner": "A"
+    },
+    {
+      "rowId": 374,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 187,
+      "order": "flipped",
+      "text": "sw_list_expenses step",
+      "nameA": "office_worker",
+      "nameB": "ledger",
+      "winner": "B"
+    },
+    {
+      "rowId": 375,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 188,
+      "order": "straight",
+      "text": "update_issue step",
+      "nameA": "writing_hand",
+      "nameB": "office_worker",
+      "winner": "A"
+    },
+    {
+      "rowId": 376,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 188,
+      "order": "flipped",
+      "text": "update_issue step",
+      "nameA": "office_worker",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 377,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 189,
+      "order": "straight",
+      "text": "WebFetch step",
+      "nameA": "globe_with_meridians",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 378,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 189,
+      "order": "flipped",
+      "text": "WebFetch step",
+      "nameA": "technologist",
+      "nameB": "globe_with_meridians",
+      "winner": "B"
+    },
+    {
+      "rowId": 379,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 190,
+      "order": "straight",
+      "text": "WebSearch step",
+      "nameA": "globe_with_meridians",
+      "nameB": "technologist",
+      "winner": "A"
+    },
+    {
+      "rowId": 380,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 190,
+      "order": "flipped",
+      "text": "WebSearch step",
+      "nameA": "technologist",
+      "nameB": "globe_with_meridians",
+      "winner": "B"
+    },
+    {
+      "rowId": 381,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 191,
+      "order": "straight",
+      "text": "Write go",
+      "nameA": "traffic_light",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 382,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 191,
+      "order": "flipped",
+      "text": "Write go",
+      "nameA": "writing_hand",
+      "nameB": "traffic_light",
+      "winner": "A"
+    },
+    {
+      "rowId": 383,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 192,
+      "order": "straight",
+      "text": "Write json",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 384,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 192,
+      "order": "flipped",
+      "text": "Write json",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 385,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 193,
+      "order": "straight",
+      "text": "Write md",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 386,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 193,
+      "order": "flipped",
+      "text": "Write md",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 387,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 194,
+      "order": "straight",
+      "text": "Write no-extension",
+      "nameA": "scissors",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 388,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 194,
+      "order": "flipped",
+      "text": "Write no-extension",
+      "nameA": "writing_hand",
+      "nameB": "scissors",
+      "winner": "A"
+    },
+    {
+      "rowId": 389,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 195,
+      "order": "straight",
+      "text": "Write py",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 390,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 195,
+      "order": "flipped",
+      "text": "Write py",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 391,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 196,
+      "order": "straight",
+      "text": "Write rs",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 392,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 196,
+      "order": "flipped",
+      "text": "Write rs",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 393,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 197,
+      "order": "straight",
+      "text": "Write secret-file",
+      "nameA": "file_folder",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 394,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 197,
+      "order": "flipped",
+      "text": "Write secret-file",
+      "nameA": "writing_hand",
+      "nameB": "file_folder",
+      "winner": "A"
+    },
+    {
+      "rowId": 395,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 198,
+      "order": "straight",
+      "text": "Write sh",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 396,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 198,
+      "order": "flipped",
+      "text": "Write sh",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 397,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 199,
+      "order": "straight",
+      "text": "Write ts",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 398,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 199,
+      "order": "flipped",
+      "text": "Write ts",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 399,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 200,
+      "order": "straight",
+      "text": "Write yaml",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 400,
+      "comparison": "emojitap_decider_vs_baseline",
+      "entryId": 200,
+      "order": "flipped",
+      "text": "Write yaml",
+      "nameA": "writing_hand",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 401,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 1,
+      "order": "straight",
+      "text": "adding an event to a calendar",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 402,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 1,
+      "order": "flipped",
+      "text": "adding an event to a calendar",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 403,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 2,
+      "order": "straight",
+      "text": "answering a box on a web page",
+      "nameA": "ballot_box_with_ballot",
+      "nameB": "spider_web",
+      "winner": "A"
+    },
+    {
+      "rowId": 404,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 2,
+      "order": "flipped",
+      "text": "answering a box on a web page",
+      "nameA": "spider_web",
+      "nameB": "ballot_box_with_ballot",
+      "winner": "B"
+    },
+    {
+      "rowId": 405,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 3,
+      "order": "straight",
+      "text": "answering a calendar invite",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 406,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 3,
+      "order": "flipped",
+      "text": "answering a calendar invite",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 407,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 4,
+      "order": "straight",
+      "text": "changing an event on a calendar",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 408,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 4,
+      "order": "flipped",
+      "text": "changing an event on a calendar",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 409,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 5,
+      "order": "straight",
+      "text": "checking a calendar",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 410,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 5,
+      "order": "flipped",
+      "text": "checking a calendar",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 411,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 6,
+      "order": "straight",
+      "text": "checking a contact card",
+      "nameA": "identification_card",
+      "nameB": "spades",
+      "winner": "A"
+    },
+    {
+      "rowId": 412,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 6,
+      "order": "flipped",
+      "text": "checking a contact card",
+      "nameA": "spades",
+      "nameB": "identification_card",
+      "winner": "B"
+    },
+    {
+      "rowId": 413,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 8,
+      "order": "straight",
+      "text": "checking a set of calendars",
+      "nameA": "calendar",
+      "nameB": "triangular_ruler",
+      "winner": "A"
+    },
+    {
+      "rowId": 414,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 8,
+      "order": "flipped",
+      "text": "checking a set of calendars",
+      "nameA": "triangular_ruler",
+      "nameB": "calendar",
+      "winner": "B"
+    },
+    {
+      "rowId": 415,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 12,
+      "order": "straight",
+      "text": "checking the state of a web page",
+      "nameA": "page_facing_up",
+      "nameB": "spider_web",
+      "winner": "A"
+    },
+    {
+      "rowId": 416,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 12,
+      "order": "flipped",
+      "text": "checking the state of a web page",
+      "nameA": "spider_web",
+      "nameB": "page_facing_up",
+      "winner": "B"
+    },
+    {
+      "rowId": 417,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 16,
+      "order": "straight",
+      "text": "checking which web page is open",
+      "nameA": "globe_with_meridians",
+      "nameB": "open_hands",
+      "winner": "A"
+    },
+    {
+      "rowId": 418,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 16,
+      "order": "flipped",
+      "text": "checking which web page is open",
+      "nameA": "open_hands",
+      "nameB": "globe_with_meridians",
+      "winner": "B"
+    },
+    {
+      "rowId": 419,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 17,
+      "order": "straight",
+      "text": "clicking or typing on a web page",
+      "nameA": "three_button_mouse",
+      "nameB": "speech_balloon",
+      "winner": "A"
+    },
+    {
+      "rowId": 420,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 17,
+      "order": "flipped",
+      "text": "clicking or typing on a web page",
+      "nameA": "speech_balloon",
+      "nameB": "three_button_mouse",
+      "winner": "B"
+    },
+    {
+      "rowId": 421,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 19,
+      "order": "straight",
+      "text": "copying a file in a cloud drive",
+      "nameA": "clipboard",
+      "nameB": "thought_balloon",
+      "winner": "A"
+    },
+    {
+      "rowId": 422,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 19,
+      "order": "flipped",
+      "text": "copying a file in a cloud drive",
+      "nameA": "thought_balloon",
+      "nameB": "clipboard",
+      "winner": "B"
+    },
+    {
+      "rowId": 423,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 20,
+      "order": "straight",
+      "text": "downloading a file from a cloud drive",
+      "nameA": "cloud",
+      "nameB": "thought_balloon",
+      "winner": "A"
+    },
+    {
+      "rowId": 424,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 20,
+      "order": "flipped",
+      "text": "downloading a file from a cloud drive",
+      "nameA": "thought_balloon",
+      "nameB": "cloud",
+      "winner": "B"
+    },
+    {
+      "rowId": 425,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 21,
+      "order": "straight",
+      "text": "downloading a file from a web page",
+      "nameA": "point_down",
+      "nameB": "spider_web",
+      "winner": "A"
+    },
+    {
+      "rowId": 426,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 21,
+      "order": "flipped",
+      "text": "downloading a file from a web page",
+      "nameA": "spider_web",
+      "nameB": "point_down",
+      "winner": "B"
+    },
+    {
+      "rowId": 427,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 22,
+      "order": "straight",
+      "text": "entering a sign-in code",
+      "nameA": "keyboard",
+      "nameB": "the_horns",
+      "winner": "A"
+    },
+    {
+      "rowId": 428,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 22,
+      "order": "flipped",
+      "text": "entering a sign-in code",
+      "nameA": "the_horns",
+      "nameB": "keyboard",
+      "winner": "B"
+    },
+    {
+      "rowId": 429,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 24,
+      "order": "straight",
+      "text": "fetching a web page",
+      "nameA": "globe_with_meridians",
+      "nameB": "spider_web",
+      "winner": "A"
+    },
+    {
+      "rowId": 430,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 24,
+      "order": "flipped",
+      "text": "fetching a web page",
+      "nameA": "spider_web",
+      "nameB": "globe_with_meridians",
+      "winner": "B"
+    },
+    {
+      "rowId": 431,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 25,
+      "order": "straight",
+      "text": "filling in a form on a web page",
+      "nameA": "writing_hand",
+      "nameB": "spider_web",
+      "winner": "A"
+    },
+    {
+      "rowId": 432,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 25,
+      "order": "flipped",
+      "text": "filling in a form on a web page",
+      "nameA": "spider_web",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 433,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 26,
+      "order": "straight",
+      "text": "filling in a saved detail",
+      "nameA": "writing_hand",
+      "nameB": "pie",
+      "winner": "A"
+    },
+    {
+      "rowId": 434,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 26,
+      "order": "flipped",
+      "text": "filling in a saved detail",
+      "nameA": "pie",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 435,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 27,
+      "order": "straight",
+      "text": "finding a tool to use",
+      "nameA": "toolbox",
+      "nameB": "amphora",
+      "winner": "A"
+    },
+    {
+      "rowId": 436,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 27,
+      "order": "flipped",
+      "text": "finding a tool to use",
+      "nameA": "amphora",
+      "nameB": "toolbox",
+      "winner": "B"
+    },
+    {
+      "rowId": 437,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 28,
+      "order": "straight",
+      "text": "keeping a browser tab open",
+      "nameA": "bookmark_tabs",
+      "nameB": "open_hands",
+      "winner": "A"
+    },
+    {
+      "rowId": 438,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 28,
+      "order": "flipped",
+      "text": "keeping a browser tab open",
+      "nameA": "open_hands",
+      "nameB": "bookmark_tabs",
+      "winner": "B"
+    },
+    {
+      "rowId": 439,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 29,
+      "order": "straight",
+      "text": "looking over a web page",
+      "nameA": "eye",
+      "nameB": "eyes",
+      "winner": "B"
+    },
+    {
+      "rowId": 440,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 29,
+      "order": "flipped",
+      "text": "looking over a web page",
+      "nameA": "eyes",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 441,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 30,
+      "order": "straight",
+      "text": "looking through a database in a shared workspace",
+      "nameA": "eye",
+      "nameB": "eyes",
+      "winner": "B"
+    },
+    {
+      "rowId": 442,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 30,
+      "order": "flipped",
+      "text": "looking through a database in a shared workspace",
+      "nameA": "eyes",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 443,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 31,
+      "order": "straight",
+      "text": "looking through contacts",
+      "nameA": "phone",
+      "nameB": "eyes",
+      "winner": "B"
+    },
+    {
+      "rowId": 444,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 31,
+      "order": "flipped",
+      "text": "looking through contacts",
+      "nameA": "eyes",
+      "nameB": "phone",
+      "winner": "A"
+    },
+    {
+      "rowId": 445,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 32,
+      "order": "straight",
+      "text": "looking through saved logins",
+      "nameA": "eye",
+      "nameB": "eyes",
+      "winner": "B"
+    },
+    {
+      "rowId": 446,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 32,
+      "order": "flipped",
+      "text": "looking through saved logins",
+      "nameA": "eyes",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 447,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 33,
+      "order": "straight",
+      "text": "looking through shared expenses",
+      "nameA": "ledger",
+      "nameB": "eyes",
+      "winner": "A"
+    },
+    {
+      "rowId": 448,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 33,
+      "order": "flipped",
+      "text": "looking through shared expenses",
+      "nameA": "eyes",
+      "nameB": "ledger",
+      "winner": "B"
+    },
+    {
+      "rowId": 449,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 34,
+      "order": "straight",
+      "text": "looking through text message chats",
+      "nameA": "phone",
+      "nameB": "speech_balloon",
+      "winner": "B"
+    },
+    {
+      "rowId": 450,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 34,
+      "order": "flipped",
+      "text": "looking through text message chats",
+      "nameA": "speech_balloon",
+      "nameB": "phone",
+      "winner": "A"
+    },
+    {
+      "rowId": 451,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 35,
+      "order": "straight",
+      "text": "looking up a contact",
+      "nameA": "phone",
+      "nameB": "palm_down_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 452,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 35,
+      "order": "flipped",
+      "text": "looking up a contact",
+      "nameA": "palm_down_hand",
+      "nameB": "phone",
+      "winner": "B"
+    },
+    {
+      "rowId": 453,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 36,
+      "order": "straight",
+      "text": "moving a file in a cloud drive",
+      "nameA": "file_folder",
+      "nameB": "thought_balloon",
+      "winner": "A"
+    },
+    {
+      "rowId": 454,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 36,
+      "order": "flipped",
+      "text": "moving a file in a cloud drive",
+      "nameA": "thought_balloon",
+      "nameB": "file_folder",
+      "winner": "B"
+    },
+    {
+      "rowId": 455,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 37,
+      "order": "straight",
+      "text": "opening a new browser tab",
+      "nameA": "window",
+      "nameB": "statue_of_liberty",
+      "winner": "A"
+    },
+    {
+      "rowId": 456,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 37,
+      "order": "flipped",
+      "text": "opening a new browser tab",
+      "nameA": "statue_of_liberty",
+      "nameB": "window",
+      "winner": "B"
+    },
+    {
+      "rowId": 457,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 38,
+      "order": "straight",
+      "text": "opening a website",
+      "nameA": "globe_with_meridians",
+      "nameB": "window",
+      "winner": "A"
+    },
+    {
+      "rowId": 458,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 38,
+      "order": "flipped",
+      "text": "opening a website",
+      "nameA": "window",
+      "nameB": "globe_with_meridians",
+      "winner": "B"
+    },
+    {
+      "rowId": 459,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 39,
+      "order": "straight",
+      "text": "reading a database in a shared workspace",
+      "nameA": "computer",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 460,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 39,
+      "order": "flipped",
+      "text": "reading a database in a shared workspace",
+      "nameA": "book",
+      "nameB": "computer",
+      "winner": "A"
+    },
+    {
+      "rowId": 461,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 40,
+      "order": "straight",
+      "text": "reading a file in a cloud drive",
+      "nameA": "cloud",
+      "nameB": "thought_balloon",
+      "winner": "A"
+    },
+    {
+      "rowId": 462,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 40,
+      "order": "flipped",
+      "text": "reading a file in a cloud drive",
+      "nameA": "thought_balloon",
+      "nameB": "cloud",
+      "winner": "B"
+    },
+    {
+      "rowId": 463,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 41,
+      "order": "straight",
+      "text": "reading a page in a shared workspace",
+      "nameA": "page_facing_up",
+      "nameB": "book",
+      "winner": "A"
+    },
+    {
+      "rowId": 464,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 41,
+      "order": "flipped",
+      "text": "reading a page in a shared workspace",
+      "nameA": "book",
+      "nameB": "page_facing_up",
+      "winner": "B"
+    },
+    {
+      "rowId": 465,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 42,
+      "order": "straight",
+      "text": "reading a saved detail",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 466,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 42,
+      "order": "flipped",
+      "text": "reading a saved detail",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 467,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 43,
+      "order": "straight",
+      "text": "reading a shared expense",
+      "nameA": "receipt",
+      "nameB": "book",
+      "winner": "A"
+    },
+    {
+      "rowId": 468,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 43,
+      "order": "flipped",
+      "text": "reading a shared expense",
+      "nameA": "book",
+      "nameB": "receipt",
+      "winner": "B"
+    },
+    {
+      "rowId": 469,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 44,
+      "order": "straight",
+      "text": "reading an email",
+      "nameA": "email",
+      "nameB": "book",
+      "winner": "A"
+    },
+    {
+      "rowId": 470,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 44,
+      "order": "flipped",
+      "text": "reading an email",
+      "nameA": "book",
+      "nameB": "email",
+      "winner": "B"
+    },
+    {
+      "rowId": 471,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 45,
+      "order": "straight",
+      "text": "reading details off a web page",
+      "nameA": "eye",
+      "nameB": "spider_web",
+      "winner": "A"
+    },
+    {
+      "rowId": 472,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 45,
+      "order": "flipped",
+      "text": "reading details off a web page",
+      "nameA": "spider_web",
+      "nameB": "eye",
+      "winner": "B"
+    },
+    {
+      "rowId": 473,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 46,
+      "order": "straight",
+      "text": "reading its instructions",
+      "nameA": "book",
+      "nameB": "book",
+      "winner": "tie"
+    },
+    {
+      "rowId": 474,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 46,
+      "order": "flipped",
+      "text": "reading its instructions",
+      "nameA": "book",
+      "nameB": "book",
+      "winner": "tie"
+    },
+    {
+      "rowId": 475,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 47,
+      "order": "straight",
+      "text": "reading messages with a contact",
+      "nameA": "phone",
+      "nameB": "mag_right",
+      "winner": "A"
+    },
+    {
+      "rowId": 476,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 47,
+      "order": "flipped",
+      "text": "reading messages with a contact",
+      "nameA": "mag_right",
+      "nameB": "phone",
+      "winner": "B"
+    },
+    {
+      "rowId": 477,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 48,
+      "order": "straight",
+      "text": "reading text messages",
+      "nameA": "eye",
+      "nameB": "speech_balloon",
+      "winner": "B"
+    },
+    {
+      "rowId": 478,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 48,
+      "order": "flipped",
+      "text": "reading text messages",
+      "nameA": "speech_balloon",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 479,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 49,
+      "order": "straight",
+      "text": "reading the errand ticket",
+      "nameA": "ticket",
+      "nameB": "admission_tickets",
+      "winner": "tie"
+    },
+    {
+      "rowId": 480,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 49,
+      "order": "flipped",
+      "text": "reading the errand ticket",
+      "nameA": "admission_tickets",
+      "nameB": "ticket",
+      "winner": "tie"
+    },
+    {
+      "rowId": 481,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 50,
+      "order": "straight",
+      "text": "reading the errand ticket comments",
+      "nameA": "ticket",
+      "nameB": "admission_tickets",
+      "winner": "tie"
+    },
+    {
+      "rowId": 482,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 50,
+      "order": "flipped",
+      "text": "reading the errand ticket comments",
+      "nameA": "admission_tickets",
+      "nameB": "ticket",
+      "winner": "tie"
+    },
+    {
+      "rowId": 483,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 51,
+      "order": "straight",
+      "text": "removing an event from a calendar",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 484,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 51,
+      "order": "flipped",
+      "text": "removing an event from a calendar",
+      "nameA": "calendar",
+      "nameB": "calendar",
+      "winner": "tie"
+    },
+    {
+      "rowId": 485,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 52,
+      "order": "straight",
+      "text": "renaming a file in a cloud drive",
+      "nameA": "file_folder",
+      "nameB": "thought_balloon",
+      "winner": "A"
+    },
+    {
+      "rowId": 486,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 52,
+      "order": "flipped",
+      "text": "renaming a file in a cloud drive",
+      "nameA": "thought_balloon",
+      "nameB": "file_folder",
+      "winner": "B"
+    },
+    {
+      "rowId": 487,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 53,
+      "order": "straight",
+      "text": "reporting back to the user",
+      "nameA": "speech_balloon",
+      "nameB": "raised_back_of_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 488,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 53,
+      "order": "flipped",
+      "text": "reporting back to the user",
+      "nameA": "raised_back_of_hand",
+      "nameB": "speech_balloon",
+      "winner": "B"
+    },
+    {
+      "rowId": 489,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 54,
+      "order": "straight",
+      "text": "running a command",
+      "nameA": "computer",
+      "nameB": "running_shirt_with_sash",
+      "winner": "A"
+    },
+    {
+      "rowId": 490,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 54,
+      "order": "flipped",
+      "text": "running a command",
+      "nameA": "running_shirt_with_sash",
+      "nameB": "computer",
+      "winner": "B"
+    },
+    {
+      "rowId": 491,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 55,
+      "order": "straight",
+      "text": "saving a PDF to a cloud drive",
+      "nameA": "cloud",
+      "nameB": "thought_balloon",
+      "winner": "A"
+    },
+    {
+      "rowId": 492,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 55,
+      "order": "flipped",
+      "text": "saving a PDF to a cloud drive",
+      "nameA": "thought_balloon",
+      "nameB": "cloud",
+      "winner": "B"
+    },
+    {
+      "rowId": 493,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 56,
+      "order": "straight",
+      "text": "saving a file to a cloud drive",
+      "nameA": "cloud",
+      "nameB": "thought_balloon",
+      "winner": "A"
+    },
+    {
+      "rowId": 494,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 56,
+      "order": "flipped",
+      "text": "saving a file to a cloud drive",
+      "nameA": "thought_balloon",
+      "nameB": "cloud",
+      "winner": "B"
+    },
+    {
+      "rowId": 495,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 57,
+      "order": "straight",
+      "text": "saving a snapshot of a web page",
+      "nameA": "camera",
+      "nameB": "spider_web",
+      "winner": "A"
+    },
+    {
+      "rowId": 496,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 57,
+      "order": "flipped",
+      "text": "saving a snapshot of a web page",
+      "nameA": "spider_web",
+      "nameB": "camera",
+      "winner": "B"
+    },
+    {
+      "rowId": 497,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 58,
+      "order": "straight",
+      "text": "saving a web page as a PDF",
+      "nameA": "printer",
+      "nameB": "spider_web",
+      "winner": "A"
+    },
+    {
+      "rowId": 498,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 58,
+      "order": "flipped",
+      "text": "saving a web page as a PDF",
+      "nameA": "spider_web",
+      "nameB": "printer",
+      "winner": "B"
+    },
+    {
+      "rowId": 499,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 59,
+      "order": "straight",
+      "text": "saving the new key",
+      "nameA": "floppy_disk",
+      "nameB": "lime",
+      "winner": "A"
+    },
+    {
+      "rowId": 500,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 59,
+      "order": "flipped",
+      "text": "saving the new key",
+      "nameA": "lime",
+      "nameB": "floppy_disk",
+      "winner": "B"
+    },
+    {
+      "rowId": 501,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 60,
+      "order": "straight",
+      "text": "saving the new login",
+      "nameA": "floppy_disk",
+      "nameB": "statue_of_liberty",
+      "winner": "A"
+    },
+    {
+      "rowId": 502,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 60,
+      "order": "flipped",
+      "text": "saving the new login",
+      "nameA": "statue_of_liberty",
+      "nameB": "floppy_disk",
+      "winner": "B"
+    },
+    {
+      "rowId": 503,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 61,
+      "order": "straight",
+      "text": "searching a cloud drive",
+      "nameA": "cloud",
+      "nameB": "thought_balloon",
+      "winner": "A"
+    },
+    {
+      "rowId": 504,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 61,
+      "order": "flipped",
+      "text": "searching a cloud drive",
+      "nameA": "thought_balloon",
+      "nameB": "cloud",
+      "winner": "B"
+    },
+    {
+      "rowId": 505,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 63,
+      "order": "straight",
+      "text": "searching and navigating a web page",
+      "nameA": "compass",
+      "nameB": "spider_web",
+      "winner": "A"
+    },
+    {
+      "rowId": 506,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 63,
+      "order": "flipped",
+      "text": "searching and navigating a web page",
+      "nameA": "spider_web",
+      "nameB": "compass",
+      "winner": "B"
+    },
+    {
+      "rowId": 507,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 64,
+      "order": "straight",
+      "text": "searching email",
+      "nameA": "email",
+      "nameB": "email",
+      "winner": "tie"
+    },
+    {
+      "rowId": 508,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 64,
+      "order": "flipped",
+      "text": "searching email",
+      "nameA": "email",
+      "nameB": "email",
+      "winner": "tie"
+    },
+    {
+      "rowId": 509,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 65,
+      "order": "straight",
+      "text": "searching text messages",
+      "nameA": "phone",
+      "nameB": "speech_balloon",
+      "winner": "B"
+    },
+    {
+      "rowId": 510,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 65,
+      "order": "flipped",
+      "text": "searching text messages",
+      "nameA": "speech_balloon",
+      "nameB": "phone",
+      "winner": "A"
+    },
+    {
+      "rowId": 511,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 66,
+      "order": "straight",
+      "text": "searching the web",
+      "nameA": "globe_with_meridians",
+      "nameB": "spider_web",
+      "winner": "A"
+    },
+    {
+      "rowId": 512,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 66,
+      "order": "flipped",
+      "text": "searching the web",
+      "nameA": "spider_web",
+      "nameB": "globe_with_meridians",
+      "winner": "B"
+    },
+    {
+      "rowId": 513,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 67,
+      "order": "straight",
+      "text": "sending an email",
+      "nameA": "envelope_with_arrow",
+      "nameB": "email",
+      "winner": "A"
+    },
+    {
+      "rowId": 514,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 67,
+      "order": "flipped",
+      "text": "sending an email",
+      "nameA": "email",
+      "nameB": "envelope_with_arrow",
+      "winner": "B"
+    },
+    {
+      "rowId": 515,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 68,
+      "order": "straight",
+      "text": "sending an email that was approved",
+      "nameA": "envelope_with_arrow",
+      "nameB": "email",
+      "winner": "A"
+    },
+    {
+      "rowId": 516,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 68,
+      "order": "flipped",
+      "text": "sending an email that was approved",
+      "nameA": "email",
+      "nameB": "envelope_with_arrow",
+      "winner": "B"
+    },
+    {
+      "rowId": 517,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 69,
+      "order": "straight",
+      "text": "sharing a file in a cloud drive",
+      "nameA": "cloud",
+      "nameB": "thought_balloon",
+      "winner": "A"
+    },
+    {
+      "rowId": 518,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 69,
+      "order": "flipped",
+      "text": "sharing a file in a cloud drive",
+      "nameA": "thought_balloon",
+      "nameB": "cloud",
+      "winner": "B"
+    },
+    {
+      "rowId": 519,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 71,
+      "order": "straight",
+      "text": "skimming a web page",
+      "nameA": "eye",
+      "nameB": "spider_web",
+      "winner": "A"
+    },
+    {
+      "rowId": 520,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 71,
+      "order": "flipped",
+      "text": "skimming a web page",
+      "nameA": "spider_web",
+      "nameB": "eye",
+      "winner": "B"
+    },
+    {
+      "rowId": 521,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 72,
+      "order": "straight",
+      "text": "sorting a list of contacts",
+      "nameA": "card_index_dividers",
+      "nameB": "clipboard",
+      "winner": "A"
+    },
+    {
+      "rowId": 522,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 72,
+      "order": "flipped",
+      "text": "sorting a list of contacts",
+      "nameA": "clipboard",
+      "nameB": "card_index_dividers",
+      "winner": "B"
+    },
+    {
+      "rowId": 523,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 74,
+      "order": "straight",
+      "text": "taking a picture of a web page",
+      "nameA": "camera",
+      "nameB": "bath",
+      "winner": "A"
+    },
+    {
+      "rowId": 524,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 74,
+      "order": "flipped",
+      "text": "taking a picture of a web page",
+      "nameA": "bath",
+      "nameB": "camera",
+      "winner": "B"
+    },
+    {
+      "rowId": 525,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 76,
+      "order": "straight",
+      "text": "updating a contact card",
+      "nameA": "identification_card",
+      "nameB": "spades",
+      "winner": "A"
+    },
+    {
+      "rowId": 526,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 76,
+      "order": "flipped",
+      "text": "updating a contact card",
+      "nameA": "spades",
+      "nameB": "identification_card",
+      "winner": "B"
+    },
+    {
+      "rowId": 527,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 77,
+      "order": "straight",
+      "text": "updating a contact's labels",
+      "nameA": "label",
+      "nameB": "mag_right",
+      "winner": "A"
+    },
+    {
+      "rowId": 528,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 77,
+      "order": "flipped",
+      "text": "updating a contact's labels",
+      "nameA": "mag_right",
+      "nameB": "label",
+      "winner": "B"
+    },
+    {
+      "rowId": 529,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 78,
+      "order": "straight",
+      "text": "uploading a file to a web page",
+      "nameA": "file_folder",
+      "nameB": "spider_web",
+      "winner": "A"
+    },
+    {
+      "rowId": 530,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 78,
+      "order": "flipped",
+      "text": "uploading a file to a web page",
+      "nameA": "spider_web",
+      "nameB": "file_folder",
+      "winner": "B"
+    },
+    {
+      "rowId": 531,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 79,
+      "order": "straight",
+      "text": "waiting for a sign-in code",
+      "nameA": "phone",
+      "nameB": "the_horns",
+      "winner": "A"
+    },
+    {
+      "rowId": 532,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 79,
+      "order": "flipped",
+      "text": "waiting for a sign-in code",
+      "nameA": "the_horns",
+      "nameB": "phone",
+      "winner": "B"
+    },
+    {
+      "rowId": 533,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 81,
+      "order": "straight",
+      "text": "working through several steps on a web page",
+      "nameA": "computer",
+      "nameB": "spider_web",
+      "winner": "A"
+    },
+    {
+      "rowId": 534,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 81,
+      "order": "flipped",
+      "text": "working through several steps on a web page",
+      "nameA": "spider_web",
+      "nameB": "computer",
+      "winner": "B"
+    },
+    {
+      "rowId": 535,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 82,
+      "order": "straight",
+      "text": "writing an email draft",
+      "nameA": "email",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 536,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 82,
+      "order": "flipped",
+      "text": "writing an email draft",
+      "nameA": "writing_hand",
+      "nameB": "email",
+      "winner": "A"
+    },
+    {
+      "rowId": 537,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 83,
+      "order": "straight",
+      "text": "answering a customer email",
+      "nameA": "email",
+      "nameB": "email",
+      "winner": "tie"
+    },
+    {
+      "rowId": 538,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 83,
+      "order": "flipped",
+      "text": "answering a customer email",
+      "nameA": "email",
+      "nameB": "email",
+      "winner": "tie"
+    },
+    {
+      "rowId": 539,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 84,
+      "order": "straight",
+      "text": "answering a question",
+      "nameA": "speech_balloon",
+      "nameB": "raising_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 540,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 84,
+      "order": "flipped",
+      "text": "answering a question",
+      "nameA": "raising_hand",
+      "nameB": "speech_balloon",
+      "winner": "B"
+    },
+    {
+      "rowId": 541,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 85,
+      "order": "straight",
+      "text": "answering a support ticket",
+      "nameA": "writing_hand",
+      "nameB": "admission_tickets",
+      "winner": "A"
+    },
+    {
+      "rowId": 542,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 85,
+      "order": "flipped",
+      "text": "answering a support ticket",
+      "nameA": "admission_tickets",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 543,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 88,
+      "order": "straight",
+      "text": "booking a dinner reservation",
+      "nameA": "calendar",
+      "nameB": "fish",
+      "winner": "A"
+    },
+    {
+      "rowId": 544,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 88,
+      "order": "flipped",
+      "text": "booking a dinner reservation",
+      "nameA": "fish",
+      "nameB": "calendar",
+      "winner": "B"
+    },
+    {
+      "rowId": 545,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 89,
+      "order": "straight",
+      "text": "booking a flight",
+      "nameA": "book",
+      "nameB": "feather",
+      "winner": "tie"
+    },
+    {
+      "rowId": 546,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 89,
+      "order": "flipped",
+      "text": "booking a flight",
+      "nameA": "feather",
+      "nameB": "book",
+      "winner": "tie"
+    },
+    {
+      "rowId": 547,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 90,
+      "order": "straight",
+      "text": "booking a hotel room",
+      "nameA": "hotel",
+      "nameB": "person_in_steamy_room",
+      "winner": "A"
+    },
+    {
+      "rowId": 548,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 90,
+      "order": "flipped",
+      "text": "booking a hotel room",
+      "nameA": "person_in_steamy_room",
+      "nameB": "hotel",
+      "winner": "B"
+    },
+    {
+      "rowId": 549,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 91,
+      "order": "straight",
+      "text": "booking a rental car",
+      "nameA": "book",
+      "nameB": "railway_car",
+      "winner": "tie"
+    },
+    {
+      "rowId": 550,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 91,
+      "order": "flipped",
+      "text": "booking a rental car",
+      "nameA": "railway_car",
+      "nameB": "book",
+      "winner": "tie"
+    },
+    {
+      "rowId": 551,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 92,
+      "order": "straight",
+      "text": "booking a ride",
+      "nameA": "taxi",
+      "nameB": "bike",
+      "winner": "A"
+    },
+    {
+      "rowId": 552,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 92,
+      "order": "flipped",
+      "text": "booking a ride",
+      "nameA": "bike",
+      "nameB": "taxi",
+      "winner": "B"
+    },
+    {
+      "rowId": 553,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 93,
+      "order": "straight",
+      "text": "booking an appointment slot",
+      "nameA": "calendar",
+      "nameB": "slot_machine",
+      "winner": "A"
+    },
+    {
+      "rowId": 554,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 93,
+      "order": "flipped",
+      "text": "booking an appointment slot",
+      "nameA": "slot_machine",
+      "nameB": "calendar",
+      "winner": "B"
+    },
+    {
+      "rowId": 555,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 94,
+      "order": "straight",
+      "text": "cancelling a meeting",
+      "nameA": "calendar",
+      "nameB": "handshake",
+      "winner": "A"
+    },
+    {
+      "rowId": 556,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 94,
+      "order": "flipped",
+      "text": "cancelling a meeting",
+      "nameA": "handshake",
+      "nameB": "calendar",
+      "winner": "B"
+    },
+    {
+      "rowId": 557,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 96,
+      "order": "straight",
+      "text": "cancelling an order",
+      "nameA": "no_good",
+      "nameB": "lion_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 558,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 96,
+      "order": "flipped",
+      "text": "cancelling an order",
+      "nameA": "lion_face",
+      "nameB": "no_good",
+      "winner": "B"
+    },
+    {
+      "rowId": 559,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 98,
+      "order": "straight",
+      "text": "comparing several hotel listings",
+      "nameA": "scales",
+      "nameB": "sleeping_accommodation",
+      "winner": "A"
+    },
+    {
+      "rowId": 560,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 98,
+      "order": "flipped",
+      "text": "comparing several hotel listings",
+      "nameA": "sleeping_accommodation",
+      "nameB": "scales",
+      "winner": "B"
+    },
+    {
+      "rowId": 561,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 99,
+      "order": "straight",
+      "text": "comparing two flight options",
+      "nameA": "scales",
+      "nameB": "camel",
+      "winner": "A"
+    },
+    {
+      "rowId": 562,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 99,
+      "order": "flipped",
+      "text": "comparing two flight options",
+      "nameA": "camel",
+      "nameB": "scales",
+      "winner": "B"
+    },
+    {
+      "rowId": 563,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 100,
+      "order": "straight",
+      "text": "drafting a cover letter",
+      "nameA": "writing_hand",
+      "nameB": "notebook_with_decorative_cover",
+      "winner": "A"
+    },
+    {
+      "rowId": 564,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 100,
+      "order": "flipped",
+      "text": "drafting a cover letter",
+      "nameA": "notebook_with_decorative_cover",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 565,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 101,
+      "order": "straight",
+      "text": "drafting a press release",
+      "nameA": "writing_hand",
+      "nameB": "muscle",
+      "winner": "A"
+    },
+    {
+      "rowId": 566,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 101,
+      "order": "flipped",
+      "text": "drafting a press release",
+      "nameA": "muscle",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 567,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 103,
+      "order": "straight",
+      "text": "drafting a resignation letter",
+      "nameA": "writing_hand",
+      "nameB": "email",
+      "winner": "A"
+    },
+    {
+      "rowId": 568,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 103,
+      "order": "flipped",
+      "text": "drafting a resignation letter",
+      "nameA": "email",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 569,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 104,
+      "order": "straight",
+      "text": "looking up a hotel booking",
+      "nameA": "hotel",
+      "nameB": "palm_down_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 570,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 104,
+      "order": "flipped",
+      "text": "looking up a hotel booking",
+      "nameA": "palm_down_hand",
+      "nameB": "hotel",
+      "winner": "B"
+    },
+    {
+      "rowId": 571,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 105,
+      "order": "straight",
+      "text": "looking up a prior conversation",
+      "nameA": "eye",
+      "nameB": "palm_down_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 572,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 105,
+      "order": "flipped",
+      "text": "looking up a prior conversation",
+      "nameA": "palm_down_hand",
+      "nameB": "eye",
+      "winner": "B"
+    },
+    {
+      "rowId": 573,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 106,
+      "order": "straight",
+      "text": "looking up a saved password",
+      "nameA": "unlock",
+      "nameB": "palm_down_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 574,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 106,
+      "order": "flipped",
+      "text": "looking up a saved password",
+      "nameA": "palm_down_hand",
+      "nameB": "unlock",
+      "winner": "B"
+    },
+    {
+      "rowId": 575,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 107,
+      "order": "straight",
+      "text": "looking up a warranty",
+      "nameA": "book",
+      "nameB": "palm_down_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 576,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 107,
+      "order": "flipped",
+      "text": "looking up a warranty",
+      "nameA": "palm_down_hand",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 577,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 108,
+      "order": "straight",
+      "text": "looking up an old invoice",
+      "nameA": "receipt",
+      "nameB": "palm_down_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 578,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 108,
+      "order": "flipped",
+      "text": "looking up an old invoice",
+      "nameA": "palm_down_hand",
+      "nameB": "receipt",
+      "winner": "B"
+    },
+    {
+      "rowId": 579,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 109,
+      "order": "straight",
+      "text": "negotiating a lease renewal",
+      "nameA": "handshake",
+      "nameB": "phoenix",
+      "winner": "A"
+    },
+    {
+      "rowId": 580,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 109,
+      "order": "flipped",
+      "text": "negotiating a lease renewal",
+      "nameA": "phoenix",
+      "nameB": "handshake",
+      "winner": "B"
+    },
+    {
+      "rowId": 581,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 110,
+      "order": "straight",
+      "text": "negotiating a salary offer",
+      "nameA": "handshake",
+      "nameB": "palm_up_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 582,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 110,
+      "order": "flipped",
+      "text": "negotiating a salary offer",
+      "nameA": "palm_up_hand",
+      "nameB": "handshake",
+      "winner": "B"
+    },
+    {
+      "rowId": 583,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 112,
+      "order": "straight",
+      "text": "ordering a gift",
+      "nameA": "gift",
+      "nameB": "red_envelope",
+      "winner": "A"
+    },
+    {
+      "rowId": 584,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 112,
+      "order": "flipped",
+      "text": "ordering a gift",
+      "nameA": "red_envelope",
+      "nameB": "gift",
+      "winner": "B"
+    },
+    {
+      "rowId": 585,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 113,
+      "order": "straight",
+      "text": "ordering a new charger",
+      "nameA": "electric_plug",
+      "nameB": "statue_of_liberty",
+      "winner": "A"
+    },
+    {
+      "rowId": 586,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 113,
+      "order": "flipped",
+      "text": "ordering a new charger",
+      "nameA": "statue_of_liberty",
+      "nameB": "electric_plug",
+      "winner": "B"
+    },
+    {
+      "rowId": 587,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 116,
+      "order": "straight",
+      "text": "ordering office supplies",
+      "nameA": "shopping_trolley",
+      "nameB": "office_worker",
+      "winner": "A"
+    },
+    {
+      "rowId": 588,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 116,
+      "order": "flipped",
+      "text": "ordering office supplies",
+      "nameA": "office_worker",
+      "nameB": "shopping_trolley",
+      "winner": "B"
+    },
+    {
+      "rowId": 589,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 117,
+      "order": "straight",
+      "text": "organizing a file archive",
+      "nameA": "file_folder",
+      "nameB": "file_folder",
+      "winner": "tie"
+    },
+    {
+      "rowId": 590,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 117,
+      "order": "flipped",
+      "text": "organizing a file archive",
+      "nameA": "file_folder",
+      "nameB": "file_folder",
+      "winner": "tie"
+    },
+    {
+      "rowId": 591,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 118,
+      "order": "straight",
+      "text": "organizing a music playlist",
+      "nameA": "file_folder",
+      "nameB": "loud_sound",
+      "winner": "A"
+    },
+    {
+      "rowId": 592,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 118,
+      "order": "flipped",
+      "text": "organizing a music playlist",
+      "nameA": "loud_sound",
+      "nameB": "file_folder",
+      "winner": "B"
+    },
+    {
+      "rowId": 593,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 119,
+      "order": "straight",
+      "text": "organizing a photo library",
+      "nameA": "file_folder",
+      "nameB": "camera",
+      "winner": "A"
+    },
+    {
+      "rowId": 594,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 119,
+      "order": "flipped",
+      "text": "organizing a photo library",
+      "nameA": "camera",
+      "nameB": "file_folder",
+      "winner": "B"
+    },
+    {
+      "rowId": 595,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 120,
+      "order": "straight",
+      "text": "organizing a reading list",
+      "nameA": "books",
+      "nameB": "book",
+      "winner": "A"
+    },
+    {
+      "rowId": 596,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 120,
+      "order": "flipped",
+      "text": "organizing a reading list",
+      "nameA": "book",
+      "nameB": "books",
+      "winner": "B"
+    },
+    {
+      "rowId": 597,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 122,
+      "order": "straight",
+      "text": "paying a credit card balance",
+      "nameA": "credit_card",
+      "nameB": "juggling",
+      "winner": "A"
+    },
+    {
+      "rowId": 598,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 122,
+      "order": "flipped",
+      "text": "paying a credit card balance",
+      "nameA": "juggling",
+      "nameB": "credit_card",
+      "winner": "B"
+    },
+    {
+      "rowId": 599,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 123,
+      "order": "straight",
+      "text": "paying a subscription renewal",
+      "nameA": "credit_card",
+      "nameB": "phoenix",
+      "winner": "A"
+    },
+    {
+      "rowId": 600,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 123,
+      "order": "flipped",
+      "text": "paying a subscription renewal",
+      "nameA": "phoenix",
+      "nameB": "credit_card",
+      "winner": "B"
+    },
+    {
+      "rowId": 601,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 124,
+      "order": "straight",
+      "text": "paying a utility bill",
+      "nameA": "dollar",
+      "nameB": "blue_car",
+      "winner": "A"
+    },
+    {
+      "rowId": 602,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 124,
+      "order": "flipped",
+      "text": "paying a utility bill",
+      "nameA": "blue_car",
+      "nameB": "dollar",
+      "winner": "B"
+    },
+    {
+      "rowId": 603,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 125,
+      "order": "straight",
+      "text": "paying an invoice",
+      "nameA": "dollar",
+      "nameB": "moneybag",
+      "winner": "A"
+    },
+    {
+      "rowId": 604,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 125,
+      "order": "flipped",
+      "text": "paying an invoice",
+      "nameA": "moneybag",
+      "nameB": "dollar",
+      "winner": "B"
+    },
+    {
+      "rowId": 605,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 126,
+      "order": "straight",
+      "text": "paying rent",
+      "nameA": "dollar",
+      "nameB": "moneybag",
+      "winner": "A"
+    },
+    {
+      "rowId": 606,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 126,
+      "order": "flipped",
+      "text": "paying rent",
+      "nameA": "moneybag",
+      "nameB": "dollar",
+      "winner": "B"
+    },
+    {
+      "rowId": 607,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 127,
+      "order": "straight",
+      "text": "planning a product launch",
+      "nameA": "rocket",
+      "nameB": "rocket",
+      "winner": "tie"
+    },
+    {
+      "rowId": 608,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 127,
+      "order": "flipped",
+      "text": "planning a product launch",
+      "nameA": "rocket",
+      "nameB": "rocket",
+      "winner": "tie"
+    },
+    {
+      "rowId": 609,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 128,
+      "order": "straight",
+      "text": "planning a weekend getaway",
+      "nameA": "calendar",
+      "nameB": "shirt",
+      "winner": "A"
+    },
+    {
+      "rowId": 610,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 128,
+      "order": "flipped",
+      "text": "planning a weekend getaway",
+      "nameA": "shirt",
+      "nameB": "calendar",
+      "winner": "B"
+    },
+    {
+      "rowId": 611,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 129,
+      "order": "straight",
+      "text": "renewing a driver's license",
+      "nameA": "identification_card",
+      "nameB": "identification_card",
+      "winner": "tie"
+    },
+    {
+      "rowId": 612,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 129,
+      "order": "flipped",
+      "text": "renewing a driver's license",
+      "nameA": "identification_card",
+      "nameB": "identification_card",
+      "winner": "tie"
+    },
+    {
+      "rowId": 613,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 130,
+      "order": "straight",
+      "text": "renewing a passport",
+      "nameA": "identification_card",
+      "nameB": "passport_control",
+      "winner": "B"
+    },
+    {
+      "rowId": 614,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 130,
+      "order": "flipped",
+      "text": "renewing a passport",
+      "nameA": "passport_control",
+      "nameB": "identification_card",
+      "winner": "A"
+    },
+    {
+      "rowId": 615,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 132,
+      "order": "straight",
+      "text": "researching a medical symptom",
+      "nameA": "computer",
+      "nameB": "x-ray",
+      "winner": "tie"
+    },
+    {
+      "rowId": 616,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 132,
+      "order": "flipped",
+      "text": "researching a medical symptom",
+      "nameA": "x-ray",
+      "nameB": "computer",
+      "winner": "tie"
+    },
+    {
+      "rowId": 617,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 133,
+      "order": "straight",
+      "text": "researching a new laptop",
+      "nameA": "computer",
+      "nameB": "statue_of_liberty",
+      "winner": "A"
+    },
+    {
+      "rowId": 618,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 133,
+      "order": "flipped",
+      "text": "researching a new laptop",
+      "nameA": "statue_of_liberty",
+      "nameB": "computer",
+      "winner": "B"
+    },
+    {
+      "rowId": 619,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 134,
+      "order": "straight",
+      "text": "researching a tax question",
+      "nameA": "book",
+      "nameB": "raising_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 620,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 134,
+      "order": "flipped",
+      "text": "researching a tax question",
+      "nameA": "raising_hand",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 621,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 136,
+      "order": "straight",
+      "text": "scheduling a car service",
+      "nameA": "calendar",
+      "nameB": "service_dog",
+      "winner": "A"
+    },
+    {
+      "rowId": 622,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 136,
+      "order": "flipped",
+      "text": "scheduling a car service",
+      "nameA": "service_dog",
+      "nameB": "calendar",
+      "winner": "B"
+    },
+    {
+      "rowId": 623,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 137,
+      "order": "straight",
+      "text": "scheduling a haircut",
+      "nameA": "calendar",
+      "nameB": "haircut",
+      "winner": "A"
+    },
+    {
+      "rowId": 624,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 137,
+      "order": "flipped",
+      "text": "scheduling a haircut",
+      "nameA": "haircut",
+      "nameB": "calendar",
+      "winner": "B"
+    },
+    {
+      "rowId": 625,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 138,
+      "order": "straight",
+      "text": "scheduling a video call",
+      "nameA": "calendar",
+      "nameB": "call_me_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 626,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 138,
+      "order": "flipped",
+      "text": "scheduling a video call",
+      "nameA": "call_me_hand",
+      "nameB": "calendar",
+      "winner": "B"
+    },
+    {
+      "rowId": 627,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 139,
+      "order": "straight",
+      "text": "tracking a flight status",
+      "nameA": "airplane",
+      "nameB": "feather",
+      "winner": "A"
+    },
+    {
+      "rowId": 628,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 139,
+      "order": "flipped",
+      "text": "tracking a flight status",
+      "nameA": "feather",
+      "nameB": "airplane",
+      "winner": "B"
+    },
+    {
+      "rowId": 629,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 142,
+      "order": "straight",
+      "text": "Bash cargo",
+      "nameA": "luggage",
+      "nameB": "package",
+      "winner": "B"
+    },
+    {
+      "rowId": 630,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 142,
+      "order": "flipped",
+      "text": "Bash cargo",
+      "nameA": "package",
+      "nameB": "luggage",
+      "winner": "A"
+    },
+    {
+      "rowId": 631,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 143,
+      "order": "straight",
+      "text": "Bash curl",
+      "nameA": "page_with_curl",
+      "nameB": "globe_with_meridians",
+      "winner": "B"
+    },
+    {
+      "rowId": 632,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 143,
+      "order": "flipped",
+      "text": "Bash curl",
+      "nameA": "globe_with_meridians",
+      "nameB": "page_with_curl",
+      "winner": "A"
+    },
+    {
+      "rowId": 633,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 144,
+      "order": "straight",
+      "text": "Bash docker",
+      "nameA": "whale",
+      "nameB": "computer",
+      "winner": "A"
+    },
+    {
+      "rowId": 634,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 144,
+      "order": "flipped",
+      "text": "Bash docker",
+      "nameA": "computer",
+      "nameB": "whale",
+      "winner": "B"
+    },
+    {
+      "rowId": 635,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 146,
+      "order": "straight",
+      "text": "Bash make",
+      "nameA": "building_construction",
+      "nameB": "computer",
+      "winner": "A"
+    },
+    {
+      "rowId": 636,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 146,
+      "order": "flipped",
+      "text": "Bash make",
+      "nameA": "computer",
+      "nameB": "building_construction",
+      "winner": "B"
+    },
+    {
+      "rowId": 637,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 147,
+      "order": "straight",
+      "text": "Bash node",
+      "nameA": "computer",
+      "nameB": "computer",
+      "winner": "tie"
+    },
+    {
+      "rowId": 638,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 147,
+      "order": "flipped",
+      "text": "Bash node",
+      "nameA": "computer",
+      "nameB": "computer",
+      "winner": "tie"
+    },
+    {
+      "rowId": 639,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 148,
+      "order": "straight",
+      "text": "Bash npm",
+      "nameA": "keyboard",
+      "nameB": "package",
+      "winner": "B"
+    },
+    {
+      "rowId": 640,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 148,
+      "order": "flipped",
+      "text": "Bash npm",
+      "nameA": "package",
+      "nameB": "keyboard",
+      "winner": "A"
+    },
+    {
+      "rowId": 641,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 149,
+      "order": "straight",
+      "text": "Bash pytest",
+      "nameA": "test_tube",
+      "nameB": "test_tube",
+      "winner": "tie"
+    },
+    {
+      "rowId": 642,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 149,
+      "order": "flipped",
+      "text": "Bash pytest",
+      "nameA": "test_tube",
+      "nameB": "test_tube",
+      "winner": "tie"
+    },
+    {
+      "rowId": 643,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 150,
+      "order": "straight",
+      "text": "Bash python3",
+      "nameA": "computer",
+      "nameB": "computer",
+      "winner": "tie"
+    },
+    {
+      "rowId": 644,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 150,
+      "order": "flipped",
+      "text": "Bash python3",
+      "nameA": "computer",
+      "nameB": "computer",
+      "winner": "tie"
+    },
+    {
+      "rowId": 645,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 151,
+      "order": "straight",
+      "text": "Bash rm",
+      "nameA": "wastebasket",
+      "nameB": "computer",
+      "winner": "A"
+    },
+    {
+      "rowId": 646,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 151,
+      "order": "flipped",
+      "text": "Bash rm",
+      "nameA": "computer",
+      "nameB": "wastebasket",
+      "winner": "B"
+    },
+    {
+      "rowId": 647,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 152,
+      "order": "straight",
+      "text": "Bash ruff",
+      "nameA": "haircut",
+      "nameB": "computer",
+      "winner": "B"
+    },
+    {
+      "rowId": 648,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 152,
+      "order": "flipped",
+      "text": "Bash ruff",
+      "nameA": "computer",
+      "nameB": "haircut",
+      "winner": "A"
+    },
+    {
+      "rowId": 649,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 153,
+      "order": "straight",
+      "text": "Bash uv",
+      "nameA": "umbrella",
+      "nameB": "package",
+      "winner": "B"
+    },
+    {
+      "rowId": 650,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 153,
+      "order": "flipped",
+      "text": "Bash uv",
+      "nameA": "package",
+      "nameB": "umbrella",
+      "winner": "A"
+    },
+    {
+      "rowId": 651,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 154,
+      "order": "straight",
+      "text": "create_issue step",
+      "nameA": "bug",
+      "nameB": "thinking_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 652,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 154,
+      "order": "flipped",
+      "text": "create_issue step",
+      "nameA": "thinking_face",
+      "nameB": "bug",
+      "winner": "B"
+    },
+    {
+      "rowId": 653,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 155,
+      "order": "straight",
+      "text": "drive_search step",
+      "nameA": "car",
+      "nameB": "thinking_face",
+      "winner": "tie"
+    },
+    {
+      "rowId": 654,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 155,
+      "order": "flipped",
+      "text": "drive_search step",
+      "nameA": "thinking_face",
+      "nameB": "car",
+      "winner": "tie"
+    },
+    {
+      "rowId": 655,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 156,
+      "order": "straight",
+      "text": "Edit go",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 656,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 156,
+      "order": "flipped",
+      "text": "Edit go",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 657,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 157,
+      "order": "straight",
+      "text": "Edit json",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 658,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 157,
+      "order": "flipped",
+      "text": "Edit json",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 659,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 158,
+      "order": "straight",
+      "text": "Edit md",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 660,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 158,
+      "order": "flipped",
+      "text": "Edit md",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 661,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 159,
+      "order": "straight",
+      "text": "Edit no-extension",
+      "nameA": "writing_hand",
+      "nameB": "pencil2",
+      "winner": "B"
+    },
+    {
+      "rowId": 662,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 159,
+      "order": "flipped",
+      "text": "Edit no-extension",
+      "nameA": "pencil2",
+      "nameB": "writing_hand",
+      "winner": "A"
+    },
+    {
+      "rowId": 663,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 160,
+      "order": "straight",
+      "text": "Edit py",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 664,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 160,
+      "order": "flipped",
+      "text": "Edit py",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 665,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 161,
+      "order": "straight",
+      "text": "Edit rs",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 666,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 161,
+      "order": "flipped",
+      "text": "Edit rs",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 667,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 162,
+      "order": "straight",
+      "text": "Edit secret-file",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 668,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 162,
+      "order": "flipped",
+      "text": "Edit secret-file",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 669,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 163,
+      "order": "straight",
+      "text": "Edit sh",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 670,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 163,
+      "order": "flipped",
+      "text": "Edit sh",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 671,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 164,
+      "order": "straight",
+      "text": "Edit ts",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 672,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 164,
+      "order": "flipped",
+      "text": "Edit ts",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 673,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 165,
+      "order": "straight",
+      "text": "Edit yaml",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 674,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 165,
+      "order": "flipped",
+      "text": "Edit yaml",
+      "nameA": "pencil2",
+      "nameB": "pencil2",
+      "winner": "tie"
+    },
+    {
+      "rowId": 675,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 166,
+      "order": "straight",
+      "text": "get_issue step",
+      "nameA": "pick",
+      "nameB": "thinking_face",
+      "winner": "tie"
+    },
+    {
+      "rowId": 676,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 166,
+      "order": "flipped",
+      "text": "get_issue step",
+      "nameA": "thinking_face",
+      "nameB": "pick",
+      "winner": "tie"
+    },
+    {
+      "rowId": 677,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 167,
+      "order": "straight",
+      "text": "get_weather step",
+      "nameA": "cloud",
+      "nameB": "thinking_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 678,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 167,
+      "order": "flipped",
+      "text": "get_weather step",
+      "nameA": "thinking_face",
+      "nameB": "cloud",
+      "winner": "B"
+    },
+    {
+      "rowId": 679,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 168,
+      "order": "straight",
+      "text": "Glob path-pattern",
+      "nameA": "file_folder",
+      "nameB": "mag",
+      "winner": "B"
+    },
+    {
+      "rowId": 680,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 168,
+      "order": "flipped",
+      "text": "Glob path-pattern",
+      "nameA": "mag",
+      "nameB": "file_folder",
+      "winner": "A"
+    },
+    {
+      "rowId": 681,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 169,
+      "order": "straight",
+      "text": "Grep content",
+      "nameA": "flashlight",
+      "nameB": "mag",
+      "winner": "B"
+    },
+    {
+      "rowId": 682,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 169,
+      "order": "flipped",
+      "text": "Grep content",
+      "nameA": "mag",
+      "nameB": "flashlight",
+      "winner": "A"
+    },
+    {
+      "rowId": 683,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 170,
+      "order": "straight",
+      "text": "list_comments step",
+      "nameA": "speech_balloon",
+      "nameB": "thinking_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 684,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 170,
+      "order": "flipped",
+      "text": "list_comments step",
+      "nameA": "thinking_face",
+      "nameB": "speech_balloon",
+      "winner": "B"
+    },
+    {
+      "rowId": 685,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 171,
+      "order": "straight",
+      "text": "list_events step",
+      "nameA": "calendar",
+      "nameB": "thinking_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 686,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 171,
+      "order": "flipped",
+      "text": "list_events step",
+      "nameA": "thinking_face",
+      "nameB": "calendar",
+      "winner": "B"
+    },
+    {
+      "rowId": 687,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 172,
+      "order": "straight",
+      "text": "list_pulls step",
+      "nameA": "computer",
+      "nameB": "thinking_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 688,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 172,
+      "order": "flipped",
+      "text": "list_pulls step",
+      "nameA": "thinking_face",
+      "nameB": "computer",
+      "winner": "B"
+    },
+    {
+      "rowId": 689,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 173,
+      "order": "straight",
+      "text": "Read go",
+      "nameA": "book",
+      "nameB": "book",
+      "winner": "tie"
+    },
+    {
+      "rowId": 690,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 173,
+      "order": "flipped",
+      "text": "Read go",
+      "nameA": "book",
+      "nameB": "book",
+      "winner": "tie"
+    },
+    {
+      "rowId": 691,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 174,
+      "order": "straight",
+      "text": "Read json",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 692,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 174,
+      "order": "flipped",
+      "text": "Read json",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 693,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 175,
+      "order": "straight",
+      "text": "Read md",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 694,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 175,
+      "order": "flipped",
+      "text": "Read md",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 695,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 176,
+      "order": "straight",
+      "text": "Read no-extension",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 696,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 176,
+      "order": "flipped",
+      "text": "Read no-extension",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 697,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 177,
+      "order": "straight",
+      "text": "Read py",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 698,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 177,
+      "order": "flipped",
+      "text": "Read py",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 699,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 178,
+      "order": "straight",
+      "text": "Read rs",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 700,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 178,
+      "order": "flipped",
+      "text": "Read rs",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 701,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 179,
+      "order": "straight",
+      "text": "Read secret-file",
+      "nameA": "file_folder",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 702,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 179,
+      "order": "flipped",
+      "text": "Read secret-file",
+      "nameA": "book",
+      "nameB": "file_folder",
+      "winner": "A"
+    },
+    {
+      "rowId": 703,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 180,
+      "order": "straight",
+      "text": "Read sh",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 704,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 180,
+      "order": "flipped",
+      "text": "Read sh",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 705,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 181,
+      "order": "straight",
+      "text": "Read ts",
+      "nameA": "eye",
+      "nameB": "book",
+      "winner": "B"
+    },
+    {
+      "rowId": 706,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 181,
+      "order": "flipped",
+      "text": "Read ts",
+      "nameA": "book",
+      "nameB": "eye",
+      "winner": "A"
+    },
+    {
+      "rowId": 707,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 182,
+      "order": "straight",
+      "text": "read_query step",
+      "nameA": "eye",
+      "nameB": "thinking_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 708,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 182,
+      "order": "flipped",
+      "text": "read_query step",
+      "nameA": "thinking_face",
+      "nameB": "eye",
+      "winner": "B"
+    },
+    {
+      "rowId": 709,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 183,
+      "order": "straight",
+      "text": "search_emails step",
+      "nameA": "mailbox",
+      "nameB": "thinking_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 710,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 183,
+      "order": "flipped",
+      "text": "search_emails step",
+      "nameA": "thinking_face",
+      "nameB": "mailbox",
+      "winner": "B"
+    },
+    {
+      "rowId": 711,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 184,
+      "order": "straight",
+      "text": "search_repos step",
+      "nameA": "telescope",
+      "nameB": "thinking_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 712,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 184,
+      "order": "flipped",
+      "text": "search_repos step",
+      "nameA": "thinking_face",
+      "nameB": "telescope",
+      "winner": "B"
+    },
+    {
+      "rowId": 713,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 185,
+      "order": "straight",
+      "text": "send_email step",
+      "nameA": "envelope_with_arrow",
+      "nameB": "thinking_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 714,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 185,
+      "order": "flipped",
+      "text": "send_email step",
+      "nameA": "thinking_face",
+      "nameB": "envelope_with_arrow",
+      "winner": "B"
+    },
+    {
+      "rowId": 715,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 186,
+      "order": "straight",
+      "text": "stagehand_navigate step",
+      "nameA": "walking",
+      "nameB": "thinking_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 716,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 186,
+      "order": "flipped",
+      "text": "stagehand_navigate step",
+      "nameA": "thinking_face",
+      "nameB": "walking",
+      "winner": "B"
+    },
+    {
+      "rowId": 717,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 187,
+      "order": "straight",
+      "text": "sw_list_expenses step",
+      "nameA": "ledger",
+      "nameB": "thinking_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 718,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 187,
+      "order": "flipped",
+      "text": "sw_list_expenses step",
+      "nameA": "thinking_face",
+      "nameB": "ledger",
+      "winner": "B"
+    },
+    {
+      "rowId": 719,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 188,
+      "order": "straight",
+      "text": "update_issue step",
+      "nameA": "writing_hand",
+      "nameB": "thinking_face",
+      "winner": "A"
+    },
+    {
+      "rowId": 720,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 188,
+      "order": "flipped",
+      "text": "update_issue step",
+      "nameA": "thinking_face",
+      "nameB": "writing_hand",
+      "winner": "B"
+    },
+    {
+      "rowId": 721,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 189,
+      "order": "straight",
+      "text": "WebFetch step",
+      "nameA": "globe_with_meridians",
+      "nameB": "globe_with_meridians",
+      "winner": "tie"
+    },
+    {
+      "rowId": 722,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 189,
+      "order": "flipped",
+      "text": "WebFetch step",
+      "nameA": "globe_with_meridians",
+      "nameB": "globe_with_meridians",
+      "winner": "tie"
+    },
+    {
+      "rowId": 723,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 190,
+      "order": "straight",
+      "text": "WebSearch step",
+      "nameA": "globe_with_meridians",
+      "nameB": "globe_with_meridians",
+      "winner": "tie"
+    },
+    {
+      "rowId": 724,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 190,
+      "order": "flipped",
+      "text": "WebSearch step",
+      "nameA": "globe_with_meridians",
+      "nameB": "globe_with_meridians",
+      "winner": "tie"
+    },
+    {
+      "rowId": 725,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 191,
+      "order": "straight",
+      "text": "Write go",
+      "nameA": "traffic_light",
+      "nameB": "memo",
+      "winner": "B"
+    },
+    {
+      "rowId": 726,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 191,
+      "order": "flipped",
+      "text": "Write go",
+      "nameA": "memo",
+      "nameB": "traffic_light",
+      "winner": "A"
+    },
+    {
+      "rowId": 727,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 192,
+      "order": "straight",
+      "text": "Write json",
+      "nameA": "writing_hand",
+      "nameB": "memo",
+      "winner": "tie"
+    },
+    {
+      "rowId": 728,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 192,
+      "order": "flipped",
+      "text": "Write json",
+      "nameA": "memo",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 729,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 193,
+      "order": "straight",
+      "text": "Write md",
+      "nameA": "writing_hand",
+      "nameB": "memo",
+      "winner": "tie"
+    },
+    {
+      "rowId": 730,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 193,
+      "order": "flipped",
+      "text": "Write md",
+      "nameA": "memo",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 731,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 194,
+      "order": "straight",
+      "text": "Write no-extension",
+      "nameA": "scissors",
+      "nameB": "memo",
+      "winner": "B"
+    },
+    {
+      "rowId": 732,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 194,
+      "order": "flipped",
+      "text": "Write no-extension",
+      "nameA": "memo",
+      "nameB": "scissors",
+      "winner": "A"
+    },
+    {
+      "rowId": 733,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 195,
+      "order": "straight",
+      "text": "Write py",
+      "nameA": "writing_hand",
+      "nameB": "memo",
+      "winner": "tie"
+    },
+    {
+      "rowId": 734,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 195,
+      "order": "flipped",
+      "text": "Write py",
+      "nameA": "memo",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 735,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 196,
+      "order": "straight",
+      "text": "Write rs",
+      "nameA": "writing_hand",
+      "nameB": "memo",
+      "winner": "tie"
+    },
+    {
+      "rowId": 736,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 196,
+      "order": "flipped",
+      "text": "Write rs",
+      "nameA": "memo",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 737,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 197,
+      "order": "straight",
+      "text": "Write secret-file",
+      "nameA": "file_folder",
+      "nameB": "memo",
+      "winner": "B"
+    },
+    {
+      "rowId": 738,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 197,
+      "order": "flipped",
+      "text": "Write secret-file",
+      "nameA": "memo",
+      "nameB": "file_folder",
+      "winner": "A"
+    },
+    {
+      "rowId": 739,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 198,
+      "order": "straight",
+      "text": "Write sh",
+      "nameA": "writing_hand",
+      "nameB": "memo",
+      "winner": "tie"
+    },
+    {
+      "rowId": 740,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 198,
+      "order": "flipped",
+      "text": "Write sh",
+      "nameA": "memo",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 741,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 199,
+      "order": "straight",
+      "text": "Write ts",
+      "nameA": "writing_hand",
+      "nameB": "memo",
+      "winner": "tie"
+    },
+    {
+      "rowId": 742,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 199,
+      "order": "flipped",
+      "text": "Write ts",
+      "nameA": "memo",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    },
+    {
+      "rowId": 743,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 200,
+      "order": "straight",
+      "text": "Write yaml",
+      "nameA": "writing_hand",
+      "nameB": "memo",
+      "winner": "tie"
+    },
+    {
+      "rowId": 744,
+      "comparison": "emojitap_decider_vs_keywords",
+      "entryId": 200,
+      "order": "flipped",
+      "text": "Write yaml",
+      "nameA": "memo",
+      "nameB": "writing_hand",
+      "winner": "tie"
+    }
+  ]
+}

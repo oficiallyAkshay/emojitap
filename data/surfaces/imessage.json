@@ -1,0 +1,27 @@
+{
+  "name": "imessage",
+  "source": {
+    "description": "Apple's six tapback types",
+    "fetched": "2026-10-11T16:01:41.954Z"
+  },
+  "accepts": [
+    "love",
+    "like",
+    "dislike",
+    "laugh",
+    "emphasize",
+    "question"
+  ],
+  "status": {
+    "queued": null,
+    "running": "like",
+    "waiting_on_you": "question",
+    "waiting_on_others": null,
+    "blocked": "emphasize",
+    "stopped": null,
+    "failed": "dislike",
+    "done": "love"
+  },
+  "fun": false,
+  "slots": 1
+}

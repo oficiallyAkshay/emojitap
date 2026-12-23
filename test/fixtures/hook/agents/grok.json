@@ -1,0 +1,60 @@
+{
+  "source": "https://docs.x.ai/build/features/hooks (fetched 2026-10-11): hookEventName, sessionId, cwd, workspaceRoot, and toolName/toolInput for tool events",
+  "turn": [
+    {
+      "payload": {
+        "hookEventName": "SessionStart",
+        "sessionId": "grok-1",
+        "cwd": "/repo",
+        "workspaceRoot": "/repo"
+      },
+      "shows": "queued"
+    },
+    {
+      "payload": {
+        "hookEventName": "UserPromptSubmit",
+        "sessionId": "grok-1",
+        "cwd": "/repo",
+        "workspaceRoot": "/repo"
+      },
+      "shows": "thinking"
+    },
+    {
+      "payload": {
+        "hookEventName": "PreToolUse",
+        "sessionId": "grok-1",
+        "cwd": "/repo",
+        "workspaceRoot": "/repo",
+        "toolName": "Read",
+        "toolInput": { "file_path": "/repo/src/app.ts" }
+      },
+      "shows": "reading"
+    },
+    {
+      "payload": {
+        "hookEventName": "PostToolUse",
+        "sessionId": "grok-1",
+        "cwd": "/repo",
+        "workspaceRoot": "/repo",
+        "toolName": "Bash",
+        "toolInput": { "command": "npm test" }
+      },
+      "shows": "running npm"
+    },
+    {
+      "payload": {
+        "hookEventName": "PostToolUseFailure",
+        "sessionId": "grok-1",
+        "cwd": "/repo",
+        "workspaceRoot": "/repo",
+        "toolName": "Bash",
+        "toolInput": { "command": "npm test" }
+      },
+      "shows": "blocked"
+    },
+    {
+      "payload": { "hookEventName": "Stop", "sessionId": "grok-1", "cwd": "/repo", "workspaceRoot": "/repo" },
+      "shows": "done"
+    }
+  ]
+}

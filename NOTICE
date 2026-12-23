@@ -1,0 +1,23 @@
+emojitap
+Copyright (c) 2026 emojitap contributors
+
+This project is licensed under the MIT License (see LICENSE).
+
+## Third-party data
+
+### Emojibase
+
+`data/vocab.json`, `data/glyphs.json`, `data/lookalikes.json`, `data/subgroups.json` and the
+`accepts` list in `data/surfaces/slack.json` are built from Emojibase's shortcode and metadata
+tables (emojibase-data, fetched from https://cdn.jsdelivr.net/npm/emojibase-data).
+
+Emojibase
+Copyright (c) 2017-2019 Miles Johnson
+https://github.com/milesj/emojibase
+Licensed under the MIT License.
+
+### Telegram Bot API
+
+The reaction names in `data/surfaces/telegram.json` are taken from the `ReactionTypeEmoji`
+allowed list published in the Telegram Bot API documentation
+(https://core.telegram.org/bots/api).

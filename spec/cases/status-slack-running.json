@@ -1,0 +1,14 @@
+{
+  "name": "status-slack-running",
+  "fn": "statusOps",
+  "args": {
+    "state": "running",
+    "current": [],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["runner"],
+    "remove": []
+  }
+}

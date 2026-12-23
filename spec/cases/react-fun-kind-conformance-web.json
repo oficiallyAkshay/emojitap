@@ -1,0 +1,20 @@
+{
+  "name": "react-fun-kind-conformance-web",
+  "fn": "react",
+  "args": {
+    "event": {
+      "kind": "web"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["globe_with_meridians"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["globe_with_meridians"],
+    "remove": []
+  }
+}

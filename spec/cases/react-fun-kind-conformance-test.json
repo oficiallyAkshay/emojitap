@@ -1,0 +1,20 @@
+{
+  "name": "react-fun-kind-conformance-test",
+  "fn": "react",
+  "args": {
+    "event": {
+      "kind": "test"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["test_tube"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["test_tube"],
+    "remove": []
+  }
+}

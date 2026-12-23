@@ -1,0 +1,2009 @@
+{
+  "meta": {
+    "generated": "2026-10-11T08:35:37.062Z",
+    "concurrency": 8,
+    "total": 200
+  },
+  "picks": [
+    {
+      "id": 1,
+      "text": "adding an event to a calendar",
+      "baseline": "calendar",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "calendar",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 2,
+      "text": "answering a box on a web page",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "ballot_box_with_ballot",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spider_web",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 3,
+      "text": "answering a calendar invite",
+      "baseline": "office_worker",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "calendar",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 4,
+      "text": "changing an event on a calendar",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "calendar",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 5,
+      "text": "checking a calendar",
+      "baseline": "calendar",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "calendar",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 6,
+      "text": "checking a contact card",
+      "baseline": "identification_card",
+      "baseline_reason": "picked",
+      "emojitap_decider": "identification_card",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spades",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 7,
+      "text": "checking a group in a shared expense tracker",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "ledger",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 8,
+      "text": "checking a set of calendars",
+      "baseline": "calendar",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "triangular_ruler",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 9,
+      "text": "checking a shared expense tracker",
+      "baseline": "sleuth_or_spy",
+      "baseline_reason": "picked",
+      "emojitap_decider": "ledger",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 10,
+      "text": "checking balances in a shared expense tracker",
+      "baseline": "scales",
+      "baseline_reason": "picked",
+      "emojitap_decider": "ledger",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 11,
+      "text": "checking groups in a shared expense tracker",
+      "baseline": "sleuth_or_spy",
+      "baseline_reason": "picked",
+      "emojitap_decider": "busts_in_silhouette",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 12,
+      "text": "checking the state of a web page",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "page_facing_up",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spider_web",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 13,
+      "text": "checking when someone is free",
+      "baseline": "date",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 14,
+      "text": "checking whether it is signed in",
+      "baseline": "key",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 15,
+      "text": "checking which logins are saved",
+      "baseline": "mag_right",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 16,
+      "text": "checking which web page is open",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "globe_with_meridians",
+      "emojitap_decider_reason": "picked",
+      "keywords": "open_hands",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 17,
+      "text": "clicking or typing on a web page",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "three_button_mouse",
+      "emojitap_decider_reason": "picked",
+      "keywords": "speech_balloon",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 18,
+      "text": "closing a browser tab",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "window",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 19,
+      "text": "copying a file in a cloud drive",
+      "baseline": "twisted_rightwards_arrows",
+      "baseline_reason": "picked",
+      "emojitap_decider": "clipboard",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thought_balloon",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 20,
+      "text": "downloading a file from a cloud drive",
+      "baseline": "arrow_down",
+      "baseline_reason": "picked",
+      "emojitap_decider": "cloud",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thought_balloon",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 21,
+      "text": "downloading a file from a web page",
+      "baseline": "arrow_down",
+      "baseline_reason": "picked",
+      "emojitap_decider": "point_down",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spider_web",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 22,
+      "text": "entering a sign-in code",
+      "baseline": "keyboard",
+      "baseline_reason": "picked",
+      "emojitap_decider": "keyboard",
+      "emojitap_decider_reason": "picked",
+      "keywords": "the_horns",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 23,
+      "text": "entering payment details",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "credit_card",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 24,
+      "text": "fetching a web page",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "globe_with_meridians",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spider_web",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 25,
+      "text": "filling in a form on a web page",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spider_web",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 26,
+      "text": "filling in a saved detail",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "pie",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 27,
+      "text": "finding a tool to use",
+      "baseline": "mag_right",
+      "baseline_reason": "picked",
+      "emojitap_decider": "toolbox",
+      "emojitap_decider_reason": "picked",
+      "keywords": "amphora",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 28,
+      "text": "keeping a browser tab open",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "bookmark_tabs",
+      "emojitap_decider_reason": "picked",
+      "keywords": "open_hands",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 29,
+      "text": "looking over a web page",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "eyes",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 30,
+      "text": "looking through a database in a shared workspace",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "eyes",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 31,
+      "text": "looking through contacts",
+      "baseline": "face_with_peeking_eye",
+      "baseline_reason": "picked",
+      "emojitap_decider": "phone",
+      "emojitap_decider_reason": "picked",
+      "keywords": "eyes",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 32,
+      "text": "looking through saved logins",
+      "baseline": "mag",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "eyes",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 33,
+      "text": "looking through shared expenses",
+      "baseline": "mag_right",
+      "baseline_reason": "picked",
+      "emojitap_decider": "ledger",
+      "emojitap_decider_reason": "picked",
+      "keywords": "eyes",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 34,
+      "text": "looking through text message chats",
+      "baseline": "face_with_peeking_eye",
+      "baseline_reason": "picked",
+      "emojitap_decider": "phone",
+      "emojitap_decider_reason": "picked",
+      "keywords": "speech_balloon",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 35,
+      "text": "looking up a contact",
+      "baseline": "mag_right",
+      "baseline_reason": "picked",
+      "emojitap_decider": "phone",
+      "emojitap_decider_reason": "picked",
+      "keywords": "palm_down_hand",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 36,
+      "text": "moving a file in a cloud drive",
+      "baseline": "rightwards_pushing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "file_folder",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thought_balloon",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 37,
+      "text": "opening a new browser tab",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "window",
+      "emojitap_decider_reason": "picked",
+      "keywords": "statue_of_liberty",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 38,
+      "text": "opening a website",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "globe_with_meridians",
+      "emojitap_decider_reason": "picked",
+      "keywords": "window",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 39,
+      "text": "reading a database in a shared workspace",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "computer",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 40,
+      "text": "reading a file in a cloud drive",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "cloud",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thought_balloon",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 41,
+      "text": "reading a page in a shared workspace",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "page_facing_up",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 42,
+      "text": "reading a saved detail",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 43,
+      "text": "reading a shared expense",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "receipt",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 44,
+      "text": "reading an email",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "email",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 45,
+      "text": "reading details off a web page",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spider_web",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 46,
+      "text": "reading its instructions",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "book",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 47,
+      "text": "reading messages with a contact",
+      "baseline": "eye-in-speech-bubble",
+      "baseline_reason": "picked",
+      "emojitap_decider": "phone",
+      "emojitap_decider_reason": "picked",
+      "keywords": "mag_right",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 48,
+      "text": "reading text messages",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "speech_balloon",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 49,
+      "text": "reading the errand ticket",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "ticket",
+      "emojitap_decider_reason": "picked",
+      "keywords": "admission_tickets",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 50,
+      "text": "reading the errand ticket comments",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "ticket",
+      "emojitap_decider_reason": "picked",
+      "keywords": "admission_tickets",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 51,
+      "text": "removing an event from a calendar",
+      "baseline": "calendar",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "calendar",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 52,
+      "text": "renaming a file in a cloud drive",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "file_folder",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thought_balloon",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 53,
+      "text": "reporting back to the user",
+      "baseline": "speech_balloon",
+      "baseline_reason": "picked",
+      "emojitap_decider": "speech_balloon",
+      "emojitap_decider_reason": "picked",
+      "keywords": "raised_back_of_hand",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 54,
+      "text": "running a command",
+      "baseline": "runner",
+      "baseline_reason": "picked",
+      "emojitap_decider": "computer",
+      "emojitap_decider_reason": "picked",
+      "keywords": "running_shirt_with_sash",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 55,
+      "text": "saving a PDF to a cloud drive",
+      "baseline": "arrow_up",
+      "baseline_reason": "picked",
+      "emojitap_decider": "cloud",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thought_balloon",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 56,
+      "text": "saving a file to a cloud drive",
+      "baseline": "arrow_up_small",
+      "baseline_reason": "picked",
+      "emojitap_decider": "cloud",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thought_balloon",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 57,
+      "text": "saving a snapshot of a web page",
+      "baseline": "black_circle_for_record",
+      "baseline_reason": "picked",
+      "emojitap_decider": "camera",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spider_web",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 58,
+      "text": "saving a web page as a PDF",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "printer",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spider_web",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 59,
+      "text": "saving the new key",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "floppy_disk",
+      "emojitap_decider_reason": "picked",
+      "keywords": "lime",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 60,
+      "text": "saving the new login",
+      "baseline": "floppy_disk",
+      "baseline_reason": "picked",
+      "emojitap_decider": "floppy_disk",
+      "emojitap_decider_reason": "picked",
+      "keywords": "statue_of_liberty",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 61,
+      "text": "searching a cloud drive",
+      "baseline": "mag_right",
+      "baseline_reason": "picked",
+      "emojitap_decider": "cloud",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thought_balloon",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 62,
+      "text": "searching a shared workspace",
+      "baseline": "mag_right",
+      "baseline_reason": "picked",
+      "emojitap_decider": "flashlight",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 63,
+      "text": "searching and navigating a web page",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "compass",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spider_web",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 64,
+      "text": "searching email",
+      "baseline": "mag_right",
+      "baseline_reason": "picked",
+      "emojitap_decider": "email",
+      "emojitap_decider_reason": "picked",
+      "keywords": "email",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 65,
+      "text": "searching text messages",
+      "baseline": "mag_right",
+      "baseline_reason": "picked",
+      "emojitap_decider": "phone",
+      "emojitap_decider_reason": "picked",
+      "keywords": "speech_balloon",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 66,
+      "text": "searching the web",
+      "baseline": "mag",
+      "baseline_reason": "picked",
+      "emojitap_decider": "globe_with_meridians",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spider_web",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 67,
+      "text": "sending an email",
+      "baseline": "outbox_tray",
+      "baseline_reason": "picked",
+      "emojitap_decider": "envelope_with_arrow",
+      "emojitap_decider_reason": "picked",
+      "keywords": "email",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 68,
+      "text": "sending an email that was approved",
+      "baseline": "outbox_tray",
+      "baseline_reason": "picked",
+      "emojitap_decider": "envelope_with_arrow",
+      "emojitap_decider_reason": "picked",
+      "keywords": "email",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 69,
+      "text": "sharing a file in a cloud drive",
+      "baseline": "outbox_tray",
+      "baseline_reason": "picked",
+      "emojitap_decider": "cloud",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thought_balloon",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 70,
+      "text": "signing in with a saved login",
+      "baseline": "key",
+      "baseline_reason": "picked",
+      "emojitap_decider": "old_key",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 71,
+      "text": "skimming a web page",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spider_web",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 72,
+      "text": "sorting a list of contacts",
+      "baseline": "twisted_rightwards_arrows",
+      "baseline_reason": "picked",
+      "emojitap_decider": "card_index_dividers",
+      "emojitap_decider_reason": "picked",
+      "keywords": "clipboard",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 73,
+      "text": "submitting a payment",
+      "baseline": "credit_card",
+      "baseline_reason": "picked",
+      "emojitap_decider": "credit_card",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 74,
+      "text": "taking a picture of a web page",
+      "baseline": "camera",
+      "baseline_reason": "picked",
+      "emojitap_decider": "camera",
+      "emojitap_decider_reason": "picked",
+      "keywords": "bath",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 75,
+      "text": "tidying an inbox",
+      "baseline": "female-office-worker",
+      "baseline_reason": "picked",
+      "emojitap_decider": "broom",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 76,
+      "text": "updating a contact card",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "identification_card",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spades",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 77,
+      "text": "updating a contact's labels",
+      "baseline": "label",
+      "baseline_reason": "picked",
+      "emojitap_decider": "label",
+      "emojitap_decider_reason": "picked",
+      "keywords": "mag_right",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 78,
+      "text": "uploading a file to a web page",
+      "baseline": "arrow_up",
+      "baseline_reason": "picked",
+      "emojitap_decider": "file_folder",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spider_web",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 79,
+      "text": "waiting for a sign-in code",
+      "baseline": "watch",
+      "baseline_reason": "picked",
+      "emojitap_decider": "phone",
+      "emojitap_decider_reason": "picked",
+      "keywords": "the_horns",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 80,
+      "text": "waiting for someone's go-ahead",
+      "baseline": "standing_person",
+      "baseline_reason": "picked",
+      "emojitap_decider": "ok_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 81,
+      "text": "working through several steps on a web page",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "computer",
+      "emojitap_decider_reason": "picked",
+      "keywords": "spider_web",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 82,
+      "text": "writing an email draft",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "email",
+      "emojitap_decider_reason": "picked",
+      "keywords": "writing_hand",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 83,
+      "text": "answering a customer email",
+      "baseline": "office_worker",
+      "baseline_reason": "picked",
+      "emojitap_decider": "email",
+      "emojitap_decider_reason": "picked",
+      "keywords": "email",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 84,
+      "text": "answering a question",
+      "baseline": "thinking_face",
+      "baseline_reason": "picked",
+      "emojitap_decider": "speech_balloon",
+      "emojitap_decider_reason": "picked",
+      "keywords": "raising_hand",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 85,
+      "text": "answering a support ticket",
+      "baseline": "information_desk_person",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "admission_tickets",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 86,
+      "text": "answering a survey",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 87,
+      "text": "answering an interview request",
+      "baseline": "speaking_head_in_silhouette",
+      "baseline_reason": "picked",
+      "emojitap_decider": "e-mail",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 88,
+      "text": "booking a dinner reservation",
+      "baseline": "telephone_receiver",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "fish",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 89,
+      "text": "booking a flight",
+      "baseline": "airplane_departure",
+      "baseline_reason": "picked",
+      "emojitap_decider": "book",
+      "emojitap_decider_reason": "picked",
+      "keywords": "feather",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 90,
+      "text": "booking a hotel room",
+      "baseline": "information_desk_person",
+      "baseline_reason": "picked",
+      "emojitap_decider": "hotel",
+      "emojitap_decider_reason": "picked",
+      "keywords": "person_in_steamy_room",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 91,
+      "text": "booking a rental car",
+      "baseline": "car",
+      "baseline_reason": "picked",
+      "emojitap_decider": "book",
+      "emojitap_decider_reason": "picked",
+      "keywords": "railway_car",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 92,
+      "text": "booking a ride",
+      "baseline": "taxi",
+      "baseline_reason": "picked",
+      "emojitap_decider": "taxi",
+      "emojitap_decider_reason": "picked",
+      "keywords": "bike",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 93,
+      "text": "booking an appointment slot",
+      "baseline": "date",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "slot_machine",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 94,
+      "text": "cancelling a meeting",
+      "baseline": "man-gesturing-no",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "handshake",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 95,
+      "text": "cancelling a reservation",
+      "baseline": "man-gesturing-no",
+      "baseline_reason": "picked",
+      "emojitap_decider": "scissors",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 96,
+      "text": "cancelling an order",
+      "baseline": "man-gesturing-no",
+      "baseline_reason": "picked",
+      "emojitap_decider": "no_good",
+      "emojitap_decider_reason": "picked",
+      "keywords": "lion_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 97,
+      "text": "comparing a few insurance plans",
+      "baseline": "office_worker",
+      "baseline_reason": "picked",
+      "emojitap_decider": "scales",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 98,
+      "text": "comparing several hotel listings",
+      "baseline": "palms_up_together",
+      "baseline_reason": "picked",
+      "emojitap_decider": "scales",
+      "emojitap_decider_reason": "picked",
+      "keywords": "sleeping_accommodation",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 99,
+      "text": "comparing two flight options",
+      "baseline": "airplane_departure",
+      "baseline_reason": "picked",
+      "emojitap_decider": "scales",
+      "emojitap_decider_reason": "picked",
+      "keywords": "camel",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 100,
+      "text": "drafting a cover letter",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "notebook_with_decorative_cover",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 101,
+      "text": "drafting a press release",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "muscle",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 102,
+      "text": "drafting a project proposal",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 103,
+      "text": "drafting a resignation letter",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "email",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 104,
+      "text": "looking up a hotel booking",
+      "baseline": "sleuth_or_spy",
+      "baseline_reason": "picked",
+      "emojitap_decider": "hotel",
+      "emojitap_decider_reason": "picked",
+      "keywords": "palm_down_hand",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 105,
+      "text": "looking up a prior conversation",
+      "baseline": "sleuth_or_spy",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "palm_down_hand",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 106,
+      "text": "looking up a saved password",
+      "baseline": "sleuth_or_spy",
+      "baseline_reason": "picked",
+      "emojitap_decider": "unlock",
+      "emojitap_decider_reason": "picked",
+      "keywords": "palm_down_hand",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 107,
+      "text": "looking up a warranty",
+      "baseline": "sleuth_or_spy",
+      "baseline_reason": "picked",
+      "emojitap_decider": "book",
+      "emojitap_decider_reason": "picked",
+      "keywords": "palm_down_hand",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 108,
+      "text": "looking up an old invoice",
+      "baseline": "office_worker",
+      "baseline_reason": "picked",
+      "emojitap_decider": "receipt",
+      "emojitap_decider_reason": "picked",
+      "keywords": "palm_down_hand",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 109,
+      "text": "negotiating a lease renewal",
+      "baseline": "handshake",
+      "baseline_reason": "picked",
+      "emojitap_decider": "handshake",
+      "emojitap_decider_reason": "picked",
+      "keywords": "phoenix",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 110,
+      "text": "negotiating a salary offer",
+      "baseline": "handshake",
+      "baseline_reason": "picked",
+      "emojitap_decider": "handshake",
+      "emojitap_decider_reason": "picked",
+      "keywords": "palm_up_hand",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 111,
+      "text": "negotiating a vendor contract",
+      "baseline": "handshake",
+      "baseline_reason": "picked",
+      "emojitap_decider": "handshake",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 112,
+      "text": "ordering a gift",
+      "baseline": "gift",
+      "baseline_reason": "picked",
+      "emojitap_decider": "gift",
+      "emojitap_decider_reason": "picked",
+      "keywords": "red_envelope",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 113,
+      "text": "ordering a new charger",
+      "baseline": "package",
+      "baseline_reason": "picked",
+      "emojitap_decider": "electric_plug",
+      "emojitap_decider_reason": "picked",
+      "keywords": "statue_of_liberty",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 114,
+      "text": "ordering a replacement part",
+      "baseline": "package",
+      "baseline_reason": "picked",
+      "emojitap_decider": "shopping_trolley",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 115,
+      "text": "ordering groceries",
+      "baseline": "shopping_trolley",
+      "baseline_reason": "picked",
+      "emojitap_decider": "shopping_trolley",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 116,
+      "text": "ordering office supplies",
+      "baseline": "office_worker",
+      "baseline_reason": "picked",
+      "emojitap_decider": "shopping_trolley",
+      "emojitap_decider_reason": "picked",
+      "keywords": "office_worker",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 117,
+      "text": "organizing a file archive",
+      "baseline": "office_worker",
+      "baseline_reason": "picked",
+      "emojitap_decider": "file_folder",
+      "emojitap_decider_reason": "picked",
+      "keywords": "file_folder",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 118,
+      "text": "organizing a music playlist",
+      "baseline": "twisted_rightwards_arrows",
+      "baseline_reason": "picked",
+      "emojitap_decider": "file_folder",
+      "emojitap_decider_reason": "picked",
+      "keywords": "loud_sound",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 119,
+      "text": "organizing a photo library",
+      "baseline": "camera",
+      "baseline_reason": "picked",
+      "emojitap_decider": "file_folder",
+      "emojitap_decider_reason": "picked",
+      "keywords": "camera",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 120,
+      "text": "organizing a reading list",
+      "baseline": "student",
+      "baseline_reason": "picked",
+      "emojitap_decider": "books",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 121,
+      "text": "organizing a recipe collection",
+      "baseline": "cook",
+      "baseline_reason": "picked",
+      "emojitap_decider": "file_folder",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 122,
+      "text": "paying a credit card balance",
+      "baseline": "credit_card",
+      "baseline_reason": "picked",
+      "emojitap_decider": "credit_card",
+      "emojitap_decider_reason": "picked",
+      "keywords": "juggling",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 123,
+      "text": "paying a subscription renewal",
+      "baseline": "credit_card",
+      "baseline_reason": "picked",
+      "emojitap_decider": "credit_card",
+      "emojitap_decider_reason": "picked",
+      "keywords": "phoenix",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 124,
+      "text": "paying a utility bill",
+      "baseline": "credit_card",
+      "baseline_reason": "picked",
+      "emojitap_decider": "dollar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "blue_car",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 125,
+      "text": "paying an invoice",
+      "baseline": "credit_card",
+      "baseline_reason": "picked",
+      "emojitap_decider": "dollar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "moneybag",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 126,
+      "text": "paying rent",
+      "baseline": "credit_card",
+      "baseline_reason": "picked",
+      "emojitap_decider": "dollar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "moneybag",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 127,
+      "text": "planning a product launch",
+      "baseline": "thinking_face",
+      "baseline_reason": "picked",
+      "emojitap_decider": "rocket",
+      "emojitap_decider_reason": "picked",
+      "keywords": "rocket",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 128,
+      "text": "planning a weekend getaway",
+      "baseline": "spiral_calendar_pad",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "shirt",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 129,
+      "text": "renewing a driver's license",
+      "baseline": "passport_control",
+      "baseline_reason": "picked",
+      "emojitap_decider": "identification_card",
+      "emojitap_decider_reason": "picked",
+      "keywords": "identification_card",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 130,
+      "text": "renewing a passport",
+      "baseline": "passport_control",
+      "baseline_reason": "picked",
+      "emojitap_decider": "identification_card",
+      "emojitap_decider_reason": "picked",
+      "keywords": "passport_control",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 131,
+      "text": "researching a legal term",
+      "baseline": "face_with_monocle",
+      "baseline_reason": "picked",
+      "emojitap_decider": "book",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 132,
+      "text": "researching a medical symptom",
+      "baseline": "scientist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "computer",
+      "emojitap_decider_reason": "picked",
+      "keywords": "x-ray",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 133,
+      "text": "researching a new laptop",
+      "baseline": "sleuth_or_spy",
+      "baseline_reason": "picked",
+      "emojitap_decider": "computer",
+      "emojitap_decider_reason": "picked",
+      "keywords": "statue_of_liberty",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 134,
+      "text": "researching a tax question",
+      "baseline": "sleuth_or_spy",
+      "baseline_reason": "picked",
+      "emojitap_decider": "book",
+      "emojitap_decider_reason": "picked",
+      "keywords": "raising_hand",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 135,
+      "text": "researching a vacation destination",
+      "baseline": "sleuth_or_spy",
+      "baseline_reason": "picked",
+      "emojitap_decider": "world_map",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 136,
+      "text": "scheduling a car service",
+      "baseline": "mechanic",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "service_dog",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 137,
+      "text": "scheduling a haircut",
+      "baseline": "haircut",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "haircut",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 138,
+      "text": "scheduling a video call",
+      "baseline": "calling",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "call_me_hand",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 139,
+      "text": "tracking a flight status",
+      "baseline": "airplane_departure",
+      "baseline_reason": "picked",
+      "emojitap_decider": "airplane",
+      "emojitap_decider_reason": "picked",
+      "keywords": "feather",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 140,
+      "text": "tracking a refund",
+      "baseline": "sleuth_or_spy",
+      "baseline_reason": "picked",
+      "emojitap_decider": "watch",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 141,
+      "text": "tracking a reimbursement",
+      "baseline": "sleuth_or_spy",
+      "baseline_reason": "picked",
+      "emojitap_decider": "ledger",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 142,
+      "text": "Bash cargo",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "luggage",
+      "emojitap_decider_reason": "picked",
+      "keywords": "package",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 143,
+      "text": "Bash curl",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "page_with_curl",
+      "emojitap_decider_reason": "picked",
+      "keywords": "globe_with_meridians",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 144,
+      "text": "Bash docker",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "whale",
+      "emojitap_decider_reason": "picked",
+      "keywords": "computer",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 145,
+      "text": "Bash git",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "computer",
+      "emojitap_decider_reason": "picked",
+      "keywords": null,
+      "keywords_reason": "chosen"
+    },
+    {
+      "id": 146,
+      "text": "Bash make",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "building_construction",
+      "emojitap_decider_reason": "picked",
+      "keywords": "computer",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 147,
+      "text": "Bash node",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "computer",
+      "emojitap_decider_reason": "picked",
+      "keywords": "computer",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 148,
+      "text": "Bash npm",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "keyboard",
+      "emojitap_decider_reason": "picked",
+      "keywords": "package",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 149,
+      "text": "Bash pytest",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "test_tube",
+      "emojitap_decider_reason": "picked",
+      "keywords": "test_tube",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 150,
+      "text": "Bash python3",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "computer",
+      "emojitap_decider_reason": "picked",
+      "keywords": "computer",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 151,
+      "text": "Bash rm",
+      "baseline": "wastebasket",
+      "baseline_reason": "picked",
+      "emojitap_decider": "wastebasket",
+      "emojitap_decider_reason": "picked",
+      "keywords": "computer",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 152,
+      "text": "Bash ruff",
+      "baseline": "man-getting-haircut",
+      "baseline_reason": "picked",
+      "emojitap_decider": "haircut",
+      "emojitap_decider_reason": "picked",
+      "keywords": "computer",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 153,
+      "text": "Bash uv",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "umbrella",
+      "emojitap_decider_reason": "picked",
+      "keywords": "package",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 154,
+      "text": "create_issue step",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "bug",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thinking_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 155,
+      "text": "drive_search step",
+      "baseline": "mag_right",
+      "baseline_reason": "picked",
+      "emojitap_decider": "car",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thinking_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 156,
+      "text": "Edit go",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "pencil2",
+      "emojitap_decider_reason": "picked",
+      "keywords": "pencil2",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 157,
+      "text": "Edit json",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "pencil2",
+      "emojitap_decider_reason": "picked",
+      "keywords": "pencil2",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 158,
+      "text": "Edit md",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "pencil2",
+      "emojitap_decider_reason": "picked",
+      "keywords": "pencil2",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 159,
+      "text": "Edit no-extension",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "pencil2",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 160,
+      "text": "Edit py",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "pencil2",
+      "emojitap_decider_reason": "picked",
+      "keywords": "pencil2",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 161,
+      "text": "Edit rs",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "pencil2",
+      "emojitap_decider_reason": "picked",
+      "keywords": "pencil2",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 162,
+      "text": "Edit secret-file",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "pencil2",
+      "emojitap_decider_reason": "picked",
+      "keywords": "pencil2",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 163,
+      "text": "Edit sh",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "pencil2",
+      "emojitap_decider_reason": "picked",
+      "keywords": "pencil2",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 164,
+      "text": "Edit ts",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "pencil2",
+      "emojitap_decider_reason": "picked",
+      "keywords": "pencil2",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 165,
+      "text": "Edit yaml",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "pencil2",
+      "emojitap_decider_reason": "picked",
+      "keywords": "pencil2",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 166,
+      "text": "get_issue step",
+      "baseline": "sleuth_or_spy",
+      "baseline_reason": "picked",
+      "emojitap_decider": "pick",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thinking_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 167,
+      "text": "get_weather step",
+      "baseline": "thermometer",
+      "baseline_reason": "picked",
+      "emojitap_decider": "cloud",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thinking_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 168,
+      "text": "Glob path-pattern",
+      "baseline": "mag_right",
+      "baseline_reason": "picked",
+      "emojitap_decider": "file_folder",
+      "emojitap_decider_reason": "picked",
+      "keywords": "mag",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 169,
+      "text": "Grep content",
+      "baseline": "mag_right",
+      "baseline_reason": "picked",
+      "emojitap_decider": "flashlight",
+      "emojitap_decider_reason": "picked",
+      "keywords": "mag",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 170,
+      "text": "list_comments step",
+      "baseline": "speech_balloon",
+      "baseline_reason": "picked",
+      "emojitap_decider": "speech_balloon",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thinking_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 171,
+      "text": "list_events step",
+      "baseline": "calendar",
+      "baseline_reason": "picked",
+      "emojitap_decider": "calendar",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thinking_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 172,
+      "text": "list_pulls step",
+      "baseline": "arrow_down",
+      "baseline_reason": "picked",
+      "emojitap_decider": "computer",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thinking_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 173,
+      "text": "Read go",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "book",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 174,
+      "text": "Read json",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 175,
+      "text": "Read md",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 176,
+      "text": "Read no-extension",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 177,
+      "text": "Read py",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 178,
+      "text": "Read rs",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 179,
+      "text": "Read secret-file",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "file_folder",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 180,
+      "text": "Read sh",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 181,
+      "text": "Read ts",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "book",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 182,
+      "text": "read_query step",
+      "baseline": "book",
+      "baseline_reason": "picked",
+      "emojitap_decider": "eye",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thinking_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 183,
+      "text": "search_emails step",
+      "baseline": "mag_right",
+      "baseline_reason": "picked",
+      "emojitap_decider": "mailbox",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thinking_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 184,
+      "text": "search_repos step",
+      "baseline": "mag_right",
+      "baseline_reason": "picked",
+      "emojitap_decider": "telescope",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thinking_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 185,
+      "text": "send_email step",
+      "baseline": "outbox_tray",
+      "baseline_reason": "picked",
+      "emojitap_decider": "envelope_with_arrow",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thinking_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 186,
+      "text": "stagehand_navigate step",
+      "baseline": "person_walking_facing_right",
+      "baseline_reason": "picked",
+      "emojitap_decider": "walking",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thinking_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 187,
+      "text": "sw_list_expenses step",
+      "baseline": "office_worker",
+      "baseline_reason": "picked",
+      "emojitap_decider": "ledger",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thinking_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 188,
+      "text": "update_issue step",
+      "baseline": "office_worker",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "thinking_face",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 189,
+      "text": "WebFetch step",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "globe_with_meridians",
+      "emojitap_decider_reason": "picked",
+      "keywords": "globe_with_meridians",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 190,
+      "text": "WebSearch step",
+      "baseline": "technologist",
+      "baseline_reason": "picked",
+      "emojitap_decider": "globe_with_meridians",
+      "emojitap_decider_reason": "picked",
+      "keywords": "globe_with_meridians",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 191,
+      "text": "Write go",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "traffic_light",
+      "emojitap_decider_reason": "picked",
+      "keywords": "memo",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 192,
+      "text": "Write json",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "memo",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 193,
+      "text": "Write md",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "memo",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 194,
+      "text": "Write no-extension",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "scissors",
+      "emojitap_decider_reason": "picked",
+      "keywords": "memo",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 195,
+      "text": "Write py",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "memo",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 196,
+      "text": "Write rs",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "memo",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 197,
+      "text": "Write secret-file",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "file_folder",
+      "emojitap_decider_reason": "picked",
+      "keywords": "memo",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 198,
+      "text": "Write sh",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "memo",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 199,
+      "text": "Write ts",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "memo",
+      "keywords_reason": "picked"
+    },
+    {
+      "id": 200,
+      "text": "Write yaml",
+      "baseline": "writing_hand",
+      "baseline_reason": "picked",
+      "emojitap_decider": "writing_hand",
+      "emojitap_decider_reason": "picked",
+      "keywords": "memo",
+      "keywords_reason": "picked"
+    }
+  ]
+}

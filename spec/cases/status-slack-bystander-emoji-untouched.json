@@ -1,0 +1,14 @@
+{
+  "name": "status-slack-bystander-emoji-untouched",
+  "fn": "statusOps",
+  "args": {
+    "state": "queued",
+    "current": ["ok_hand"],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["inbox_tray"],
+    "remove": []
+  }
+}

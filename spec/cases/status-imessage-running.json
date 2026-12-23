@@ -1,0 +1,14 @@
+{
+  "name": "status-imessage-running",
+  "fn": "statusOps",
+  "args": {
+    "state": "running",
+    "current": [],
+    "surface": "imessage"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["like"],
+    "remove": []
+  }
+}

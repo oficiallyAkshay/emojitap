@@ -1,0 +1,14 @@
+{
+  "name": "status-telegram-waiting_on_you",
+  "fn": "statusOps",
+  "args": {
+    "state": "waiting_on_you",
+    "current": [],
+    "surface": "telegram"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["thinking_face"],
+    "remove": []
+  }
+}

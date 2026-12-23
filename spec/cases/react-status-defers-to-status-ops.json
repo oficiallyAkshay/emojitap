@@ -1,0 +1,19 @@
+{
+  "name": "react-status-defers-to-status-ops",
+  "fn": "react",
+  "args": {
+    "event": {
+      "state": "done"
+    },
+    "current": ["thinking_face"],
+    "cfg": {
+      "surface": "telegram",
+      "mode": "status"
+    }
+  },
+  "decider": null,
+  "expect": {
+    "add": ["tada"],
+    "remove": ["thinking_face"]
+  }
+}

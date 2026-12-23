@@ -1,0 +1,14 @@
+{
+  "name": "status-github-queued",
+  "fn": "statusOps",
+  "args": {
+    "state": "queued",
+    "current": [],
+    "surface": "github"
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

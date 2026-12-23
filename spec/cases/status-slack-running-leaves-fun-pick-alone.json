@@ -1,0 +1,14 @@
+{
+  "name": "status-slack-running-leaves-fun-pick-alone",
+  "fn": "statusOps",
+  "args": {
+    "state": "running",
+    "current": ["inbox_tray", "tada"],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["runner"],
+    "remove": ["inbox_tray"]
+  }
+}

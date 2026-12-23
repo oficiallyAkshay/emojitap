@@ -1,0 +1,20 @@
+{
+  "name": "react-fun-kind-conformance-shell",
+  "fn": "react",
+  "args": {
+    "event": {
+      "kind": "shell"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["computer"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["computer"],
+    "remove": []
+  }
+}

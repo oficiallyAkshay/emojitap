@@ -1,0 +1,14 @@
+{
+  "name": "status-telegram-failed",
+  "fn": "statusOps",
+  "args": {
+    "state": "failed",
+    "current": [],
+    "surface": "telegram"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["broken_heart"],
+    "remove": []
+  }
+}

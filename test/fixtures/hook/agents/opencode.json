@@ -1,0 +1,45 @@
+{
+  "source": "https://opencode.ai/v2/docs/build/plugins/ and /cli/ (fetched 2026-10-11): the fields plugins/opencode forwards from the prompt hook, tool execute.before/execute.after and session.execution.succeeded",
+  "turn": [
+    { "payload": { "event": "prompt", "sessionID": "ses_open_1" }, "shows": "thinking" },
+    {
+      "payload": {
+        "event": "execute.before",
+        "tool": "bash",
+        "input": { "command": "pnpm build" },
+        "sessionID": "ses_open_1"
+      },
+      "shows": "running pnpm"
+    },
+    {
+      "payload": {
+        "event": "execute.after",
+        "status": "completed",
+        "tool": "read",
+        "input": { "filePath": "/repo/package.json" },
+        "sessionID": "ses_open_1"
+      },
+      "shows": "reading"
+    },
+    {
+      "payload": {
+        "event": "execute.before",
+        "tool": "webfetch",
+        "input": { "url": "https://example.com" },
+        "sessionID": "ses_open_1"
+      },
+      "shows": "fetching"
+    },
+    {
+      "payload": {
+        "event": "execute.after",
+        "status": "error",
+        "tool": "webfetch",
+        "input": { "url": "https://example.com" },
+        "sessionID": "ses_open_1"
+      },
+      "shows": "blocked"
+    },
+    { "payload": { "event": "session.execution.succeeded", "sessionID": "ses_open_1" }, "shows": "done" }
+  ]
+}

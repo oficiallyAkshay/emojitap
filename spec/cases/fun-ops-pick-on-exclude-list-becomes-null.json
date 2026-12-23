@@ -1,0 +1,17 @@
+{
+  "name": "fun-ops-pick-on-exclude-list-becomes-null",
+  "fn": "funOps",
+  "args": {
+    "pick": "rocket",
+    "current": ["tada"],
+    "surface": "slack",
+    "opts": {
+      "exclude": ["rocket"]
+    }
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

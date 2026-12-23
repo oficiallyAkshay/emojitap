@@ -1,0 +1,14 @@
+{
+  "name": "status-telegram-one-slot-replace-existing",
+  "fn": "statusOps",
+  "args": {
+    "state": "done",
+    "current": ["thinking_face"],
+    "surface": "telegram"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["tada"],
+    "remove": ["thinking_face"]
+  }
+}

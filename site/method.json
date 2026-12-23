@@ -1,0 +1,6 @@
+{
+  "references": "The family product sites (trash-panda, virama, footfall): each footer carries the shared Footfall footer from family/family.js and family/family.css.",
+  "directions": "One direction: the shared family Footfall footer, the same component on every product site, takes the place of this site's own stats row. No new look; the page keeps the approved design.",
+  "pick": { "words": "approve the site as it is", "date": "2026-12-22" },
+  "note": "The pick is the owner's approval of this site. The Footfall footer is required on every public product site and is the family's shared component, not a new design."
+}

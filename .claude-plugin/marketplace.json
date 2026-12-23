@@ -1,0 +1,19 @@
+{
+  "name": "emojitap",
+  "owner": {
+    "name": "oficiallyAkshay"
+  },
+  "description": "Emoji reactions that track what your agent is doing.",
+  "plugins": [
+    {
+      "name": "emojitap",
+      "source": "./plugins/emojitap",
+      "description": "Terminal title, reply prefix and status line emoji, driven by Claude Code hook events."
+    },
+    {
+      "name": "emojitap-mod",
+      "source": "./mods/emojitap",
+      "description": "Puts the current step's emoji on Claude Code's thinking line (a Claude Code mod)."
+    }
+  ]
+}

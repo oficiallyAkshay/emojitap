@@ -1,0 +1,8 @@
+{
+  "repository": "oficiallyAkshay/emojitap",
+  "package": "emojitap",
+  "tool": "oficiallyAkshay/clonometer",
+  "branch": "badges",
+  "metrics": ["clones"],
+  "stars": true
+}

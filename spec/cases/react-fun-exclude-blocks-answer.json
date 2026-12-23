@@ -1,0 +1,23 @@
+{
+  "name": "react-fun-exclude-blocks-answer",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "x"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["rocket", "package"],
+      "exclude": ["rocket"]
+    }
+  },
+  "decider": {
+    "answer": "rocket"
+  },
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

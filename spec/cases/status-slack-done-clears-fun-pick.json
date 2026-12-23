@@ -1,0 +1,14 @@
+{
+  "name": "status-slack-done-clears-fun-pick",
+  "fn": "statusOps",
+  "args": {
+    "state": "done",
+    "current": ["runner", "tada"],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["checkered_flag"],
+    "remove": ["runner", "tada"]
+  }
+}

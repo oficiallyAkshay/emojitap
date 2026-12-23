@@ -1,0 +1,17 @@
+{
+  "name": "fun-ops-opts-slots-override-to-2-on-one-slot",
+  "fn": "funOps",
+  "args": {
+    "pick": "rocket",
+    "current": ["eyes", "tada"],
+    "surface": "telegram",
+    "opts": {
+      "slots": 2
+    }
+  },
+  "decider": null,
+  "expect": {
+    "add": ["rocket"],
+    "remove": []
+  }
+}

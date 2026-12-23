@@ -1,0 +1,36 @@
+{
+  "name": "fun-options-restrictive-accepts-synthetic",
+  "fn": "funOptions",
+  "args": {
+    "surface": {
+      "name": "fixture-restrictive-accepts",
+      "accepts": ["tada", "rocket", "package"],
+      "status": {
+        "queued": "hourglass_flowing_sand",
+        "running": "running",
+        "waiting_on_you": "eyes",
+        "waiting_on_others": "speech_balloon",
+        "blocked": null,
+        "stopped": "octagonal_sign",
+        "failed": "x",
+        "done": "white_check_mark"
+      },
+      "fun": true,
+      "slots": 2
+    },
+    "vocab": [
+      "tada",
+      "rocket",
+      "pencil2",
+      "computer",
+      "package",
+      "thinking_face",
+      "+1",
+      "runner",
+      "inbox_tray",
+      "llama"
+    ]
+  },
+  "decider": null,
+  "expect": ["tada", "rocket", "package"]
+}

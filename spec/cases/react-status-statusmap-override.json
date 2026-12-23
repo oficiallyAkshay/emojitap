@@ -1,0 +1,22 @@
+{
+  "name": "react-status-statusmap-override",
+  "fn": "react",
+  "args": {
+    "event": {
+      "state": "blocked"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "status",
+      "statusMap": {
+        "blocked": "warning"
+      }
+    }
+  },
+  "decider": null,
+  "expect": {
+    "add": ["warning"],
+    "remove": []
+  }
+}

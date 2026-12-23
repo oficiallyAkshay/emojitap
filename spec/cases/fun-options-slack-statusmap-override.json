@@ -1,0 +1,25 @@
+{
+  "name": "fun-options-slack-statusmap-override",
+  "fn": "funOptions",
+  "args": {
+    "surface": "slack",
+    "vocab": [
+      "tada",
+      "rocket",
+      "pencil2",
+      "computer",
+      "package",
+      "thinking_face",
+      "+1",
+      "runner",
+      "inbox_tray"
+    ],
+    "opts": {
+      "statusMap": {
+        "blocked": "tada"
+      }
+    }
+  },
+  "decider": null,
+  "expect": ["rocket", "pencil2", "computer", "package", "thinking_face", "+1"]
+}

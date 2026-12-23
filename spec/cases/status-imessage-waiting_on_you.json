@@ -1,0 +1,14 @@
+{
+  "name": "status-imessage-waiting_on_you",
+  "fn": "statusOps",
+  "args": {
+    "state": "waiting_on_you",
+    "current": [],
+    "surface": "imessage"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["question"],
+    "remove": []
+  }
+}

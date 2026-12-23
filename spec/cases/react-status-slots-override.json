@@ -1,0 +1,20 @@
+{
+  "name": "react-status-slots-override",
+  "fn": "react",
+  "args": {
+    "event": {
+      "state": "waiting_on_you"
+    },
+    "current": ["inbox_tray", "tada"],
+    "cfg": {
+      "surface": "slack",
+      "mode": "status",
+      "slots": 1
+    }
+  },
+  "decider": null,
+  "expect": {
+    "add": ["raised_hand"],
+    "remove": ["inbox_tray", "tada"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "react-fun-kind-conformance-delegate",
+  "fn": "react",
+  "args": {
+    "event": {
+      "kind": "delegate"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["busts_in_silhouette"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["busts_in_silhouette"],
+    "remove": []
+  }
+}

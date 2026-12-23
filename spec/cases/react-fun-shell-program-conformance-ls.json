@@ -1,0 +1,20 @@
+{
+  "name": "react-fun-shell-program-conformance-ls",
+  "fn": "react",
+  "args": {
+    "event": {
+      "kind": "shell:ls"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["open_file_folder"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["open_file_folder"],
+    "remove": []
+  }
+}

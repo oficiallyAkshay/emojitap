@@ -1,0 +1,19 @@
+{
+  "name": "status-slack-statusmap-override",
+  "fn": "statusOps",
+  "args": {
+    "state": "blocked",
+    "current": [],
+    "surface": "slack",
+    "opts": {
+      "statusMap": {
+        "blocked": "warning"
+      }
+    }
+  },
+  "decider": null,
+  "expect": {
+    "add": ["warning"],
+    "remove": []
+  }
+}

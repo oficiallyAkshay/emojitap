@@ -1,0 +1,14 @@
+{
+  "name": "status-slack-done",
+  "fn": "statusOps",
+  "args": {
+    "state": "done",
+    "current": [],
+    "surface": "slack"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["checkered_flag"],
+    "remove": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "extends": "./.claude-plugin/types/tsconfig.json",
+  "compilerOptions": {
+    // hooks/decider.ts names hooks/vocab.ts with its extension so test/mod.test.ts can load it under Node.
+    "allowImportingTsExtensions": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "status-imessage-blocked",
+  "fn": "statusOps",
+  "args": {
+    "state": "blocked",
+    "current": [],
+    "surface": "imessage"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["emphasize"],
+    "remove": []
+  }
+}

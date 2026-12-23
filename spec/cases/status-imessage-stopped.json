@@ -1,0 +1,14 @@
+{
+  "name": "status-imessage-stopped",
+  "fn": "statusOps",
+  "args": {
+    "state": "stopped",
+    "current": [],
+    "surface": "imessage"
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

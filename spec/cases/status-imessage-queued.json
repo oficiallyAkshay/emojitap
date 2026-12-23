@@ -1,0 +1,14 @@
+{
+  "name": "status-imessage-queued",
+  "fn": "statusOps",
+  "args": {
+    "state": "queued",
+    "current": [],
+    "surface": "imessage"
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

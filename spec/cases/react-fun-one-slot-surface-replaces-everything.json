@@ -1,0 +1,37 @@
+{
+  "name": "react-fun-one-slot-surface-replaces-everything",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "x"
+    },
+    "current": ["running"],
+    "cfg": {
+      "surface": {
+        "name": "fixture-one-slot-fun",
+        "accepts": "any",
+        "status": {
+          "queued": "hourglass_flowing_sand",
+          "running": "running",
+          "waiting_on_you": "eyes",
+          "waiting_on_others": "speech_balloon",
+          "blocked": null,
+          "stopped": "octagonal_sign",
+          "failed": "x",
+          "done": "white_check_mark"
+        },
+        "fun": true,
+        "slots": 1
+      },
+      "mode": "fun",
+      "vocab": ["tada"]
+    }
+  },
+  "decider": {
+    "answer": "tada"
+  },
+  "expect": {
+    "add": ["tada"],
+    "remove": ["running"]
+  }
+}

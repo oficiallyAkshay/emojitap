@@ -1,0 +1,22 @@
+{
+  "name": "react-fun-invalid-answer-becomes-keep",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "x"
+    },
+    "current": ["tada"],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["package"]
+    }
+  },
+  "decider": {
+    "answer": "not-a-real-option"
+  },
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "react-status-no-state-is-noop",
+  "fn": "react",
+  "args": {
+    "event": {},
+    "current": ["runner"],
+    "cfg": {
+      "surface": "slack",
+      "mode": "status"
+    }
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

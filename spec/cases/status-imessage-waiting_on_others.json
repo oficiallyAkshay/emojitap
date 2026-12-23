@@ -1,0 +1,14 @@
+{
+  "name": "status-imessage-waiting_on_others",
+  "fn": "statusOps",
+  "args": {
+    "state": "waiting_on_others",
+    "current": [],
+    "surface": "imessage"
+  },
+  "decider": null,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}

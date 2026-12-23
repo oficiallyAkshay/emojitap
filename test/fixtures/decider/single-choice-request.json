@@ -1,0 +1,16 @@
+{
+  "state": "ran npm test and all suites passed",
+  "questions": {
+    "pick": {
+      "type": "choice",
+      "instructions": "Pick the emoji a glance reads as the action being done. Never an emotion. Reply with the exact name.",
+      "criteria": {
+        "test_tube": null,
+        "white_check_mark": null,
+        "tada": null,
+        "rocket": null,
+        "memo": null
+      }
+    }
+  }
+}

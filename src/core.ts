@@ -1,0 +1,160 @@
+// Pure diff logic for turning an event into add/remove reactions. No file, clock or network
+// access lives here — surfaces, vocab and the decider are all passed in by the caller.
+//
+// `current` is assumed to already be the bot's own reactions (the adapter filters out any
+// reaction a human left); core never distinguishes a human's emoji from its own.
+
+import type { DecideResult, Decider, Mode, Ops, State, Surface, TapEvent } from "./types.ts";
+
+const TERMINAL_STATES: ReadonlySet<State> = new Set(["done", "failed", "stopped"]);
+
+function mergeStatusMap(
+  surface: Surface,
+  override?: Partial<Record<State, string | null>>,
+): Record<State, string | null> {
+  return { ...surface.status, ...override } as Record<State, string | null>;
+}
+
+function statusEmojiSet(statusMap: Record<State, string | null>): Set<string> {
+  return new Set(Object.values(statusMap).filter((emoji): emoji is string => emoji !== null));
+}
+
+export interface StatusOpsOptions {
+  slots?: 1 | 2;
+  statusMap?: Partial<Record<State, string | null>>;
+}
+
+/**
+ * The only status emoji left on the message is the table's emoji for `state`; a state mapped
+ * to null removes the old one and adds nothing. On a surface with one slot, a status change
+ * also displaces whatever fun pick occupies that slot, since there is nowhere else to show it.
+ * On a surface with two slots, that only happens for the terminal states (done/failed/stopped),
+ * which clear the fun slot outright.
+ */
+export function statusOps(state: State, current: string[], surface: Surface, opts?: StatusOpsOptions): Ops {
+  const slots = opts?.slots ?? surface.slots;
+  const statusMap = mergeStatusMap(surface, opts?.statusMap);
+  const statusEmoji = statusEmojiSet(statusMap);
+  const target = statusMap[state] ?? null;
+  const clearsOtherSlot = slots === 1 || TERMINAL_STATES.has(state);
+
+  const add = target !== null && !current.includes(target) ? [target] : [];
+  const remove = current.filter((emoji) => emoji !== target && (clearsOtherSlot || statusEmoji.has(emoji)));
+  return { add, remove };
+}
+
+export interface FunOpsOptions {
+  slots?: 1 | 2;
+  statusMap?: Partial<Record<State, string | null>>;
+  exclude?: string[];
+}
+
+/**
+ * Applies a chosen fun pick (or clears to nothing when `pick` is null). A pick that turns out
+ * to be a status emoji or on the exclude list is treated as null — funOps never trusts a pick
+ * blindly, even if the caller skipped funOptions. On a surface with two slots, only the fun
+ * bucket (whatever in `current` isn't a status emoji) is touched; on one slot, the pick replaces
+ * whatever is there, status emoji included.
+ */
+export function funOps(pick: string | null, current: string[], surface: Surface, opts?: FunOpsOptions): Ops {
+  const slots = opts?.slots ?? surface.slots;
+  const statusMap = mergeStatusMap(surface, opts?.statusMap);
+  const statusEmoji = statusEmojiSet(statusMap);
+  const exclude = new Set(opts?.exclude ?? []);
+
+  const safePick = pick !== null && !statusEmoji.has(pick) && !exclude.has(pick) ? pick : null;
+  if (safePick === null) return { add: [], remove: [] };
+
+  const add = current.includes(safePick) ? [] : [safePick];
+  if (slots === 1) {
+    return { add, remove: current.filter((emoji) => emoji !== safePick) };
+  }
+  const funBucket = current.filter((emoji) => !statusEmoji.has(emoji));
+  return { add, remove: funBucket.filter((emoji) => emoji !== safePick) };
+}
+
+export interface FunOptionsOptions {
+  statusMap?: Partial<Record<State, string | null>>;
+  exclude?: string[];
+}
+
+/**
+ * The vocabulary a decider may choose from: never a status emoji, never on the caller's exclude
+ * list (look-alikes included — the caller folds the look-alike list into exclude before calling,
+ * since core never reads data/lookalikes.json itself), and narrowed to what the surface accepts.
+ * A surface with fun=false offers nothing — its whole usable set belongs to status.
+ */
+export function funOptions(surface: Surface, vocab: string[], opts?: FunOptionsOptions): string[] {
+  if (!surface.fun) return [];
+
+  const statusMap = mergeStatusMap(surface, opts?.statusMap);
+  const statusEmoji = statusEmojiSet(statusMap);
+  const exclude = new Set(opts?.exclude ?? []);
+  const pool = vocab.filter((name) => !statusEmoji.has(name) && !exclude.has(name));
+
+  if (surface.accepts === "any") return pool;
+  const accepts = new Set(surface.accepts);
+  return pool.filter((name) => accepts.has(name));
+}
+
+export interface ReactConfig {
+  surface: Surface;
+  mode: Mode;
+  decider?: Decider;
+  /** fun mode vocabulary; unused in status mode */
+  vocab?: string[];
+  /** applies to both status and fun mode */
+  slots?: 1 | 2;
+  statusMap?: Partial<Record<State, string | null>>;
+  exclude?: string[];
+  /** overrides decider.defaultDeadlineMs */
+  deadlineMs?: number;
+}
+
+const FUN_QUESTION = "Which reaction fits this step?";
+
+async function askDecider(
+  decider: Decider,
+  options: string[],
+  context: string,
+  deadlineMs: number,
+  kind: string | undefined,
+): Promise<DecideResult> {
+  try {
+    return await decider.decide({ question: FUN_QUESTION, options, context, deadlineMs, kind });
+  } catch {
+    return { answer: "keep", reason: "error" };
+  }
+}
+
+/**
+ * For status mode, a thin wrapper over statusOps. For fun mode, asks the decider to choose
+ * from funOptions (plus "keep" when a fun pick is already showing), then applies the answer
+ * through funOps — any answer outside those options, including a thrown error or a timeout,
+ * becomes keep (no change).
+ */
+export async function react(event: TapEvent, current: string[], cfg: ReactConfig): Promise<Ops> {
+  if (cfg.mode === "status") {
+    if (event.state === undefined) return { add: [], remove: [] };
+    return statusOps(event.state, current, cfg.surface, { slots: cfg.slots, statusMap: cfg.statusMap });
+  }
+
+  const funOpsOpts: FunOpsOptions = { slots: cfg.slots, statusMap: cfg.statusMap, exclude: cfg.exclude };
+  if (!cfg.decider) return funOps(null, current, cfg.surface, funOpsOpts);
+
+  const statusMap = mergeStatusMap(cfg.surface, cfg.statusMap);
+  const statusEmoji = statusEmojiSet(statusMap);
+  const hasFunPick = current.some((emoji) => !statusEmoji.has(emoji));
+
+  const options = funOptions(cfg.surface, cfg.vocab ?? [], {
+    statusMap: cfg.statusMap,
+    exclude: cfg.exclude,
+  });
+  if (hasFunPick) options.push("keep");
+
+  const deadlineMs = cfg.deadlineMs ?? cfg.decider.defaultDeadlineMs;
+  const result = await askDecider(cfg.decider, options, event.text ?? "", deadlineMs, event.kind);
+
+  const pick = result.answer !== "keep" && options.includes(result.answer) ? result.answer : null;
+  return funOps(pick, current, cfg.surface, funOpsOpts);
+}

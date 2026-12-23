@@ -1,0 +1,22 @@
+{
+  "name": "react-fun-text-thinking-applies-thinking-face",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "thinking through the approach"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["thinking_face"]
+    }
+  },
+  "decider": {
+    "answer": "thinking_face"
+  },
+  "expect": {
+    "add": ["thinking_face"],
+    "remove": []
+  }
+}

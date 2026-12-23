@@ -1,0 +1,14 @@
+{
+  "name": "status-github-failed",
+  "fn": "statusOps",
+  "args": {
+    "state": "failed",
+    "current": [],
+    "surface": "github"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["confused"],
+    "remove": []
+  }
+}

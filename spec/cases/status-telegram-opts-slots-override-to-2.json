@@ -1,0 +1,17 @@
+{
+  "name": "status-telegram-opts-slots-override-to-2",
+  "fn": "statusOps",
+  "args": {
+    "state": "waiting_on_you",
+    "current": ["eyes", "rocket"],
+    "surface": "telegram",
+    "opts": {
+      "slots": 2
+    }
+  },
+  "decider": null,
+  "expect": {
+    "add": ["thinking_face"],
+    "remove": ["eyes"]
+  }
+}

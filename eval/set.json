@@ -1,0 +1,1274 @@
+{
+  "meta": {
+    "seed": 20261012,
+    "total": 200,
+    "templateCount": 106,
+    "counts": {
+      "phrase": 82,
+      "errand": 59,
+      "coding": 59
+    },
+    "source": "Deterministic (mulberry32, seed 20261012); no model wrote any text. See eval/make-set.mjs for the three category sources."
+  },
+  "entries": [
+    {
+      "id": 1,
+      "category": "phrase",
+      "layer": "step",
+      "text": "adding an event to a calendar"
+    },
+    {
+      "id": 2,
+      "category": "phrase",
+      "layer": "step",
+      "text": "answering a box on a web page"
+    },
+    {
+      "id": 3,
+      "category": "phrase",
+      "layer": "step",
+      "text": "answering a calendar invite"
+    },
+    {
+      "id": 4,
+      "category": "phrase",
+      "layer": "step",
+      "text": "changing an event on a calendar"
+    },
+    {
+      "id": 5,
+      "category": "phrase",
+      "layer": "step",
+      "text": "checking a calendar"
+    },
+    {
+      "id": 6,
+      "category": "phrase",
+      "layer": "step",
+      "text": "checking a contact card"
+    },
+    {
+      "id": 7,
+      "category": "phrase",
+      "layer": "step",
+      "text": "checking a group in a shared expense tracker"
+    },
+    {
+      "id": 8,
+      "category": "phrase",
+      "layer": "step",
+      "text": "checking a set of calendars"
+    },
+    {
+      "id": 9,
+      "category": "phrase",
+      "layer": "step",
+      "text": "checking a shared expense tracker"
+    },
+    {
+      "id": 10,
+      "category": "phrase",
+      "layer": "step",
+      "text": "checking balances in a shared expense tracker"
+    },
+    {
+      "id": 11,
+      "category": "phrase",
+      "layer": "step",
+      "text": "checking groups in a shared expense tracker"
+    },
+    {
+      "id": 12,
+      "category": "phrase",
+      "layer": "step",
+      "text": "checking the state of a web page"
+    },
+    {
+      "id": 13,
+      "category": "phrase",
+      "layer": "step",
+      "text": "checking when someone is free"
+    },
+    {
+      "id": 14,
+      "category": "phrase",
+      "layer": "step",
+      "text": "checking whether it is signed in"
+    },
+    {
+      "id": 15,
+      "category": "phrase",
+      "layer": "step",
+      "text": "checking which logins are saved"
+    },
+    {
+      "id": 16,
+      "category": "phrase",
+      "layer": "step",
+      "text": "checking which web page is open"
+    },
+    {
+      "id": 17,
+      "category": "phrase",
+      "layer": "step",
+      "text": "clicking or typing on a web page"
+    },
+    {
+      "id": 18,
+      "category": "phrase",
+      "layer": "step",
+      "text": "closing a browser tab"
+    },
+    {
+      "id": 19,
+      "category": "phrase",
+      "layer": "step",
+      "text": "copying a file in a cloud drive"
+    },
+    {
+      "id": 20,
+      "category": "phrase",
+      "layer": "step",
+      "text": "downloading a file from a cloud drive"
+    },
+    {
+      "id": 21,
+      "category": "phrase",
+      "layer": "step",
+      "text": "downloading a file from a web page"
+    },
+    {
+      "id": 22,
+      "category": "phrase",
+      "layer": "step",
+      "text": "entering a sign-in code"
+    },
+    {
+      "id": 23,
+      "category": "phrase",
+      "layer": "step",
+      "text": "entering payment details"
+    },
+    {
+      "id": 24,
+      "category": "phrase",
+      "layer": "step",
+      "text": "fetching a web page"
+    },
+    {
+      "id": 25,
+      "category": "phrase",
+      "layer": "step",
+      "text": "filling in a form on a web page"
+    },
+    {
+      "id": 26,
+      "category": "phrase",
+      "layer": "step",
+      "text": "filling in a saved detail"
+    },
+    {
+      "id": 27,
+      "category": "phrase",
+      "layer": "step",
+      "text": "finding a tool to use"
+    },
+    {
+      "id": 28,
+      "category": "phrase",
+      "layer": "step",
+      "text": "keeping a browser tab open"
+    },
+    {
+      "id": 29,
+      "category": "phrase",
+      "layer": "step",
+      "text": "looking over a web page"
+    },
+    {
+      "id": 30,
+      "category": "phrase",
+      "layer": "step",
+      "text": "looking through a database in a shared workspace"
+    },
+    {
+      "id": 31,
+      "category": "phrase",
+      "layer": "step",
+      "text": "looking through contacts"
+    },
+    {
+      "id": 32,
+      "category": "phrase",
+      "layer": "step",
+      "text": "looking through saved logins"
+    },
+    {
+      "id": 33,
+      "category": "phrase",
+      "layer": "step",
+      "text": "looking through shared expenses"
+    },
+    {
+      "id": 34,
+      "category": "phrase",
+      "layer": "step",
+      "text": "looking through text message chats"
+    },
+    {
+      "id": 35,
+      "category": "phrase",
+      "layer": "step",
+      "text": "looking up a contact"
+    },
+    {
+      "id": 36,
+      "category": "phrase",
+      "layer": "step",
+      "text": "moving a file in a cloud drive"
+    },
+    {
+      "id": 37,
+      "category": "phrase",
+      "layer": "step",
+      "text": "opening a new browser tab"
+    },
+    {
+      "id": 38,
+      "category": "phrase",
+      "layer": "step",
+      "text": "opening a website"
+    },
+    {
+      "id": 39,
+      "category": "phrase",
+      "layer": "step",
+      "text": "reading a database in a shared workspace"
+    },
+    {
+      "id": 40,
+      "category": "phrase",
+      "layer": "step",
+      "text": "reading a file in a cloud drive"
+    },
+    {
+      "id": 41,
+      "category": "phrase",
+      "layer": "step",
+      "text": "reading a page in a shared workspace"
+    },
+    {
+      "id": 42,
+      "category": "phrase",
+      "layer": "step",
+      "text": "reading a saved detail"
+    },
+    {
+      "id": 43,
+      "category": "phrase",
+      "layer": "step",
+      "text": "reading a shared expense"
+    },
+    {
+      "id": 44,
+      "category": "phrase",
+      "layer": "step",
+      "text": "reading an email"
+    },
+    {
+      "id": 45,
+      "category": "phrase",
+      "layer": "step",
+      "text": "reading details off a web page"
+    },
+    {
+      "id": 46,
+      "category": "phrase",
+      "layer": "step",
+      "text": "reading its instructions"
+    },
+    {
+      "id": 47,
+      "category": "phrase",
+      "layer": "step",
+      "text": "reading messages with a contact"
+    },
+    {
+      "id": 48,
+      "category": "phrase",
+      "layer": "step",
+      "text": "reading text messages"
+    },
+    {
+      "id": 49,
+      "category": "phrase",
+      "layer": "step",
+      "text": "reading the errand ticket"
+    },
+    {
+      "id": 50,
+      "category": "phrase",
+      "layer": "step",
+      "text": "reading the errand ticket comments"
+    },
+    {
+      "id": 51,
+      "category": "phrase",
+      "layer": "step",
+      "text": "removing an event from a calendar"
+    },
+    {
+      "id": 52,
+      "category": "phrase",
+      "layer": "step",
+      "text": "renaming a file in a cloud drive"
+    },
+    {
+      "id": 53,
+      "category": "phrase",
+      "layer": "step",
+      "text": "reporting back to the user"
+    },
+    {
+      "id": 54,
+      "category": "phrase",
+      "layer": "step",
+      "text": "running a command"
+    },
+    {
+      "id": 55,
+      "category": "phrase",
+      "layer": "step",
+      "text": "saving a PDF to a cloud drive"
+    },
+    {
+      "id": 56,
+      "category": "phrase",
+      "layer": "step",
+      "text": "saving a file to a cloud drive"
+    },
+    {
+      "id": 57,
+      "category": "phrase",
+      "layer": "step",
+      "text": "saving a snapshot of a web page"
+    },
+    {
+      "id": 58,
+      "category": "phrase",
+      "layer": "step",
+      "text": "saving a web page as a PDF"
+    },
+    {
+      "id": 59,
+      "category": "phrase",
+      "layer": "step",
+      "text": "saving the new key"
+    },
+    {
+      "id": 60,
+      "category": "phrase",
+      "layer": "step",
+      "text": "saving the new login"
+    },
+    {
+      "id": 61,
+      "category": "phrase",
+      "layer": "step",
+      "text": "searching a cloud drive"
+    },
+    {
+      "id": 62,
+      "category": "phrase",
+      "layer": "step",
+      "text": "searching a shared workspace"
+    },
+    {
+      "id": 63,
+      "category": "phrase",
+      "layer": "step",
+      "text": "searching and navigating a web page"
+    },
+    {
+      "id": 64,
+      "category": "phrase",
+      "layer": "step",
+      "text": "searching email"
+    },
+    {
+      "id": 65,
+      "category": "phrase",
+      "layer": "step",
+      "text": "searching text messages"
+    },
+    {
+      "id": 66,
+      "category": "phrase",
+      "layer": "step",
+      "text": "searching the web"
+    },
+    {
+      "id": 67,
+      "category": "phrase",
+      "layer": "step",
+      "text": "sending an email"
+    },
+    {
+      "id": 68,
+      "category": "phrase",
+      "layer": "step",
+      "text": "sending an email that was approved"
+    },
+    {
+      "id": 69,
+      "category": "phrase",
+      "layer": "step",
+      "text": "sharing a file in a cloud drive"
+    },
+    {
+      "id": 70,
+      "category": "phrase",
+      "layer": "step",
+      "text": "signing in with a saved login"
+    },
+    {
+      "id": 71,
+      "category": "phrase",
+      "layer": "step",
+      "text": "skimming a web page"
+    },
+    {
+      "id": 72,
+      "category": "phrase",
+      "layer": "step",
+      "text": "sorting a list of contacts"
+    },
+    {
+      "id": 73,
+      "category": "phrase",
+      "layer": "step",
+      "text": "submitting a payment"
+    },
+    {
+      "id": 74,
+      "category": "phrase",
+      "layer": "step",
+      "text": "taking a picture of a web page"
+    },
+    {
+      "id": 75,
+      "category": "phrase",
+      "layer": "step",
+      "text": "tidying an inbox"
+    },
+    {
+      "id": 76,
+      "category": "phrase",
+      "layer": "step",
+      "text": "updating a contact card"
+    },
+    {
+      "id": 77,
+      "category": "phrase",
+      "layer": "step",
+      "text": "updating a contact's labels"
+    },
+    {
+      "id": 78,
+      "category": "phrase",
+      "layer": "step",
+      "text": "uploading a file to a web page"
+    },
+    {
+      "id": 79,
+      "category": "phrase",
+      "layer": "step",
+      "text": "waiting for a sign-in code"
+    },
+    {
+      "id": 80,
+      "category": "phrase",
+      "layer": "step",
+      "text": "waiting for someone's go-ahead"
+    },
+    {
+      "id": 81,
+      "category": "phrase",
+      "layer": "step",
+      "text": "working through several steps on a web page"
+    },
+    {
+      "id": 82,
+      "category": "phrase",
+      "layer": "step",
+      "text": "writing an email draft"
+    },
+    {
+      "id": 83,
+      "category": "errand",
+      "layer": "errand",
+      "text": "answering a customer email"
+    },
+    {
+      "id": 84,
+      "category": "errand",
+      "layer": "errand",
+      "text": "answering a question"
+    },
+    {
+      "id": 85,
+      "category": "errand",
+      "layer": "errand",
+      "text": "answering a support ticket"
+    },
+    {
+      "id": 86,
+      "category": "errand",
+      "layer": "errand",
+      "text": "answering a survey"
+    },
+    {
+      "id": 87,
+      "category": "errand",
+      "layer": "errand",
+      "text": "answering an interview request"
+    },
+    {
+      "id": 88,
+      "category": "errand",
+      "layer": "errand",
+      "text": "booking a dinner reservation"
+    },
+    {
+      "id": 89,
+      "category": "errand",
+      "layer": "errand",
+      "text": "booking a flight"
+    },
+    {
+      "id": 90,
+      "category": "errand",
+      "layer": "errand",
+      "text": "booking a hotel room"
+    },
+    {
+      "id": 91,
+      "category": "errand",
+      "layer": "errand",
+      "text": "booking a rental car"
+    },
+    {
+      "id": 92,
+      "category": "errand",
+      "layer": "errand",
+      "text": "booking a ride"
+    },
+    {
+      "id": 93,
+      "category": "errand",
+      "layer": "errand",
+      "text": "booking an appointment slot"
+    },
+    {
+      "id": 94,
+      "category": "errand",
+      "layer": "errand",
+      "text": "cancelling a meeting"
+    },
+    {
+      "id": 95,
+      "category": "errand",
+      "layer": "errand",
+      "text": "cancelling a reservation"
+    },
+    {
+      "id": 96,
+      "category": "errand",
+      "layer": "errand",
+      "text": "cancelling an order"
+    },
+    {
+      "id": 97,
+      "category": "errand",
+      "layer": "errand",
+      "text": "comparing a few insurance plans"
+    },
+    {
+      "id": 98,
+      "category": "errand",
+      "layer": "errand",
+      "text": "comparing several hotel listings"
+    },
+    {
+      "id": 99,
+      "category": "errand",
+      "layer": "errand",
+      "text": "comparing two flight options"
+    },
+    {
+      "id": 100,
+      "category": "errand",
+      "layer": "errand",
+      "text": "drafting a cover letter"
+    },
+    {
+      "id": 101,
+      "category": "errand",
+      "layer": "errand",
+      "text": "drafting a press release"
+    },
+    {
+      "id": 102,
+      "category": "errand",
+      "layer": "errand",
+      "text": "drafting a project proposal"
+    },
+    {
+      "id": 103,
+      "category": "errand",
+      "layer": "errand",
+      "text": "drafting a resignation letter"
+    },
+    {
+      "id": 104,
+      "category": "errand",
+      "layer": "errand",
+      "text": "looking up a hotel booking"
+    },
+    {
+      "id": 105,
+      "category": "errand",
+      "layer": "errand",
+      "text": "looking up a prior conversation"
+    },
+    {
+      "id": 106,
+      "category": "errand",
+      "layer": "errand",
+      "text": "looking up a saved password"
+    },
+    {
+      "id": 107,
+      "category": "errand",
+      "layer": "errand",
+      "text": "looking up a warranty"
+    },
+    {
+      "id": 108,
+      "category": "errand",
+      "layer": "errand",
+      "text": "looking up an old invoice"
+    },
+    {
+      "id": 109,
+      "category": "errand",
+      "layer": "errand",
+      "text": "negotiating a lease renewal"
+    },
+    {
+      "id": 110,
+      "category": "errand",
+      "layer": "errand",
+      "text": "negotiating a salary offer"
+    },
+    {
+      "id": 111,
+      "category": "errand",
+      "layer": "errand",
+      "text": "negotiating a vendor contract"
+    },
+    {
+      "id": 112,
+      "category": "errand",
+      "layer": "errand",
+      "text": "ordering a gift"
+    },
+    {
+      "id": 113,
+      "category": "errand",
+      "layer": "errand",
+      "text": "ordering a new charger"
+    },
+    {
+      "id": 114,
+      "category": "errand",
+      "layer": "errand",
+      "text": "ordering a replacement part"
+    },
+    {
+      "id": 115,
+      "category": "errand",
+      "layer": "errand",
+      "text": "ordering groceries"
+    },
+    {
+      "id": 116,
+      "category": "errand",
+      "layer": "errand",
+      "text": "ordering office supplies"
+    },
+    {
+      "id": 117,
+      "category": "errand",
+      "layer": "errand",
+      "text": "organizing a file archive"
+    },
+    {
+      "id": 118,
+      "category": "errand",
+      "layer": "errand",
+      "text": "organizing a music playlist"
+    },
+    {
+      "id": 119,
+      "category": "errand",
+      "layer": "errand",
+      "text": "organizing a photo library"
+    },
+    {
+      "id": 120,
+      "category": "errand",
+      "layer": "errand",
+      "text": "organizing a reading list"
+    },
+    {
+      "id": 121,
+      "category": "errand",
+      "layer": "errand",
+      "text": "organizing a recipe collection"
+    },
+    {
+      "id": 122,
+      "category": "errand",
+      "layer": "errand",
+      "text": "paying a credit card balance"
+    },
+    {
+      "id": 123,
+      "category": "errand",
+      "layer": "errand",
+      "text": "paying a subscription renewal"
+    },
+    {
+      "id": 124,
+      "category": "errand",
+      "layer": "errand",
+      "text": "paying a utility bill"
+    },
+    {
+      "id": 125,
+      "category": "errand",
+      "layer": "errand",
+      "text": "paying an invoice"
+    },
+    {
+      "id": 126,
+      "category": "errand",
+      "layer": "errand",
+      "text": "paying rent"
+    },
+    {
+      "id": 127,
+      "category": "errand",
+      "layer": "errand",
+      "text": "planning a product launch"
+    },
+    {
+      "id": 128,
+      "category": "errand",
+      "layer": "errand",
+      "text": "planning a weekend getaway"
+    },
+    {
+      "id": 129,
+      "category": "errand",
+      "layer": "errand",
+      "text": "renewing a driver's license"
+    },
+    {
+      "id": 130,
+      "category": "errand",
+      "layer": "errand",
+      "text": "renewing a passport"
+    },
+    {
+      "id": 131,
+      "category": "errand",
+      "layer": "errand",
+      "text": "researching a legal term"
+    },
+    {
+      "id": 132,
+      "category": "errand",
+      "layer": "errand",
+      "text": "researching a medical symptom"
+    },
+    {
+      "id": 133,
+      "category": "errand",
+      "layer": "errand",
+      "text": "researching a new laptop"
+    },
+    {
+      "id": 134,
+      "category": "errand",
+      "layer": "errand",
+      "text": "researching a tax question"
+    },
+    {
+      "id": 135,
+      "category": "errand",
+      "layer": "errand",
+      "text": "researching a vacation destination"
+    },
+    {
+      "id": 136,
+      "category": "errand",
+      "layer": "errand",
+      "text": "scheduling a car service"
+    },
+    {
+      "id": 137,
+      "category": "errand",
+      "layer": "errand",
+      "text": "scheduling a haircut"
+    },
+    {
+      "id": 138,
+      "category": "errand",
+      "layer": "errand",
+      "text": "scheduling a video call"
+    },
+    {
+      "id": 139,
+      "category": "errand",
+      "layer": "errand",
+      "text": "tracking a flight status"
+    },
+    {
+      "id": 140,
+      "category": "errand",
+      "layer": "errand",
+      "text": "tracking a refund"
+    },
+    {
+      "id": 141,
+      "category": "errand",
+      "layer": "errand",
+      "text": "tracking a reimbursement"
+    },
+    {
+      "id": 142,
+      "category": "coding",
+      "layer": "step",
+      "text": "Bash cargo",
+      "kind": "shell:cargo"
+    },
+    {
+      "id": 143,
+      "category": "coding",
+      "layer": "step",
+      "text": "Bash curl",
+      "kind": "shell:curl"
+    },
+    {
+      "id": 144,
+      "category": "coding",
+      "layer": "step",
+      "text": "Bash docker",
+      "kind": "shell:docker"
+    },
+    {
+      "id": 145,
+      "category": "coding",
+      "layer": "step",
+      "text": "Bash git",
+      "kind": "shell:git"
+    },
+    {
+      "id": 146,
+      "category": "coding",
+      "layer": "step",
+      "text": "Bash make",
+      "kind": "shell:make"
+    },
+    {
+      "id": 147,
+      "category": "coding",
+      "layer": "step",
+      "text": "Bash node",
+      "kind": "shell:node"
+    },
+    {
+      "id": 148,
+      "category": "coding",
+      "layer": "step",
+      "text": "Bash npm",
+      "kind": "shell:npm"
+    },
+    {
+      "id": 149,
+      "category": "coding",
+      "layer": "step",
+      "text": "Bash pytest",
+      "kind": "shell:pytest"
+    },
+    {
+      "id": 150,
+      "category": "coding",
+      "layer": "step",
+      "text": "Bash python3",
+      "kind": "shell:python3"
+    },
+    {
+      "id": 151,
+      "category": "coding",
+      "layer": "step",
+      "text": "Bash rm",
+      "kind": "shell:rm"
+    },
+    {
+      "id": 152,
+      "category": "coding",
+      "layer": "step",
+      "text": "Bash ruff",
+      "kind": "shell:ruff"
+    },
+    {
+      "id": 153,
+      "category": "coding",
+      "layer": "step",
+      "text": "Bash uv",
+      "kind": "shell:uv"
+    },
+    {
+      "id": 154,
+      "category": "coding",
+      "layer": "step",
+      "text": "create_issue step",
+      "kind": "think"
+    },
+    {
+      "id": 155,
+      "category": "coding",
+      "layer": "step",
+      "text": "drive_search step",
+      "kind": "think"
+    },
+    {
+      "id": 156,
+      "category": "coding",
+      "layer": "step",
+      "text": "Edit go",
+      "kind": "edit"
+    },
+    {
+      "id": 157,
+      "category": "coding",
+      "layer": "step",
+      "text": "Edit json",
+      "kind": "edit"
+    },
+    {
+      "id": 158,
+      "category": "coding",
+      "layer": "step",
+      "text": "Edit md",
+      "kind": "edit"
+    },
+    {
+      "id": 159,
+      "category": "coding",
+      "layer": "step",
+      "text": "Edit no-extension",
+      "kind": "edit"
+    },
+    {
+      "id": 160,
+      "category": "coding",
+      "layer": "step",
+      "text": "Edit py",
+      "kind": "edit"
+    },
+    {
+      "id": 161,
+      "category": "coding",
+      "layer": "step",
+      "text": "Edit rs",
+      "kind": "edit"
+    },
+    {
+      "id": 162,
+      "category": "coding",
+      "layer": "step",
+      "text": "Edit secret-file",
+      "kind": "edit"
+    },
+    {
+      "id": 163,
+      "category": "coding",
+      "layer": "step",
+      "text": "Edit sh",
+      "kind": "edit"
+    },
+    {
+      "id": 164,
+      "category": "coding",
+      "layer": "step",
+      "text": "Edit ts",
+      "kind": "edit"
+    },
+    {
+      "id": 165,
+      "category": "coding",
+      "layer": "step",
+      "text": "Edit yaml",
+      "kind": "edit"
+    },
+    {
+      "id": 166,
+      "category": "coding",
+      "layer": "step",
+      "text": "get_issue step",
+      "kind": "think"
+    },
+    {
+      "id": 167,
+      "category": "coding",
+      "layer": "step",
+      "text": "get_weather step",
+      "kind": "think"
+    },
+    {
+      "id": 168,
+      "category": "coding",
+      "layer": "step",
+      "text": "Glob path-pattern",
+      "kind": "search"
+    },
+    {
+      "id": 169,
+      "category": "coding",
+      "layer": "step",
+      "text": "Grep content",
+      "kind": "search"
+    },
+    {
+      "id": 170,
+      "category": "coding",
+      "layer": "step",
+      "text": "list_comments step",
+      "kind": "think"
+    },
+    {
+      "id": 171,
+      "category": "coding",
+      "layer": "step",
+      "text": "list_events step",
+      "kind": "think"
+    },
+    {
+      "id": 172,
+      "category": "coding",
+      "layer": "step",
+      "text": "list_pulls step",
+      "kind": "think"
+    },
+    {
+      "id": 173,
+      "category": "coding",
+      "layer": "step",
+      "text": "Read go",
+      "kind": "read"
+    },
+    {
+      "id": 174,
+      "category": "coding",
+      "layer": "step",
+      "text": "Read json",
+      "kind": "read"
+    },
+    {
+      "id": 175,
+      "category": "coding",
+      "layer": "step",
+      "text": "Read md",
+      "kind": "read"
+    },
+    {
+      "id": 176,
+      "category": "coding",
+      "layer": "step",
+      "text": "Read no-extension",
+      "kind": "read"
+    },
+    {
+      "id": 177,
+      "category": "coding",
+      "layer": "step",
+      "text": "Read py",
+      "kind": "read"
+    },
+    {
+      "id": 178,
+      "category": "coding",
+      "layer": "step",
+      "text": "Read rs",
+      "kind": "read"
+    },
+    {
+      "id": 179,
+      "category": "coding",
+      "layer": "step",
+      "text": "Read secret-file",
+      "kind": "read"
+    },
+    {
+      "id": 180,
+      "category": "coding",
+      "layer": "step",
+      "text": "Read sh",
+      "kind": "read"
+    },
+    {
+      "id": 181,
+      "category": "coding",
+      "layer": "step",
+      "text": "Read ts",
+      "kind": "read"
+    },
+    {
+      "id": 182,
+      "category": "coding",
+      "layer": "step",
+      "text": "read_query step",
+      "kind": "think"
+    },
+    {
+      "id": 183,
+      "category": "coding",
+      "layer": "step",
+      "text": "search_emails step",
+      "kind": "think"
+    },
+    {
+      "id": 184,
+      "category": "coding",
+      "layer": "step",
+      "text": "search_repos step",
+      "kind": "think"
+    },
+    {
+      "id": 185,
+      "category": "coding",
+      "layer": "step",
+      "text": "send_email step",
+      "kind": "think"
+    },
+    {
+      "id": 186,
+      "category": "coding",
+      "layer": "step",
+      "text": "stagehand_navigate step",
+      "kind": "think"
+    },
+    {
+      "id": 187,
+      "category": "coding",
+      "layer": "step",
+      "text": "sw_list_expenses step",
+      "kind": "think"
+    },
+    {
+      "id": 188,
+      "category": "coding",
+      "layer": "step",
+      "text": "update_issue step",
+      "kind": "think"
+    },
+    {
+      "id": 189,
+      "category": "coding",
+      "layer": "step",
+      "text": "WebFetch step",
+      "kind": "web"
+    },
+    {
+      "id": 190,
+      "category": "coding",
+      "layer": "step",
+      "text": "WebSearch step",
+      "kind": "web"
+    },
+    {
+      "id": 191,
+      "category": "coding",
+      "layer": "step",
+      "text": "Write go",
+      "kind": "write"
+    },
+    {
+      "id": 192,
+      "category": "coding",
+      "layer": "step",
+      "text": "Write json",
+      "kind": "write"
+    },
+    {
+      "id": 193,
+      "category": "coding",
+      "layer": "step",
+      "text": "Write md",
+      "kind": "write"
+    },
+    {
+      "id": 194,
+      "category": "coding",
+      "layer": "step",
+      "text": "Write no-extension",
+      "kind": "write"
+    },
+    {
+      "id": 195,
+      "category": "coding",
+      "layer": "step",
+      "text": "Write py",
+      "kind": "write"
+    },
+    {
+      "id": 196,
+      "category": "coding",
+      "layer": "step",
+      "text": "Write rs",
+      "kind": "write"
+    },
+    {
+      "id": 197,
+      "category": "coding",
+      "layer": "step",
+      "text": "Write secret-file",
+      "kind": "write"
+    },
+    {
+      "id": 198,
+      "category": "coding",
+      "layer": "step",
+      "text": "Write sh",
+      "kind": "write"
+    },
+    {
+      "id": 199,
+      "category": "coding",
+      "layer": "step",
+      "text": "Write ts",
+      "kind": "write"
+    },
+    {
+      "id": 200,
+      "category": "coding",
+      "layer": "step",
+      "text": "Write yaml",
+      "kind": "write"
+    }
+  ]
+}

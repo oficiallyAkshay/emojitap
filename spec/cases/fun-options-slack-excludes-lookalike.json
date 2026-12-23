@@ -1,0 +1,23 @@
+{
+  "name": "fun-options-slack-excludes-lookalike",
+  "fn": "funOptions",
+  "args": {
+    "surface": "slack",
+    "vocab": [
+      "tada",
+      "rocket",
+      "pencil2",
+      "computer",
+      "package",
+      "thinking_face",
+      "+1",
+      "runner",
+      "inbox_tray"
+    ],
+    "opts": {
+      "exclude": ["+1"]
+    }
+  },
+  "decider": null,
+  "expect": ["tada", "rocket", "pencil2", "computer", "package", "thinking_face"]
+}

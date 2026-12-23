@@ -1,0 +1,14 @@
+{
+  "name": "status-imessage-one-slot-replace-existing",
+  "fn": "statusOps",
+  "args": {
+    "state": "running",
+    "current": ["question"],
+    "surface": "imessage"
+  },
+  "decider": null,
+  "expect": {
+    "add": ["like"],
+    "remove": ["question"]
+  }
+}
