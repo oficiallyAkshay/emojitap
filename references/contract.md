@@ -24,7 +24,7 @@ shared files change only together with the owner of the file.
 ## 2. Runtime rules
 
 - Zero runtime dependencies in both languages. TypeScript uses only `fetch` and Node built-ins; Python uses only
-  the standard library. Dev dependencies are allowed (typescript, @biomejs/biome, c8).
+  the standard library. Dev dependencies are allowed (typescript, @biomejs/biome).
 - Node 22+, ESM. Tests run with `node --test` against `dist/` or `--experimental-strip-types` sources.
 - No model call, network call or clock read inside `src/core.ts`.
 
