@@ -117,6 +117,6 @@ export function kindLabel(step) {
     const label = KIND_LABELS[step.kind];
     // stepKind() only ever returns a KIND_LABELS key or a "shell:" kind, both handled
     // above — this guards against the two tables drifting apart, not a real input.
-    /* c8 ignore next */
+    /* node:coverage ignore next */
     return label ?? "working";
 }
