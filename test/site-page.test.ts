@@ -70,3 +70,15 @@ test("each element site.js names with aria-label also gets a role", () => {
       `${v} has aria-label but no role`,
     );
 });
+
+test("the page names a share image, a canonical link, robots and a sitemap", () => {
+  assert.match(html, /<link rel="canonical" href="https:\/\/[^"]+\/">/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\/share\.png">/);
+  assert.match(html, /<meta name="twitter:image" content="https:\/\/[^"]+\/share\.png">/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+  const png = readFileSync("site/share.png");
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+  assert.match(readFileSync("site/robots.txt", "utf8"), /^Sitemap: https:\/\/.+\/sitemap\.xml$/m);
+  assert.match(readFileSync("site/sitemap.xml", "utf8"), /<loc>https:\/\/[^<]+\/<\/loc>/);
+});
