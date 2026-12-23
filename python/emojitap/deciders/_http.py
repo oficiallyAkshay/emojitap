@@ -19,6 +19,16 @@ from dataclasses import dataclass
 from typing import Any
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Never follow a redirect, so the Authorization header cannot reach another host."""
+
+    def redirect_request(self, *_args: Any, **_kwargs: Any) -> None:
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
 @dataclass(frozen=True)
 class HttpResult:
     status: int
@@ -52,7 +62,7 @@ def post_json_with_deadline(
 
     def run() -> None:
         try:
-            with urllib.request.urlopen(request, timeout=deadline_s) as response:
+            with _OPENER.open(request, timeout=deadline_s) as response:
                 outcome["result"] = HttpResult(status=response.status, body=response.read())
         except urllib.error.HTTPError as err:
             outcome["result"] = HttpResult(status=err.code, body=err.read())
