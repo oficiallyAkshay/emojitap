@@ -8,7 +8,7 @@ description: Install and wire up emojitap, which turns an agent's own hook event
 emojitap turns a hook event (tool call, prompt, stop, ...) into an emoji: a terminal
 title, a reply prefix, a status line, or a chat reaction, depending on the host. It is
 zero-dependency and reads no file content, tool arguments, or MCP server names — only a
-tool's own name and one redacted detail (contract.md section 2).
+tool's own name and one redacted detail (`src/hook/redact.ts`).
 
 ## Claude Code
 
