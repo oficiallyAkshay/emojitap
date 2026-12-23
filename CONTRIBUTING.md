@@ -54,7 +54,7 @@ uv run pre-commit run --all-files   # ruff, actionlint, zizmor: the same hooks C
   (pytest and the Python conformance run, across Python 3.11/3.12/3.14 on `main`), a `node` job
   (lint, `check-dist`, coverage, the TypeScript conformance run, across Node 22/24 on `main`),
   and a gating `ci` job the branch ruleset requires.
-- `clonometer.yml`: an hourly scheduled job that records this repository's clone count to the
+- `clonometer.yml`: a scheduled job (every 6 hours) that records this repository's clone count to the
   `badges` branch, which the README's clone badge reads. Needs a `TRAFFIC_TOKEN` repository
   secret, a fine-grained token scoped to this repository, with Contents write and
   Administration read.

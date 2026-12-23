@@ -1,13 +1,13 @@
 # emojitap contract
 
 Every builder reads this first. It names the shared shapes and who owns which path. A path has one owner;
-shared files belong to the orchestrator and change only through the orchestrator.
+shared files change only together with the owner of the file.
 
 ## 1. Ownership map
 
 | Path | Owner | What it holds |
 | --- | --- | --- |
-| `references/contract.md`, `package.json`, `tsconfig.json`, `biome.json`, `pyproject.toml`, `.github/**`, `.pre-commit-config.yaml`, `.ossemble/**`, `.open-sourcerer/**`, `counter.config.json`, `readmerlin.json` | orchestrator | shared config |
+| `references/contract.md`, `package.json`, `tsconfig.json`, `biome.json`, `pyproject.toml`, `.github/**`, `.pre-commit-config.yaml`, `counter.config.json`, `readmerlin.json` | **shared** | shared config |
 | `data/**`, `scripts/gen-vocab.mjs` | **vocab** | generated emoji sets, status tables, look-alikes, blocklist |
 | `src/core.ts`, `src/types.ts`, `src/index.ts` | **core** | pure diff, modes, set check |
 | `src/deciders/**` | **deciders** | keywords, decider, openai-style |
@@ -17,7 +17,7 @@ shared files belong to the orchestrator and change only through the orchestrator
 | `spec/**` | **spec** | shared conformance fixtures (JSON) and the runners for both languages |
 | `eval/**` | **eval** | eval set, runner, judge, committed results |
 | `test/**`, `tests/**` | the owner of the module under test (`test/<module>.test.ts`, `tests/test_<module>.py`) | Node and Python tests |
-| `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `NOTICE`, `docs/**`, `assets/**`, `site/**` | docs (step 9) | docs, logo and project site |
+| `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `NOTICE`, `docs/**`, `assets/**`, `site/**` | **docs** | docs, logo and project site |
 
 `dist/**` (and its copy in `plugins/emojitap/`) is built by `npm run build` and committed; CI fails if it differs from a fresh build.
 
