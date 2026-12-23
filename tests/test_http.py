@@ -32,7 +32,7 @@ def test_a_hanging_call_times_out_without_waiting_for_it_to_finish(
         time.sleep(hang_s)
         raise AssertionError("should have timed out before this returned")
 
-    monkeypatch.setattr(_http.urllib.request, "urlopen", hangs)
+    monkeypatch.setattr(_http._OPENER, "open", hangs)
 
     started = time.monotonic()
     result = _http.post_json_with_deadline("https://example.test", {"q": 1}, {}, 0.01)
@@ -59,7 +59,7 @@ def test_a_successful_response_is_returned_with_its_status_and_body(
         def __exit__(self, *_exc: object) -> None:
             return None
 
-    monkeypatch.setattr(_http.urllib.request, "urlopen", lambda *_a, **_kw: FakeResponse())
+    monkeypatch.setattr(_http._OPENER, "open", lambda *_a, **_kw: FakeResponse())
 
     result = _http.post_json_with_deadline("https://example.test", {"q": 1}, {}, 1)
     assert result == _http.HttpResult(status=200, body=b'{"ok":true}')
@@ -72,7 +72,7 @@ def test_a_non_2xx_status_is_returned_as_a_result_not_an_error(
         body = io.BytesIO(b'{"error":"out of credit"}')
         raise urllib.error.HTTPError("https://example.test", 402, "Payment Required", None, body)
 
-    monkeypatch.setattr(_http.urllib.request, "urlopen", raises_http_error)
+    monkeypatch.setattr(_http._OPENER, "open", raises_http_error)
 
     result = _http.post_json_with_deadline("https://example.test", {}, {}, 1)
     assert result == _http.HttpResult(status=402, body=b'{"error":"out of credit"}')
@@ -85,7 +85,7 @@ def test_fifty_timeouts_leave_no_thread_growth_once_the_daemons_end(
         time.sleep(0.05)
         raise TimeoutError("simulated hang")
 
-    monkeypatch.setattr(_http.urllib.request, "urlopen", hangs)
+    monkeypatch.setattr(_http._OPENER, "open", hangs)
 
     baseline = threading.active_count()
     for _ in range(50):
@@ -93,3 +93,51 @@ def test_fifty_timeouts_leave_no_thread_growth_once_the_daemons_end(
         assert result == _http.HttpTimeout()
 
     assert _wait_for_thread_count(baseline) == baseline
+
+
+def test_a_redirect_is_not_followed_and_the_key_is_not_resent() -> None:
+    import http.server
+
+    seen: list[tuple[str, str | None]] = []
+
+    class Target(http.server.BaseHTTPRequestHandler):
+        def do_POST(self) -> None:
+            seen.append(("target", self.headers.get("Authorization")))
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"{}")
+
+        def log_message(self, *_a: object) -> None:
+            pass
+
+    target = http.server.HTTPServer(("127.0.0.1", 0), Target)
+    target_url = f"http://127.0.0.1:{target.server_port}/x"
+
+    class Redirector(http.server.BaseHTTPRequestHandler):
+        def do_POST(self) -> None:
+            seen.append(("first", self.headers.get("Authorization")))
+            self.send_response(302)
+            self.send_header("Location", target_url)
+            self.end_headers()
+
+        def log_message(self, *_a: object) -> None:
+            pass
+
+    first = http.server.HTTPServer(("127.0.0.1", 0), Redirector)
+    servers = [target, first]
+    for server in servers:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        result = _http.post_json_with_deadline(
+            f"http://127.0.0.1:{first.server_port}/",
+            {"q": 1},
+            {"Authorization": "Bearer test-value"},
+            5,
+        )
+    finally:
+        for server in servers:
+            server.shutdown()
+            server.server_close()
+
+    assert result == _http.HttpResult(status=302, body=b"")
+    assert [name for name, _ in seen] == ["first"]
