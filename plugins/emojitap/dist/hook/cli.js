@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { isOtherAgent, runAgentHook, runAgentStatusline } from "./agents.js";
 import { VERSION } from "../index.js";
+import { isOtherAgent, runAgentHook, runAgentStatusline } from "./agents.js";
 import { loadGlyphs } from "./data.js";
 import { selectDecider } from "./decider-select.js";
 import { eventState, isAgent } from "./events.js";
