@@ -22,9 +22,9 @@ test("redactShellCommand returns the program basename for a plain command", () =
 });
 
 test("redactShellCommand strips a VAR=value prefix without leaking it", () => {
-  const detail = redactShellCommand("API_KEY=sk-super-secret npm test");
+  const detail = redactShellCommand("API_KEY=example-value npm test");
   assert.equal(detail, "npm");
-  assert.doesNotMatch(detail, /secret/);
+  assert.doesNotMatch(detail, /example-value/);
 });
 
 test("redactShellCommand strips env/sudo/time/nohup wrappers", () => {
@@ -44,9 +44,9 @@ test("redactShellCommand falls back to 'command' for a token-shaped word that is
 
 test("redactShellCommand never sends a token-shaped or private-looking first word", () => {
   // Privacy audit m4: the first word went out whenever it fit [A-Za-z0-9._+-]{1,32}.
-  assert.equal(redactShellCommand("ghp_AbCdEf0123456789xyz --help"), "command");
-  assert.equal(redactShellCommand("AKIAIOSFODNN7EXAMPLE"), "command");
-  assert.equal(redactShellCommand("sk-live-4f9a2b"), "command");
+  assert.equal(redactShellCommand("Tool_Value_0123 --help"), "command");
+  assert.equal(redactShellCommand("UPPER_EXAMPLE_VALUE"), "command");
+  assert.equal(redactShellCommand("example-live-4f9a2b"), "command");
   assert.equal(redactShellCommand("acme-payroll-export --month 9"), "command");
   assert.equal(redactShellCommand("./scripts/deploy.sh --prod"), "command");
 });
@@ -62,7 +62,7 @@ test("redactShellCommand falls back to 'command' when nothing is left after stri
 });
 
 test("redactFileExtension returns the lowercased extension, never the path", () => {
-  const detail = redactFileExtension("/Users/me/project/src/App.TSX");
+  const detail = redactFileExtension("<path>/project/src/App.TSX");
   assert.equal(detail, "tsx");
   assert.doesNotMatch(detail, /Users|project|App/);
 });
@@ -87,14 +87,14 @@ test("redactFileExtension checks every dot-segment, not just the last", () => {
 
 test("redactFileExtension never sends a name's text as its extension", () => {
   // Privacy audit M1: everything after the last dot went out, whatever it held.
-  assert.equal(redactFileExtension("/home/u/notes/Board.Acme acquisition Q4 layoffs"), "no-extension");
-  assert.equal(redactFileExtension("/x/backup.tar.my-github-token-ghp_abcdef123456"), "no-extension");
+  assert.equal(redactFileExtension("<path>/Board.Example plan notes"), "no-extension");
+  assert.equal(redactFileExtension("/x/backup.tar.my-example-token-abcdef123456"), "no-extension");
   assert.equal(redactFileExtension("/x/report.verylongextension"), "no-extension");
 });
 
 test("redactFileExtension splits Windows paths on backslashes too", () => {
-  assert.equal(redactFileExtension("C:\\Users\\alice.smith\\Documents\\merger plan"), "no-extension");
-  assert.equal(redactFileExtension("C:\\Users\\alice.smith\\src\\main.RS"), "rs");
+  assert.equal(redactFileExtension("C:\\Users\\<user>\\Documents\\merger plan"), "no-extension");
+  assert.equal(redactFileExtension("C:\\Users\\<user>\\src\\main.RS"), "rs");
 });
 
 test("redactFileExtension treats conventional credential filenames as secret-file", () => {
@@ -125,10 +125,10 @@ test("redactStep classifies Edit/Read/Write by file extension, kind from the too
 });
 
 test("redactStep classifies Grep/Glob as a search kind without the pattern", () => {
-  const grep = redactStep("Grep", { pattern: "sk-[a-z0-9]{32}" });
+  const grep = redactStep("Grep", { pattern: "example-[a-z0-9]{32}" });
   assert.equal(grep.detail, "content");
   assert.equal(grep.kind, "search");
-  assert.doesNotMatch(JSON.stringify(grep), /sk-/);
+  assert.doesNotMatch(JSON.stringify(grep), /example-/);
 
   const glob = redactStep("Glob", { glob: "**/*.secret" });
   assert.equal(glob.detail, "path-pattern");
