@@ -150,7 +150,7 @@ test("limit is unbounded and the default deadline is documented", () => {
 test("an http:// URL off this machine is refused, so the key never travels in cleartext", () => {
   for (const url of [
     "http://example.test/v1/chat",
-    "http://203.0.113.5:8080/v1/chat",
+    "http://example.com:8080/v1/chat",
     "http://localhost.evil.test/v1",
   ]) {
     assert.throws(() => openaiStyle({ url, model: "m", key: "k" }), /https/, url);

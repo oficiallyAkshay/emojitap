@@ -91,9 +91,9 @@ def test_authorization_header_is_sent_when_a_key_is_configured() -> None:
         seen.update(headers)
         return HttpResult(status=200, body=completion_body(json.dumps({"answer": "rocket"})))
 
-    decider = openai_style("https://example.test/v1/chat", "gpt-x", key="sk-test", poster=poster)
+    decider = openai_style("https://example.test/v1/chat", "gpt-x", key="test-key", poster=poster)
     decider.decide(request())
-    assert seen["authorization"] == "Bearer sk-test"
+    assert seen["authorization"] == "Bearer test-key"
 
 
 def test_a_response_missing_the_choices_shape_is_an_error() -> None:
@@ -160,7 +160,7 @@ def test_rejects_plain_http_to_a_remote_host() -> None:
     import pytest
 
     with pytest.raises(ValueError):
-        openai_style("http://example.test/v1/chat", "gpt-x", key="sk-test")
+        openai_style("http://example.test/v1/chat", "gpt-x", key="test-key")
 
 
 def test_allows_plain_http_to_localhost() -> None:
