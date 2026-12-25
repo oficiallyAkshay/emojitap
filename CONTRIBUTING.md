@@ -58,6 +58,8 @@ uv run pre-commit run --all-files   # ruff, actionlint, zizmor: the same hooks C
   `badges` branch, which the README's clone badge reads. Needs a `TRAFFIC_TOKEN` repository
   secret, a fine-grained token scoped to this repository, with Contents write and
   Administration read.
+- `repo-health.yml`: a weekly (Monday) OpenSSF Scorecard audit of this repository, also runnable by hand
+  from the Actions tab. The JSON report is kept for 90 days as the `scorecard` run artifact.
 
 ## Badge recipes
 
