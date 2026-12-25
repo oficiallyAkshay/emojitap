@@ -98,6 +98,8 @@ jobs:
           tar -xzOf "$f" package/package.json > "$RUNNER_TEMP/package.json"
           echo "name=$(node -p 'require(process.argv[1]).name' "$RUNNER_TEMP/package.json")" >> "$GITHUB_OUTPUT"
           echo "version=$(node -p 'require(process.argv[1]).version' "$RUNNER_TEMP/package.json")" >> "$GITHUB_OUTPUT"
+      - name: Smoke test a clean install of the tarball
+        run: node scripts/smoke-install.mjs dist/*.tgz
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tarball
@@ -136,6 +138,9 @@ jobs:
     permissions:
       contents: read
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -163,3 +168,7 @@ jobs:
           done
           if [ "$latest" != "$PKG_VERSION" ]; then echo "failed: latest is ${latest:-not set}, not $PKG_VERSION"; exit 1; fi
           echo "verified: $PKG_NAME@$PKG_VERSION is latest and its integrity equals the built tarball"
+      - name: Smoke test a clean install from the registry
+        env:
+          SPEC: ${{ needs.publish.outputs.name }}@${{ needs.publish.outputs.version }}
+        run: node scripts/smoke-install.mjs "$SPEC"
