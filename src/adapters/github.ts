@@ -2,8 +2,7 @@
 import type { Adapter, Fetch } from "./types.ts";
 
 export type GithubTarget =
-  | { owner: string; repo: string; issue: number }
-  | { owner: string; repo: string; comment: number };
+  { owner: string; repo: string; issue: number } | { owner: string; repo: string; comment: number };
 
 export interface GithubOptions {
   token: string;
