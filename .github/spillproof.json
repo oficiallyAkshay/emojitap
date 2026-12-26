@@ -1,0 +1,10 @@
+{
+  "pathAllow": [
+    { "glob": "site/fonts/*.woff2", "rules": ["disallowed-file", "binary-file"], "reason": "open licence web fonts that the public page serves" },
+    { "glob": ".claude-plugin/marketplace.json", "rules": ["disallowed-dir"], "reason": "plugin marketplace listing of this project" },
+    { "glob": "mods/emojitap/.claude-plugin/plugin.json", "rules": ["disallowed-dir"], "reason": "plugin manifest of the mod of this project" },
+    { "glob": "plugins/emojitap/.claude-plugin/plugin.json", "rules": ["disallowed-dir"], "reason": "plugin manifest of the plugin of this project" },
+    { "glob": ".pre-commit-config.yaml", "rules": ["disallowed-file"], "reason": "public pre-commit hook list" },
+    { "glob": "site/sitemap.xml", "rules": ["disallowed-file"], "reason": "public sitemap of the project page" }
+  ]
+}
