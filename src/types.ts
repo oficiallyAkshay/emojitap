@@ -3,14 +3,7 @@
 export type Mode = "status" | "fun";
 
 export type State =
-  | "queued"
-  | "running"
-  | "waiting_on_you"
-  | "waiting_on_others"
-  | "blocked"
-  | "stopped"
-  | "failed"
-  | "done";
+  "queued" | "running" | "waiting_on_you" | "waiting_on_others" | "blocked" | "stopped" | "failed" | "done";
 
 export interface TapEvent {
   /** status mode input */
