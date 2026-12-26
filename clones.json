@@ -1,0 +1,18 @@
+{
+  "badge": "656 (7d) \u2022 656 (all-time)",
+  "last7": 656,
+  "last7_short": "656",
+  "metric": "clones",
+  "repo": "oficiallyAkshay/emojitap",
+  "schema": 1,
+  "since": "2026-12-10",
+  "total": 656,
+  "total_short": "656",
+  "updated": "2026-12-26",
+  "window": {
+    "count": 656,
+    "days": 14,
+    "uniques": 220
+  },
+  "window_short": "656"
+}
