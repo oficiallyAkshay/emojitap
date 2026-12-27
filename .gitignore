@@ -16,3 +16,6 @@ coverage.xml
 !.ossemble/state.json
 node_modules/
 coverage/
+
+# uv writes this on `uv sync`; the project has no dependencies to pin at runtime
+uv.lock
