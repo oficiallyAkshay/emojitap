@@ -56,7 +56,7 @@ uv run pre-commit run --all-files   # ruff, actionlint, zizmor: the same hooks C
   and a gating `ci` job the branch ruleset requires.
 - `repo-checks.yml`: one `repo-checks` job on every pull request, one step per tool: `zizmor`,
   `actionlint`, `spillproof`, `lychee` (own links, offline), `lychee-outside` (warns), `jscpd`
-  (warns), `knip`, `publint`, and `osv-scanner` (blocks only a hole the pull request adds).
+  (warns), `agnix` (warns; checks the agent instruction files), `knip`, `publint`, and `osv-scanner` (blocks only a hole the pull request adds).
   Run `npm run knip`, `npm run publint` and `npm run dupes` locally.
 - `clonometer.yml`: a scheduled job (every 6 hours) that records this repository's clone count to the
   `badges` branch, which the README's clone badge reads. Needs a `TRAFFIC_TOKEN` repository
