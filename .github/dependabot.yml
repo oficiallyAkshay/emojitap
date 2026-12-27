@@ -43,3 +43,14 @@ updates:
     groups:
       dev:
         patterns: ["*"]
+
+  # The hook versions in .pre-commit-config.yaml (actionlint, zizmor, gitleaks).
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      hooks:
+        patterns: ["*"]
