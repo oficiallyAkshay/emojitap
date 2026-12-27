@@ -1,6 +1,6 @@
 import type { State } from "../types.ts";
 
-export const AGENTS = ["claude", "grok", "copilot", "cursor", "amp", "opencode"] as const;
+const AGENTS = ["claude", "grok", "copilot", "cursor", "amp", "opencode"] as const;
 export type Agent = (typeof AGENTS)[number];
 
 // Each table maps the event name an agent's adapter reads (agents.ts) to a state. A

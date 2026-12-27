@@ -21,7 +21,7 @@ export const TERMINAL_SURFACE = {
     fun: true,
     slots: 2,
 };
-export const STATUS_LABELS = {
+const STATUS_LABELS = {
     queued: "queued",
     running: "working",
     waiting_on_you: "needs you",
