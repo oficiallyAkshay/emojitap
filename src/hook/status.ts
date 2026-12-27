@@ -24,7 +24,7 @@ export const TERMINAL_SURFACE: Surface = {
   slots: 2,
 };
 
-export const STATUS_LABELS: Record<State, string> = {
+const STATUS_LABELS: Record<State, string> = {
   queued: "queued",
   running: "working",
   waiting_on_you: "needs you",

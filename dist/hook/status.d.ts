@@ -1,6 +1,5 @@
 import type { State, Surface } from "../types.ts";
 export declare const TERMINAL_SURFACE: Surface;
-export declare const STATUS_LABELS: Record<State, string>;
 export interface StatusDisplay {
     name: string;
     glyph: string;

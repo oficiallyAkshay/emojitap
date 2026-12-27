@@ -7,7 +7,7 @@ export interface SlackOptions {
     token: string;
     fetch?: Fetch;
 }
-export interface SlackApplyOptions {
+interface SlackApplyOptions {
     sendTimeoutMs?: number;
 }
 export interface SlackAdapter extends Adapter<SlackTarget> {
@@ -15,3 +15,4 @@ export interface SlackAdapter extends Adapter<SlackTarget> {
     read(target: SlackTarget): Promise<string[]>;
 }
 export declare function slack({ token, fetch: fetchFn }: SlackOptions): SlackAdapter;
+export {};

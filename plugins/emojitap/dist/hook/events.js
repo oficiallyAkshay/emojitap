@@ -1,4 +1,4 @@
-export const AGENTS = ["claude", "grok", "copilot", "cursor", "amp", "opencode"];
+const AGENTS = ["claude", "grok", "copilot", "cursor", "amp", "opencode"];
 // Each table maps the event name an agent's adapter reads (agents.ts) to a state. A
 // session-end event clears the session file instead (SESSION_END in agents.ts), and
 // Claude Code's SessionEnd and MessageDisplay are handled directly in cli.ts, so none

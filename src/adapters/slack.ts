@@ -11,7 +11,7 @@ export interface SlackOptions {
   fetch?: Fetch;
 }
 
-export interface SlackApplyOptions {
+interface SlackApplyOptions {
   // Upper bound on how long apply() will wait out 429 Retry-After headers before
   // giving up and throwing. Unbounded by default: a caller that wants to fail
   // fast on rate limits says so explicitly rather than this module guessing a cutoff.
