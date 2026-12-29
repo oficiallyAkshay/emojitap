@@ -68,7 +68,6 @@ export function redactDetail(input: Record<string, unknown>): string {
   if (typeof input.path === "string") return redactFileExtension(input.path);
   return "step";
 }
-
 // mod-shared end
 
 // An agent's tool name -> the kind deciders/keywords.ts's DEFAULT_KINDS recognizes, from
