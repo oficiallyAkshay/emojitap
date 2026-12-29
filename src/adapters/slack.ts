@@ -1,4 +1,5 @@
 // Slack adapter. Needs bot token scopes: reactions:write (add/remove), reactions:read (get, auth.test).
+import { RateLimitError, withBudget } from "./rate-limit.ts";
 import type { Adapter, Fetch, Ops } from "./types.ts";
 
 export interface SlackTarget {
@@ -25,20 +26,8 @@ export interface SlackAdapter extends Adapter<SlackTarget> {
 
 const BASE_URL = "https://slack.com/api";
 
-class SlackRateLimitError extends Error {
-  retryAfterMs: number;
-  constructor(retryAfterMs: number) {
-    super("slack rate limited");
-    this.retryAfterMs = retryAfterMs;
-  }
-}
-
 function stripSkinTone(name: string): string {
   return name.replace(/::skin-tone-\d+$/, "");
-}
-
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export function slack({ token, fetch: fetchFn = fetch }: SlackOptions): SlackAdapter {
@@ -51,7 +40,7 @@ export function slack({ token, fetch: fetchFn = fetch }: SlackOptions): SlackAda
   async function parseOrRateLimit(res: Response): Promise<Record<string, unknown>> {
     if (res.status === 429) {
       const retryAfterSec = Number(res.headers.get("retry-after") ?? "0");
-      throw new SlackRateLimitError(retryAfterSec * 1000);
+      throw new RateLimitError("slack", retryAfterSec * 1000);
     }
     return (await res.json()) as Record<string, unknown>;
   }
@@ -68,31 +57,17 @@ export function slack({ token, fetch: fetchFn = fetch }: SlackOptions): SlackAda
     return parseOrRateLimit(res);
   }
 
-  // Retries `attempt` while it reports a 429, waiting out each Retry-After that fits
-  // inside the remaining budget. Exhausting the budget marks `key` for a resync read.
-  async function withBudget<T>(attempt: () => Promise<T>, key: string | null, budgetMs: number): Promise<T> {
-    for (;;) {
-      try {
-        return await attempt();
-      } catch (err) {
-        if (!(err instanceof SlackRateLimitError)) throw err;
-        if (err.retryAfterMs > budgetMs) {
-          if (key) needsResync.add(key);
-          throw err;
-        }
-        await sleep(err.retryAfterMs);
-        budgetMs -= err.retryAfterMs;
-      }
-    }
-  }
-
   function send(
     method: string,
     body: Record<string, unknown>,
     key: string,
     budgetMs: number,
   ): Promise<Record<string, unknown>> {
-    return withBudget(() => call(method, body), key, budgetMs);
+    return withBudget(
+      () => call(method, body),
+      () => needsResync.add(key),
+      budgetMs,
+    );
   }
 
   async function botId(budgetMs = Infinity): Promise<string> {
@@ -114,7 +89,7 @@ export function slack({ token, fetch: fetchFn = fetch }: SlackOptions): SlackAda
         );
         return parseOrRateLimit(res);
       },
-      key,
+      () => needsResync.add(key),
       budgetMs,
     );
     if (body.ok === false) throw new Error(`slack reactions.get failed: ${body.error}`);

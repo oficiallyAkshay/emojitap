@@ -1,5 +1,6 @@
 // GitHub adapter for issues, pull requests (both are "issues" to this API) and their comments.
-import type { Adapter, Fetch } from "./types.ts";
+import { RateLimitError, withBudget } from "./rate-limit.ts";
+import type { Adapter, Fetch, Ops } from "./types.ts";
 
 export type GithubTarget =
   { owner: string; repo: string; issue: number } | { owner: string; repo: string; comment: number };
@@ -21,6 +22,16 @@ export const GITHUB_REACTION_CONTENTS = [
   "rocket",
   "eyes",
 ];
+
+interface GithubApplyOptions {
+  // Upper bound on how long apply() waits out 429 Retry-After headers before giving up.
+  // Unbounded by default, as for Slack.
+  sendTimeoutMs?: number;
+}
+
+export interface GithubAdapter extends Adapter<GithubTarget> {
+  apply(ops: Ops, target: GithubTarget, opts?: GithubApplyOptions): Promise<void>;
+}
 
 interface Reaction {
   id: number;
@@ -55,14 +66,37 @@ async function isRateLimited(res: Response): Promise<boolean> {
   return /rate limit/i.test(text);
 }
 
-export function github({ token, login, fetch: fetchFn = fetch }: GithubOptions): Adapter<GithubTarget> {
+export function github({ token, login, fetch: fetchFn = fetch }: GithubOptions): GithubAdapter {
   let botLogin: string | null = login ?? null;
+
+  const needsResync = new Set<string>(); // targets whose last apply() may be half done
 
   const headers = () => ({
     Authorization: `Bearer ${token}`,
     Accept: "application/vnd.github+json",
     "X-GitHub-Api-Version": API_VERSION,
   });
+
+  // A 429 becomes a RateLimitError so withBudget can wait it out.
+  async function send(
+    url: string,
+    init: RequestInit,
+    budgetMs: number,
+    key: string | null,
+  ): Promise<Response> {
+    return withBudget(
+      async () => {
+        const res = await fetchFn(url, init);
+        if (res.status === 429) {
+          const retryAfterSec = Number(res.headers.get("retry-after") ?? "0");
+          throw new RateLimitError("github", (Number.isFinite(retryAfterSec) ? retryAfterSec : 0) * 1000);
+        }
+        return res;
+      },
+      key ? () => needsResync.add(key) : null,
+      budgetMs,
+    );
+  }
 
   // GET /user needs no scope beyond the token's own identity. Inside GitHub Actions the
   // built-in GITHUB_TOKEN gets a 403 there, so fall back to its known login, but only when
@@ -87,13 +121,18 @@ export function github({ token, login, fetch: fetchFn = fetch }: GithubOptions):
     return botLogin;
   }
 
-  async function listReactions(target: GithubTarget, content?: string): Promise<Reaction[]> {
+  async function listReactions(
+    target: GithubTarget,
+    content?: string,
+    budgetMs = Infinity,
+    key: string | null = null,
+  ): Promise<Reaction[]> {
     const query = new URLSearchParams({ per_page: String(PER_PAGE) });
     if (content) query.set("content", content);
     let url: string | null = `${BASE_URL}${reactionsPath(target)}?${query}`;
     const all: Reaction[] = [];
     while (url) {
-      const res = await fetchFn(url, { headers: headers() });
+      const res = await send(url, { headers: headers() }, budgetMs, key);
       if (!res.ok) throw new Error(`github list reactions failed: ${res.status}`);
       all.push(...((await res.json()) as Reaction[]));
       url = parseNextLink(res.headers.get("link"));
@@ -108,7 +147,7 @@ export function github({ token, login, fetch: fetchFn = fetch }: GithubOptions):
       return reactions.filter((r) => r.user.login === login).map((r) => r.content);
     },
 
-    async apply(ops, target) {
+    async apply(ops, target, opts) {
       for (const content of [...ops.add, ...ops.remove]) {
         if (!GITHUB_REACTION_CONTENTS.includes(content)) {
           throw new Error(`github adapter: "${content}" is not a GitHub reaction content`);
@@ -116,25 +155,55 @@ export function github({ token, login, fetch: fetchFn = fetch }: GithubOptions):
       }
 
       const path = reactionsPath(target);
+      const key = JSON.stringify(target);
+      // One deadline shared by every call in this apply().
+      const deadline = Date.now() + (opts?.sendTimeoutMs ?? Infinity);
+      const left = () => deadline - Date.now();
 
-      for (const content of ops.add) {
-        const res = await fetchFn(`${BASE_URL}${path}`, {
-          method: "POST",
-          headers: { ...headers(), "Content-Type": "application/json" },
-          body: JSON.stringify({ content }),
-        });
-        if (!res.ok) throw new Error(`github add reaction failed: ${res.status}`);
-      }
+      try {
+        let add = ops.add;
+        if (needsResync.has(key)) {
+          // A failed apply may have left some ops done: skip adds that already landed.
+          const login = await resolveLogin();
+          const have = (await listReactions(target, undefined, left(), key))
+            .filter((r) => r.user.login === login)
+            .map((r) => r.content);
+          add = add.filter((c) => !have.includes(c));
+          needsResync.delete(key);
+        }
 
-      if (ops.remove.length > 0) {
-        const login = await resolveLogin();
-        for (const content of ops.remove) {
-          const reactions = await listReactions(target, content);
-          for (const r of reactions.filter((reaction) => reaction.user.login === login)) {
-            const res = await fetchFn(`${BASE_URL}${path}/${r.id}`, { method: "DELETE", headers: headers() });
-            if (!res.ok) throw new Error(`github remove reaction failed: ${res.status}`);
+        for (const content of add) {
+          const res = await send(
+            `${BASE_URL}${path}`,
+            {
+              method: "POST",
+              headers: { ...headers(), "Content-Type": "application/json" },
+              body: JSON.stringify({ content }),
+            },
+            left(),
+            key,
+          );
+          if (!res.ok) throw new Error(`github add reaction failed: ${res.status}`);
+        }
+
+        if (ops.remove.length > 0) {
+          const login = await resolveLogin();
+          for (const content of ops.remove) {
+            const reactions = await listReactions(target, content, left(), key);
+            for (const r of reactions.filter((reaction) => reaction.user.login === login)) {
+              const res = await send(
+                `${BASE_URL}${path}/${r.id}`,
+                { method: "DELETE", headers: headers() },
+                left(),
+                key,
+              );
+              if (!res.ok) throw new Error(`github remove reaction failed: ${res.status}`);
+            }
           }
         }
+      } catch (err) {
+        needsResync.add(key);
+        throw err;
       }
     },
   };
