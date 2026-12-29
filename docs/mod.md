@@ -49,13 +49,13 @@ ToolSearch only loads another tool, so it never changes the line.
 The same as the library's coding-agent hook (`src/hook/redact.ts`): the tool's own name,
 never an MCP server's, and for a shell call the program's name alone, past `VAR=value`
 assignments and `env`/`sudo`/`time`/`nohup`. A program name that does not match `^[a-z]+[0-9.]*$` (lowercase letters, then an optional version such as `python3.12`)
-reads as "a command". No argument, path or file content reaches the line.
+reads as "a command", and a tool name longer than 40 characters or with anything but letters, digits, `_` and `-` reads as "tool". No argument, path or file content reaches the line.
 
 ## How it picks
 
 The emoji is first the keywords decider's pick for the step's kind, the one the hook makes too. A
-mod cannot import the library, so `mods/emojitap/hooks/step.ts` carries a copy of the kind table
-and the redaction; `test/mod.test.ts` fails the build when that copy and the library disagree. One
+mod cannot import the library, so `mods/emojitap/hooks/step.ts` carries a copy of the kind table,
+and `hooks/redact.ts` is generated from the redaction of `src/hook/redact.ts`; `test/mod.test.ts` fails the build when that copy and the library disagree. One
 difference: the library's git emoji (twisted_rightwards_arrows) is outside the fun vocabulary, so
 the decider keeps the previous pick there; the mod has no previous pick to keep and shows git as
 the shell step it is.

@@ -1,15 +1,16 @@
 // What the thinking line shows for one tool call, and the text a model decider reads of it.
-// A mod runs with no Node and no access to the library's src/ or data/, so this file vendors
-// the two pieces it needs, and test/mod.test.ts fails the build if either drifts from the
-// library:
-// - the redaction of src/hook/redact.ts: the tool's own name (never an MCP server's) and one
-//   detail (the program a shell call runs, a file's extension); never an argument, a path
-//   or file content.
+// A mod runs with no Node and no access to the library's src/ or data/, so it carries
+// generated copies of the two pieces it needs, and test/mod.test.ts fails the build if either
+// drifts from the library:
+// - hooks/redact.ts, the mod-shared block of src/hook/redact.ts: the tool's own name (never an
+//   MCP server's) and one detail (the program a shell call runs, a file's extension); never an
+//   argument, a path or file content.
 // - the step-kind tables of data/kinds.json, resolved to glyphs through data/glyphs.json and
 //   generated into hooks/kinds.ts. Every Claude Code step reaches the keywords decider with a
 //   kind, so these tables are the whole of its pick there.
 
 import type { Step } from "../types";
+import { redactDetail, redactShellCommand, redactToolName } from "./redact.ts";
 import { KIND_GLYPHS, type Kind, PROGRAM_KINDS, TOOL_KINDS } from "./kinds.ts";
 
 // label null: the words come from the call itself ("Running sleep", "Using list_events").
@@ -32,67 +33,27 @@ const LABELS: Record<Kind, string | null> = {
 // ToolSearch only loads another tool; the step is the tool it loads, so the line keeps
 // showing the step before it.
 const IGNORED_TOOLS = new Set(["ToolSearch"]);
-const SHELL_WRAPPERS = new Set(["env", "sudo", "time", "nohup"]);
-const VAR_ASSIGNMENT = /^[A-Za-z_][A-Za-z0-9_]*=/;
-// Lowercase letters and at most a version: never a token or a hyphenated private tool name.
-const PROGRAM_NAME = /^[a-z]+[0-9.]*$/;
-// Anything else after a dot is a name's own text; 10 fits ".properties".
-const EXTENSION = /^[a-z0-9]{1,10}$/;
-// Dot-segments of a file name that conventionally hold a secret; such a file shows no extension.
-const SECRET_SEGMENTS = new Set(["env", "pem", "key", "id_rsa", "npmrc", "credentials"]);
-
-/** `mcp__server__list_events` -> `list_events`: the server's name never leaves the call. */
-export function toolName(tool: string): string {
-  return tool.split("__").filter(Boolean).at(-1) ?? tool;
-}
-
-/** The program a shell command runs, past `VAR=value` and wrappers; "command" when unsafe to show. */
-export function shellProgram(command: string): string {
-  const tokens = command.trim().split(/\s+/);
-  const program = tokens.find((token) => !VAR_ASSIGNMENT.test(token) && !SHELL_WRAPPERS.has(token));
-  const basename = program?.split("/").at(-1) ?? "";
-  return PROGRAM_NAME.test(basename) ? basename : "command";
-}
-
-/** `/repo/a.Test.TS` -> `ts`; a file whose name holds a secret's segment is `secret-file`. */
-export function fileExtension(path: string): string {
-  const parts = (path.split(/[/\\]/).at(-1) ?? "").split(".").filter(Boolean);
-  if (parts.some((part) => SECRET_SEGMENTS.has(part.toLowerCase()))) return "secret-file";
-  const extension = parts.length < 2 ? "" : (parts.at(-1) ?? "").toLowerCase();
-  return EXTENSION.test(extension) ? extension : "no-extension";
-}
-
 /**
  * The key a model pick is reused under for the session: the step's kind and redacted
  * detail ("read ts"), so 40 agents reading .ts files cost one pick, as the hook's own
  * picks are keyed (src/hook/step.ts).
  */
 export function pickKey(tool: string, input: Record<string, unknown>): string {
-  return `${stepFor(tool, input)?.kind ?? "think"} ${detail(input)}`;
+  return `${stepFor(tool, input)?.kind ?? "think"} ${redactDetail(input)}`;
 }
 
 /** What a model decider reads of a call, the hook's own text for it: "Bash sleep", "Read ts". */
 export function stepText(tool: string, input: Record<string, unknown>): string {
-  return `${toolName(tool)} ${detail(input)}`;
-}
-
-function detail(input: Record<string, unknown>): string {
-  if (typeof input.command === "string") return shellProgram(input.command);
-  if (typeof input.file_path === "string") return fileExtension(input.file_path);
-  if (typeof input.pattern === "string") return "content";
-  if (typeof input.glob === "string") return "path-pattern";
-  if (typeof input.filePath === "string") return fileExtension(input.filePath);
-  if (typeof input.path === "string") return fileExtension(input.path);
-  return "step";
+  return `${redactToolName(tool)} ${redactDetail(input)}`;
 }
 
 /** The step a tool call shows, or null for a call that is never a step of its own. */
 export function stepFor(tool: string, input: Record<string, unknown>): Step | null {
-  const name = toolName(tool);
+  const name = redactToolName(tool);
   if (IGNORED_TOOLS.has(name)) return null;
   const kind = TOOL_KINDS[name] ?? "think";
   if (kind !== "shell") return describe(kind, `Using ${name}`);
-  const program = typeof input.command === "string" ? shellProgram(input.command) : "command";
+  const program = typeof input.command === "string" ? redactShellCommand(input.command) : "command";
   return describe(
     PROGRAM_KINDS[program] ?? "shell",
     program === "command" ? "Running a command" : `Running ${program}`,
@@ -143,7 +104,7 @@ const DELEGATE_GLYPH = KIND_GLYPHS.delegate;
 
 /** True for a call that starts an agent (Agent, Task). */
 export function isDelegation(tool: string): boolean {
-  return TOOL_KINDS[toolName(tool)] === "delegate";
+  return TOOL_KINDS[redactToolName(tool)] === "delegate";
 }
 
 /**
