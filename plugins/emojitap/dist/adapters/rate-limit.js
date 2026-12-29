@@ -6,7 +6,7 @@ export class RateLimitError extends Error {
         this.retryAfterMs = retryAfterMs;
     }
 }
-export function sleep(ms) {
+function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
 // Retries `attempt` while it throws a RateLimitError, waiting out each Retry-After that fits
