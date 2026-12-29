@@ -22,7 +22,7 @@ import { funOptions } from "../src/core.ts";
 import { decider as makeDecider } from "../src/deciders/decider.ts";
 import { keywords } from "../src/deciders/keywords.ts";
 import { loadGlyphs, loadVocabNames } from "../src/hook/data.ts";
-import { isIgnoredTool, redactShellCommand, redactStep, redactToolName } from "../src/hook/redact.ts";
+import { isIgnoredTool, redactStep, redactToolName } from "../src/hook/redact.ts";
 import { TERMINAL_SURFACE } from "../src/hook/status.ts";
 
 // The mod runs where src/ and data/ cannot reach, so it carries its own copy of the
@@ -106,7 +106,10 @@ test("the mod's redaction is generated from the library's", async () => {
   const source = await readFile("src/hook/redact.ts", "utf8");
   const shared = source.match(/^\/\/ mod-shared begin.*\n([\s\S]*?)^\/\/ mod-shared end$/m)?.[1];
   const copy = await readFile("mods/emojitap/hooks/redact.ts", "utf8");
-  assert.ok(shared && copy.endsWith(shared), "stale: node --experimental-strip-types mods/emojitap/scripts/gen-vocab.ts");
+  assert.ok(
+    shared && copy.endsWith(shared),
+    "stale: node --experimental-strip-types mods/emojitap/scripts/gen-vocab.ts",
+  );
 });
 
 test("each step's emoji is the keywords decider's pick for the library's kind", async () => {
