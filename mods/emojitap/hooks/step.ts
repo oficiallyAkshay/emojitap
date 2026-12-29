@@ -10,8 +10,8 @@
 //   kind, so these tables are the whole of its pick there.
 
 import type { Step } from "../types";
-import { redactDetail, redactShellCommand, redactToolName } from "./redact.ts";
 import { KIND_GLYPHS, type Kind, PROGRAM_KINDS, TOOL_KINDS } from "./kinds.ts";
+import { redactDetail, redactShellCommand, redactToolName } from "./redact.ts";
 
 // label null: the words come from the call itself ("Running sleep", "Using list_events").
 const LABELS: Record<Kind, string | null> = {

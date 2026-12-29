@@ -66,4 +66,3 @@ export function redactDetail(input: Record<string, unknown>): string {
   if (typeof input.path === "string") return redactFileExtension(input.path);
   return "step";
 }
-
