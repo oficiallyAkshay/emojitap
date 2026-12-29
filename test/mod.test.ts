@@ -12,11 +12,9 @@ import {
   isDelegation,
   lineFor,
   pickKey,
-  shellProgram,
   spinnerWord,
   stepFor,
   stepText,
-  toolName,
   withModelPick,
 } from "../mods/emojitap/hooks/step.ts";
 import { OPTIONS } from "../mods/emojitap/hooks/vocab.ts";
@@ -82,9 +80,33 @@ const CALLS: [string, Record<string, unknown>][] = [
 ];
 
 test("the mod redacts tool names and shell commands exactly as the library does", () => {
-  for (const command of COMMANDS) assert.equal(shellProgram(command), redactShellCommand(command), command);
-  for (const [tool] of CALLS) assert.equal(toolName(tool), redactToolName(tool), tool);
-  assert.equal(toolName("mcp__a__"), redactToolName("mcp__a__"));
+  const odd = [
+    'VAR="a b" npm test',
+    "A='x y' B=2 sudo env git status",
+    'FOO="unterminated npm test',
+    "/usr/bin/NPM test",
+    "",
+  ].map((command): [string, Record<string, unknown>] => ["Bash", { command }]);
+  const oddTools = ["Bash tool", "x".repeat(41), "a/b", "mcp__srv__do thing", "mcp__a__", "list-events"].map(
+    (tool): [string, Record<string, unknown>] => [tool, { command: 'V="a b" npm test' }],
+  );
+  for (const [tool, input] of [...CALLS, ...odd, ...oddTools]) {
+    const { tool: name, detail, kind } = redactStep(tool, input);
+    assert.equal(stepText(tool, input), `${name} ${detail}`, `${tool} ${JSON.stringify(input)}`);
+    assert.equal(pickKey(tool, input), `${stepFor(tool, input)?.kind ?? "think"} ${detail}`);
+    assert.equal(isDelegation(tool), isIgnoredTool(tool) ? false : kind === "delegate");
+  }
+  assert.equal(stepText("Bash", { command: 'VAR="a b" npm test' }), "Bash npm");
+  assert.equal(redactToolName("x".repeat(41)), "tool");
+  assert.equal(redactToolName("a/b"), "tool");
+  assert.equal(redactToolName("mcp__srv__list_events"), "list_events");
+});
+
+test("the mod's redaction is generated from the library's", async () => {
+  const source = await readFile("src/hook/redact.ts", "utf8");
+  const shared = source.match(/^\/\/ mod-shared begin.*\n([\s\S]*?)^\/\/ mod-shared end$/m)?.[1];
+  const copy = await readFile("mods/emojitap/hooks/redact.ts", "utf8");
+  assert.ok(shared && copy.endsWith(shared), "stale: node --experimental-strip-types mods/emojitap/scripts/gen-vocab.ts");
 });
 
 test("each step's emoji is the keywords decider's pick for the library's kind", async () => {
