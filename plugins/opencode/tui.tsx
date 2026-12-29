@@ -2,14 +2,13 @@
 // API: https://opencode.ai/v2/docs/build/plugins/cli/ (fetched 2026-10-11).
 // Documented, fixture-tested, not live-tested.
 import { mkdirSync, watch } from "node:fs";
-import os from "node:os";
-import path from "node:path";
 import { Plugin, usePlugin } from "@opencode/plugin/tui";
 import { createSignal, onCleanup } from "solid-js";
+import { cacheDir } from "../../src/hook/session-state.ts";
 import { currentStep, record } from "./emojitap.ts";
 
 /** emojitap's session-state directory (src/hook/session-state.ts); every hook write lands here. */
-const STATE_DIR = path.join(process.env.XDG_CACHE_HOME || path.join(os.homedir(), ".cache"), "emojitap");
+const STATE_DIR = cacheDir();
 
 function Step(props: { sessionID: string }) {
   const context = usePlugin();
