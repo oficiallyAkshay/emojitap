@@ -30,6 +30,8 @@ export interface SessionState {
     /** The last main-agent call whose model pick was queued, so a second pick for that call queues nothing. */
     queuedCall?: string;
 }
+/** emojitap's cache folder; the OpenCode plugin watches it too. */
+export declare function cacheDir(): string;
 export declare function readSessionState(sessionId: string): Promise<SessionState>;
 export declare function writeSessionState(sessionId: string, state: SessionState): Promise<void>;
 type Release = () => Promise<void>;

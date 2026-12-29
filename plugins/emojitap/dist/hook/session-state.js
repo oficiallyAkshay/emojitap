@@ -3,7 +3,8 @@ import { constants } from "node:fs";
 import { link, lstat, mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-function cacheDir() {
+/** emojitap's cache folder; the OpenCode plugin watches it too. */
+export function cacheDir() {
     const base = process.env.XDG_CACHE_HOME || path.join(os.homedir(), ".cache");
     return path.join(base, "emojitap");
 }
@@ -51,6 +52,32 @@ async function ensureSwarmDir(sessionId) {
 function stateLockFilePath(dir, sessionId) {
     return path.join(dir, `${sessionFileStem(sessionId)}.state.lock`);
 }
+function isPick(value) {
+    if (!value || typeof value !== "object")
+        return false;
+    const p = value;
+    return typeof p.name === "string" && typeof p.glyph === "string" && typeof p.label === "string";
+}
+const isText = (value) => typeof value === "string";
+/** Keeps only the fields of a parsed state file that have the right shape; a bad field is dropped. */
+function checkedState(raw) {
+    const state = {};
+    if (Array.isArray(raw.pickQueue))
+        state.pickQueue = raw.pickQueue.filter(isPick);
+    if (isPick(raw.lastPick))
+        state.lastPick = raw.lastPick;
+    const status = raw.status;
+    if (status && typeof status === "object" && isText(status.glyph) && isText(status.label)) {
+        state.status = { glyph: status.glyph, label: status.label };
+    }
+    if (isText(raw.lastPrefixedMessageId))
+        state.lastPrefixedMessageId = raw.lastPrefixedMessageId;
+    if (isText(raw.call))
+        state.call = raw.call;
+    if (isText(raw.queuedCall))
+        state.queuedCall = raw.queuedCall;
+    return state;
+}
 /** The session's state, or undefined when it has no file; a corrupt file reads as empty. */
 async function readStateFile(file) {
     await refuseSymlink(file);
@@ -65,7 +92,9 @@ async function readStateFile(file) {
     }
     try {
         const state = JSON.parse(raw);
-        return state && typeof state === "object" && !Array.isArray(state) ? state : {};
+        return state && typeof state === "object" && !Array.isArray(state)
+            ? checkedState(state)
+            : {};
     }
     catch {
         return {};
@@ -232,10 +261,11 @@ export async function readCachedPick(sessionId, step) {
     const file = pickFilePath(swarmDirPath(cacheDir(), sessionId), step);
     try {
         await refuseSymlink(file);
-        return JSON.parse(await readFile(file, "utf8"));
+        const pick = JSON.parse(await readFile(file, "utf8"));
+        return isPick(pick) ? pick : undefined;
     }
     catch (err) {
-        if (err.code === "ENOENT")
+        if (err.code === "ENOENT" || err instanceof SyntaxError)
             return undefined;
         throw err;
     }
