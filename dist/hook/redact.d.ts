@@ -2,12 +2,6 @@
 export declare function redactToolName(toolName: string): string;
 export declare function redactShellCommand(command: string): string;
 export declare function redactFileExtension(filePath: string): string;
-/**
- * Reduces a tool call to what emojitap may send off the machine: the tool's own name
- * (never an MCP server name) plus one redacted detail. Never the command, the file path,
- * file content, or any other argument.
- */
-export declare function redactDetail(input: Record<string, unknown>): string;
 /** True for a tool call that never represents a step shown to the user (see IGNORED_TOOLS). */
 export declare function isIgnoredTool(toolName: string): boolean;
 export interface RedactedStep {

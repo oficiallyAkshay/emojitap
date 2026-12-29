@@ -55,7 +55,7 @@ export function redactFileExtension(filePath) {
  * (never an MCP server name) plus one redacted detail. Never the command, the file path,
  * file content, or any other argument.
  */
-export function redactDetail(input) {
+function redactDetail(input) {
     if (typeof input.command === "string")
         return redactShellCommand(input.command);
     if (typeof input.file_path === "string")

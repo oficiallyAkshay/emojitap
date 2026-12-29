@@ -106,8 +106,9 @@ test("the mod's redaction is generated from the library's", async () => {
   const source = await readFile("src/hook/redact.ts", "utf8");
   const shared = source.match(/^\/\/ mod-shared begin.*\n([\s\S]*?)^\/\/ mod-shared end$/m)?.[1];
   const copy = await readFile("mods/emojitap/hooks/redact.ts", "utf8");
+  const exported = shared?.replace("\nfunction redactDetail", "\nexport function redactDetail");
   assert.ok(
-    shared && copy.endsWith(shared),
+    exported && copy.endsWith(exported),
     "stale: node --experimental-strip-types mods/emojitap/scripts/gen-vocab.ts",
   );
 });
