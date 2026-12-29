@@ -1,3 +1,5 @@
+// GitHub adapter for issues, pull requests (both are "issues" to this API) and their comments.
+import { RateLimitError, withBudget } from "./rate-limit.js";
 // GitHub's reaction content values: https://docs.github.com/rest/reactions/reactions
 export const GITHUB_REACTION_CONTENTS = [
     "+1",
@@ -38,11 +40,23 @@ async function isRateLimited(res) {
 }
 export function github({ token, login, fetch: fetchFn = fetch }) {
     let botLogin = login ?? null;
+    const needsResync = new Set(); // targets whose last apply() may be half done
     const headers = () => ({
         Authorization: `Bearer ${token}`,
         Accept: "application/vnd.github+json",
         "X-GitHub-Api-Version": API_VERSION,
     });
+    // A 429 becomes a RateLimitError so withBudget can wait it out.
+    async function send(url, init, budgetMs, key) {
+        return withBudget(async () => {
+            const res = await fetchFn(url, init);
+            if (res.status === 429) {
+                const retryAfterSec = Number(res.headers.get("retry-after") ?? "0");
+                throw new RateLimitError("github", (Number.isFinite(retryAfterSec) ? retryAfterSec : 0) * 1000);
+            }
+            return res;
+        }, key ? () => needsResync.add(key) : null, budgetMs);
+    }
     // GET /user needs no scope beyond the token's own identity. Inside GitHub Actions the
     // built-in GITHUB_TOKEN gets a 403 there, so fall back to its known login, but only when
     // the token is that Actions token. Any other 403 (an App token, a fine-grained token) is
@@ -65,14 +79,14 @@ export function github({ token, login, fetch: fetchFn = fetch }) {
         botLogin = body.login;
         return botLogin;
     }
-    async function listReactions(target, content) {
+    async function listReactions(target, content, budgetMs = Infinity, key = null) {
         const query = new URLSearchParams({ per_page: String(PER_PAGE) });
         if (content)
             query.set("content", content);
         let url = `${BASE_URL}${reactionsPath(target)}?${query}`;
         const all = [];
         while (url) {
-            const res = await fetchFn(url, { headers: headers() });
+            const res = await send(url, { headers: headers() }, budgetMs, key);
             if (!res.ok)
                 throw new Error(`github list reactions failed: ${res.status}`);
             all.push(...(await res.json()));
@@ -86,32 +100,52 @@ export function github({ token, login, fetch: fetchFn = fetch }) {
             const reactions = await listReactions(target);
             return reactions.filter((r) => r.user.login === login).map((r) => r.content);
         },
-        async apply(ops, target) {
+        async apply(ops, target, opts) {
             for (const content of [...ops.add, ...ops.remove]) {
                 if (!GITHUB_REACTION_CONTENTS.includes(content)) {
                     throw new Error(`github adapter: "${content}" is not a GitHub reaction content`);
                 }
             }
             const path = reactionsPath(target);
-            for (const content of ops.add) {
-                const res = await fetchFn(`${BASE_URL}${path}`, {
-                    method: "POST",
-                    headers: { ...headers(), "Content-Type": "application/json" },
-                    body: JSON.stringify({ content }),
-                });
-                if (!res.ok)
-                    throw new Error(`github add reaction failed: ${res.status}`);
-            }
-            if (ops.remove.length > 0) {
-                const login = await resolveLogin();
-                for (const content of ops.remove) {
-                    const reactions = await listReactions(target, content);
-                    for (const r of reactions.filter((reaction) => reaction.user.login === login)) {
-                        const res = await fetchFn(`${BASE_URL}${path}/${r.id}`, { method: "DELETE", headers: headers() });
-                        if (!res.ok)
-                            throw new Error(`github remove reaction failed: ${res.status}`);
+            const key = JSON.stringify(target);
+            // One deadline shared by every call in this apply().
+            const deadline = Date.now() + (opts?.sendTimeoutMs ?? Infinity);
+            const left = () => deadline - Date.now();
+            try {
+                let add = ops.add;
+                if (needsResync.has(key)) {
+                    // A failed apply may have left some ops done: skip adds that already landed.
+                    const login = await resolveLogin();
+                    const have = (await listReactions(target, undefined, left(), key))
+                        .filter((r) => r.user.login === login)
+                        .map((r) => r.content);
+                    add = add.filter((c) => !have.includes(c));
+                    needsResync.delete(key);
+                }
+                for (const content of add) {
+                    const res = await send(`${BASE_URL}${path}`, {
+                        method: "POST",
+                        headers: { ...headers(), "Content-Type": "application/json" },
+                        body: JSON.stringify({ content }),
+                    }, left(), key);
+                    if (!res.ok)
+                        throw new Error(`github add reaction failed: ${res.status}`);
+                }
+                if (ops.remove.length > 0) {
+                    const login = await resolveLogin();
+                    for (const content of ops.remove) {
+                        const reactions = await listReactions(target, content, left(), key);
+                        for (const r of reactions.filter((reaction) => reaction.user.login === login)) {
+                            const res = await send(`${BASE_URL}${path}/${r.id}`, { method: "DELETE", headers: headers() }, left(), key);
+                            if (!res.ok)
+                                throw new Error(`github remove reaction failed: ${res.status}`);
+                        }
                     }
                 }
+            }
+            catch (err) {
+                needsResync.add(key);
+                throw err;
             }
         },
     };
