@@ -7,6 +7,7 @@ import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import {
   acquirePickLock,
+  cacheDir,
   clearSessionState,
   readCachedPick,
   readSessionState,
@@ -253,4 +254,10 @@ test("a wrong-shaped state file or pick file never yields undefined fields", asy
   const stepStem = crypto.createHash("sha256").update(step).digest("hex");
   await writeFile(path.join(dir, `${stem}.swarm`, `${stepStem}.pick`), JSON.stringify({ glyph: 3 }));
   assert.equal(await readCachedPick("shape", step), undefined);
+});
+
+test("cacheDir is the one folder the state files live in", async () => {
+  await writeSessionState("where", {});
+  assert.equal(cacheDir(), path.join(cacheRoot, "emojitap"));
+  assert.ok((await readdir(cacheDir())).length > 0);
 });
