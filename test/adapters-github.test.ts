@@ -238,3 +238,39 @@ test("github-adapter: a status reaction lands on a GitHub issue through the REST
   );
   assert.ok(GITHUB_REACTION_CONTENTS.includes("eyes"));
 });
+
+test("a 429 is waited out once, retried, and an exhausted wait marks the target for a resync", async () => {
+  let posts = 0;
+  const { fn, calls } = mockFetch((call) => {
+    if (call.method === "POST") {
+      posts++;
+      if (posts === 1) return { status: 429, headers: { "retry-after": "0.05" } };
+    }
+    return { json: [] };
+  });
+  const gh = github({ token: "t", login: "bot", fetch: fn });
+  const start = Date.now();
+  await gh.apply({ add: ["rocket"], remove: [] }, issueTarget);
+  assert.ok(Date.now() - start >= 40, "waited out the Retry-After");
+  assert.equal(calls.filter((c) => c.method === "POST").length, 2);
+
+  // Retry-After longer than the budget: throws, and the next apply reads before it writes.
+  let limited = true;
+  const second = mockFetch((call) => {
+    if (call.method === "POST" && limited) return { status: 429, headers: { "retry-after": "5" } };
+    if (call.method === "GET") return { json: [{ id: 1, content: "rocket", user: { login: "bot" } }] };
+    return { json: {} };
+  });
+  const gh2 = github({ token: "t", login: "bot", fetch: second.fn });
+  await assert.rejects(
+    gh2.apply({ add: ["rocket", "eyes"], remove: [] }, issueTarget, { sendTimeoutMs: 10 }),
+  );
+  limited = false;
+  second.calls.length = 0;
+  await gh2.apply({ add: ["rocket", "eyes"], remove: [] }, issueTarget);
+  assert.equal(second.calls[0].method, "GET");
+  const posted = second.calls
+    .filter((c) => c.method === "POST")
+    .map((c) => (c.body as { content: string }).content);
+  assert.deepEqual(posted, ["eyes"]);
+});

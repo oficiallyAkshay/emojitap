@@ -1,4 +1,4 @@
-import type { Adapter, Fetch } from "./types.ts";
+import type { Adapter, Fetch, Ops } from "./types.ts";
 export type GithubTarget = {
     owner: string;
     repo: string;
@@ -14,4 +14,11 @@ export interface GithubOptions {
     fetch?: Fetch;
 }
 export declare const GITHUB_REACTION_CONTENTS: string[];
-export declare function github({ token, login, fetch: fetchFn }: GithubOptions): Adapter<GithubTarget>;
+interface GithubApplyOptions {
+    sendTimeoutMs?: number;
+}
+export interface GithubAdapter extends Adapter<GithubTarget> {
+    apply(ops: Ops, target: GithubTarget, opts?: GithubApplyOptions): Promise<void>;
+}
+export declare function github({ token, login, fetch: fetchFn }: GithubOptions): GithubAdapter;
+export {};

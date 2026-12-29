@@ -1,16 +1,8 @@
+// Slack adapter. Needs bot token scopes: reactions:write (add/remove), reactions:read (get, auth.test).
+import { RateLimitError, withBudget } from "./rate-limit.js";
 const BASE_URL = "https://slack.com/api";
-class SlackRateLimitError extends Error {
-    retryAfterMs;
-    constructor(retryAfterMs) {
-        super("slack rate limited");
-        this.retryAfterMs = retryAfterMs;
-    }
-}
 function stripSkinTone(name) {
     return name.replace(/::skin-tone-\d+$/, "");
-}
-function sleep(ms) {
-    return new Promise((resolve) => setTimeout(resolve, ms));
 }
 export function slack({ token, fetch: fetchFn = fetch }) {
     let botUserId = null;
@@ -20,7 +12,7 @@ export function slack({ token, fetch: fetchFn = fetch }) {
     async function parseOrRateLimit(res) {
         if (res.status === 429) {
             const retryAfterSec = Number(res.headers.get("retry-after") ?? "0");
-            throw new SlackRateLimitError(retryAfterSec * 1000);
+            throw new RateLimitError("slack", retryAfterSec * 1000);
         }
         return (await res.json());
     }
@@ -35,28 +27,8 @@ export function slack({ token, fetch: fetchFn = fetch }) {
         });
         return parseOrRateLimit(res);
     }
-    // Retries `attempt` while it reports a 429, waiting out each Retry-After that fits
-    // inside the remaining budget. Exhausting the budget marks `key` for a resync read.
-    async function withBudget(attempt, key, budgetMs) {
-        for (;;) {
-            try {
-                return await attempt();
-            }
-            catch (err) {
-                if (!(err instanceof SlackRateLimitError))
-                    throw err;
-                if (err.retryAfterMs > budgetMs) {
-                    if (key)
-                        needsResync.add(key);
-                    throw err;
-                }
-                await sleep(err.retryAfterMs);
-                budgetMs -= err.retryAfterMs;
-            }
-        }
-    }
     function send(method, body, key, budgetMs) {
-        return withBudget(() => call(method, body), key, budgetMs);
+        return withBudget(() => call(method, body), () => needsResync.add(key), budgetMs);
     }
     async function botId(budgetMs = Infinity) {
         if (botUserId)
@@ -73,7 +45,7 @@ export function slack({ token, fetch: fetchFn = fetch }) {
         const body = await withBudget(async () => {
             const res = await fetchFn(`${BASE_URL}/reactions.get?channel=${encodeURIComponent(target.channel)}&timestamp=${encodeURIComponent(target.ts)}&full=true`, { headers: { Authorization: `Bearer ${token}` } });
             return parseOrRateLimit(res);
-        }, key, budgetMs);
+        }, () => needsResync.add(key), budgetMs);
         if (body.ok === false)
             throw new Error(`slack reactions.get failed: ${body.error}`);
         const message = body.message;
