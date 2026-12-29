@@ -126,7 +126,9 @@ async function readStateFile(file: string): Promise<SessionState | undefined> {
   }
   try {
     const state: unknown = JSON.parse(raw);
-    return state && typeof state === "object" && !Array.isArray(state) ? checkedState(state as Record<string, unknown>) : {};
+    return state && typeof state === "object" && !Array.isArray(state)
+      ? checkedState(state as Record<string, unknown>)
+      : {};
   } catch {
     return {};
   }
