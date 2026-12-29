@@ -8,6 +8,7 @@ import { afterEach, beforeEach, test } from "node:test";
 import {
   acquirePickLock,
   clearSessionState,
+  readCachedPick,
   readSessionState,
   updateSessionState,
   writeSessionState,
@@ -238,3 +239,18 @@ async function writeLock(file: string, owner: string, mtime?: Date): Promise<voi
   await writeFile(file, owner, { mode: 0o600 });
   if (mtime) await utimes(file, mtime, mtime);
 }
+
+test("a wrong-shaped state file or pick file never yields undefined fields", async () => {
+  const stem = crypto.createHash("sha256").update("shape").digest("hex");
+  const dir = path.join(cacheRoot, "emojitap");
+  await mkdir(path.join(dir, `${stem}.swarm`), { recursive: true });
+  await writeFile(
+    path.join(dir, `${stem}.json`),
+    JSON.stringify({ pickQueue: "abc", lastPick: { name: 1 }, status: [], call: 5 }),
+  );
+  assert.deepEqual(await readSessionState("shape"), {});
+  const step = "Bash";
+  const stepStem = crypto.createHash("sha256").update(step).digest("hex");
+  await writeFile(path.join(dir, `${stem}.swarm`, `${stepStem}.pick`), JSON.stringify({ glyph: 3 }));
+  assert.equal(await readCachedPick("shape", step), undefined);
+});
