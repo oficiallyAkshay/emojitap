@@ -48,7 +48,7 @@ ToolSearch only loads another tool, so it never changes the line.
 
 The same as the library's coding-agent hook (`src/hook/redact.ts`): the tool's own name,
 never an MCP server's, and for a shell call the program's name alone, past `VAR=value`
-assignments and `env`/`sudo`/`time`/`nohup`. A program name outside `[A-Za-z0-9._+-]{1,32}`
+assignments and `env`/`sudo`/`time`/`nohup`. A program name that does not match `^[a-z]+[0-9.]*$` (lowercase letters, then an optional version such as `python3.12`)
 reads as "a command". No argument, path or file content reaches the line.
 
 ## How it picks

@@ -20,7 +20,7 @@ Codex CLI and Gemini CLI are not built: see [coding agents](../agents.md).
 
 For Claude Code's `MessageDisplay` event specifically, it instead prefixes the reply text with
 the session's last picked glyph (`{"hookSpecificOutput": {"hookEventName": "MessageDisplay",
-"displayContent": "<glyph> <text>"}}`), once per prompt. This changes what's shown on screen
+"displayContent": "<glyph> <text>"}}`), once per message. This changes what's shown on screen
 only; the saved transcript keeps the original reply text.
 
 An event name this hook doesn't recognize produces the agent's "no decision" output and exit
@@ -32,7 +32,7 @@ than those six exits 1 with no output.
 Reads a `PreToolUse`-shaped payload (`tool_name`, `tool_input`, `session_id`) and, using the
 decider selected by `EMOJITAP_DECIDER` (see [deciders](deciders.md)), stores one emoji name
 for the session's next reply prefix. Runs asynchronously and writes no stdout; a session-scoped
-lock (`tryAcquireLock`/`releaseLock`) keeps concurrent tool calls from racing on the same pick.
+lock (`acquirePickLock`) keeps concurrent tool calls from racing on the same pick.
 
 ## `emojitap statusline`
 
