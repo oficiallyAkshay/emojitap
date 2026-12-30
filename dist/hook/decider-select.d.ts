@@ -1,4 +1,8 @@
 import type { Decider } from "../types.ts";
+/** Every EMOJITAP_DECIDER name; the model deciders are the ones after "keywords". */
+export declare const DECIDER_NAMES: readonly ["keywords", "decider", "openai-style"];
+/** True for a decider that calls a model, so a pick process is worth starting. */
+export declare function isModelDecider(name: string | undefined): boolean;
 /** A setting that keeps the chosen decider from working for the whole session. */
 export interface SettingsProblem {
     message: string;

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
-import { selectDecider } from "../src/hook/decider-select.ts";
+import { DECIDER_NAMES, isModelDecider, selectDecider } from "../src/hook/decider-select.ts";
 
 let originalDecider: string | undefined;
 let originalKey: string | undefined;
@@ -43,4 +43,11 @@ test("selectDecider passes the library's real subgroups into the decider's two-s
   const criteria = bodies[0].questions.pick.criteria;
   assert.ok("av-symbol" in criteria, "the real subgroup for twisted_rightwards_arrows must be offered");
   assert.ok(criteria["av-symbol"].includes("twisted rightwards arrows"));
+});
+
+test("the decider names are listed once and only the model deciders count", () => {
+  assert.deepEqual([...DECIDER_NAMES], ["keywords", "decider", "openai-style"]);
+  assert.equal(isModelDecider("decider"), true);
+  assert.equal(isModelDecider("openai-style"), true);
+  for (const name of ["keywords", "", "nope", undefined]) assert.equal(isModelDecider(name), false);
 });

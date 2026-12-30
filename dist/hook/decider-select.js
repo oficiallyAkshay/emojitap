@@ -2,6 +2,12 @@ import { decider } from "../deciders/decider.js";
 import { keywords } from "../deciders/keywords.js";
 import { openaiStyle } from "../deciders/openai-style.js";
 import { loadSubgroups } from "./data.js";
+/** Every EMOJITAP_DECIDER name; the model deciders are the ones after "keywords". */
+export const DECIDER_NAMES = ["keywords", "decider", "openai-style"];
+/** True for a decider that calls a model, so a pick process is worth starting. */
+export function isModelDecider(name) {
+    return name !== undefined && DECIDER_NAMES.indexOf(name) > 0;
+}
 /**
  * What is wrong with the decider settings, or undefined when they are fine: an unknown
  * EMOJITAP_DECIDER name, or a missing key (decider) or URL or model (openai-style).
@@ -38,7 +44,7 @@ export function settingsProblem() {
             return undefined;
         default:
             return {
-                message: `emojitap: EMOJITAP_DECIDER="${name}" is not a known decider (keywords, decider, openai-style); using keywords`,
+                message: `emojitap: EMOJITAP_DECIDER="${name}" is not a known decider (${DECIDER_NAMES.join(", ")}); using keywords`,
             };
     }
 }
@@ -78,10 +84,6 @@ export async function selectDecider() {
             catch {
                 return keywords({ keywords: {} });
             }
-        case undefined:
-        case "":
-        case "keywords":
-            return keywords({ keywords: {} });
         default:
             return keywords({ keywords: {} });
     }
