@@ -91,12 +91,12 @@ def test_limit_is_unbounded_and_deadline_needs_no_budget() -> None:
     ],
 )
 def test_symbol_keyword_matches(name: str, word: str) -> None:
-    decider = keywords({"keywords": {name: [word]}})
+    decider = keywords({name: [word]})
     result = decider.decide(request(options=[name], context=f"got an {word} today"))
     assert result == DecideResult(answer=name)
 
 
 def test_word_keyword_still_needs_its_boundaries() -> None:
-    decider = keywords({"keywords": {"rocket": ["ship"]}})
+    decider = keywords({"rocket": ["ship"]})
     result = decider.decide(request(options=["rocket"], context="a shipment arrived"))
     assert result.answer == "keep"
