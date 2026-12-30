@@ -2,6 +2,7 @@ import type { EngineInterface, Register, ToolCallInput } from "claude-code";
 import { atom, memberOf, read, update } from "claude-code";
 import { cliCandidates } from "./cli";
 import { deciderGlyph } from "./decider";
+import { FAILURE_NOTICES, type PermanentFailure } from "./notice";
 import { agentCard, cardRow, pickKey, spinnerWord, stepFor, stepText, withModelPick } from "./step";
 
 // The main loop's key, and the id the desktop draws its Spinner under (measured
@@ -16,6 +17,8 @@ const named = atom({ plugin: "emojitap-mod", key: "named" } as const, false);
 // One model pick per distinct step for the session, shared while in flight: 40 agents
 // reading .ts files ask once. A pick that fails is dropped, so a later step asks again.
 const picks = new Map<string, Promise<string | null>>();
+// Set once the decider fails for good (no credit, a refused key): no more calls this session.
+let lasting: PermanentFailure | null = null;
 
 export const register: Register = (on, options) => {
   // Set once in the mod's settings (kept in secure storage); empty leaves the decider out.
@@ -89,6 +92,7 @@ async function swapInModelPick(
   agent: string,
   deciderKey: string,
 ): Promise<void> {
+  if (lasting && deciderKey) return;
   const key = pickKey(String(e.tool), e);
   let pick = picks.get(key);
   if (!pick) {

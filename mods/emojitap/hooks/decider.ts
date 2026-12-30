@@ -3,6 +3,7 @@
 // request and two-step subgroup pick; test/mod.test.ts fails the build when the two send
 // different requests or read an answer differently.
 
+import type { PermanentFailure } from "./notice.ts";
 import { OPTIONS } from "./vocab.ts";
 
 type Http = (
@@ -31,7 +32,12 @@ const GROUP_CRITERIA = Object.fromEntries(
 );
 
 /** The decider's emoji for a step's redacted text, or null when it answers with an error or outside the options. */
-export async function deciderGlyph(http: Http, key: string, step: string): Promise<string | null> {
+export async function deciderGlyph(
+  http: Http,
+  key: string,
+  step: string,
+  onFailure?: (reason: PermanentFailure) => void,
+): Promise<string | null> {
   let labels = [...GLYPHS.keys()];
   if (labels.length > MAX_OPTIONS) {
     const group = await ask(
@@ -40,11 +46,12 @@ export async function deciderGlyph(http: Http, key: string, step: string): Promi
       step,
       `${RUBRIC} Pick the category holding that emoji.`,
       GROUP_CRITERIA,
+      onFailure,
     );
     if (!group || !GROUPS.has(group.choice)) return null;
     labels = shortlist(group);
   }
-  const final = await ask(http, key, step, RUBRIC, Object.fromEntries(labels.map((label) => [label, null])));
+  const final = await ask(http, key, step, RUBRIC, Object.fromEntries(labels.map((label) => [label, null])), onFailure);
   return (final && GLYPHS.get(final.choice)) ?? null;
 }
 
@@ -54,6 +61,7 @@ async function ask(
   state: string,
   instructions: string,
   criteria: Record<string, string | null>,
+  onFailure?: (reason: PermanentFailure) => void,
 ): Promise<Choice | null> {
   const res = await http(ENDPOINT, {
     method: "POST",
@@ -67,7 +75,12 @@ async function ask(
       questions: { pick: { type: "choice", instructions, criteria } },
     }),
   });
-  if (!res.ok) return null;
+  if (!res.ok) {
+    // As src/deciders/decider.ts: no credit or a refused key will not mend within a session.
+    if (res.status === 402) onFailure?.("out_of_credit");
+    else if (res.status === 401 || res.status === 403) onFailure?.("rejected");
+    return null;
+  }
   const { choice, probabilities } = JSON.parse(res.text)?.answers?.pick ?? {};
   if (typeof choice !== "string") return null;
   const ranked = Object.entries(probabilities ?? {}).filter((entry): entry is [string, number] =>
