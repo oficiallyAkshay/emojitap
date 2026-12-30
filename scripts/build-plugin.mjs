@@ -10,3 +10,5 @@ mkdirSync(`${plugin}/data`, { recursive: true });
 for (const file of ["vocab.json", "glyphs.json", "subgroups.json"]) {
   cpSync(`data/${file}`, `${plugin}/data/${file}`);
 }
+mkdirSync(`${plugin}/data/surfaces`, { recursive: true });
+cpSync("data/surfaces/github.json", `${plugin}/data/surfaces/github.json`);
