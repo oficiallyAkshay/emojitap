@@ -1,4 +1,4 @@
-import { funOptions } from "../core.js";
+import { acceptAnswer, askDecider, funOptions } from "../core.js";
 import { keywords } from "../deciders/keywords.js";
 import { loadGlyphs, loadVocabNames } from "./data.js";
 import { isIgnoredTool, kindLabel, redactStep } from "./redact.js";
@@ -34,25 +34,20 @@ export async function decidePick(decider, toolName, toolInput, hasPriorPick, dat
     const glyphMap = await loadGlyphs(dataDir);
     const baseOptions = funOptions(TERMINAL_SURFACE, vocab, { glyphs: glyphMap });
     const options = hasPriorPick ? [...baseOptions, "keep"] : baseOptions;
-    const result = await decider.decide({
-        question: "Pick one emoji for this coding step.",
-        options,
-        context: `${step.tool} ${step.detail}`.trim(),
-        kind: step.kind,
-        deadlineMs: decider.defaultDeadlineMs,
-    });
-    if (result.answer === "keep") {
-        const reason = "reason" in result ? result.reason : undefined;
-        if (reason === "out_of_credit" || reason === "rejected")
+    // askDecider turns a throw into keep with reason "error", so a failing decider never reaches the hook.
+    const context = `${step.tool} ${step.detail}`.trim();
+    const result = await askDecider(decider, options, context, decider.defaultDeadlineMs, step.kind);
+    const answer = acceptAnswer(result, baseOptions, TERMINAL_SURFACE, glyphMap);
+    if (answer === null) {
+        const reason = "reason" in result ? result.reason : "invalid";
+        if (reason !== "chosen")
             onFailure?.(reason);
         return undefined;
     }
-    if (!baseOptions.includes(result.answer))
-        return undefined;
-    const glyph = glyphMap[result.answer];
+    const glyph = glyphMap[answer];
     if (!glyph)
         return undefined;
-    return { name: result.answer, glyph, label: kindLabel(step) };
+    return { name: answer, glyph, label: kindLabel(step) };
 }
 // Computes the kind-based placeholder a step-start event shows immediately, before any
 // configured model decider has had a chance to answer: the same zero-deadline, no-network

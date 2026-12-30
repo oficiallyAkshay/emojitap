@@ -60,7 +60,7 @@ export async function decidePick(
   const result = await askDecider(decider, options, context, decider.defaultDeadlineMs, step.kind);
   const answer = acceptAnswer(result, baseOptions, TERMINAL_SURFACE, glyphMap);
   if (answer === null) {
-    const reason = result.answer === "keep" ? result.reason : "invalid";
+    const reason = "reason" in result ? result.reason : "invalid";
     if (reason !== "chosen") onFailure?.(reason);
     return undefined;
   }
