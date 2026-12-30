@@ -98,10 +98,13 @@ export async function handleMessageDisplay(sessionId, input) {
     });
     if (alreadyPrefixed || delta === undefined || !shown)
         return {};
+    // A chunk that opens a markdown block (heading, list item, quote, numbered item, code
+    // fence) only stays one when it starts a line, so it goes on its own line after the prefix.
+    const opensBlock = /^\s{0,3}(#|[-*+]\s|>|\d+[.)]\s|```|~~~)/.test(delta);
     return {
         hookSpecificOutput: {
             hookEventName: "MessageDisplay",
-            displayContent: `${shown.glyph} ${delta}`,
+            displayContent: `${shown.glyph}${opensBlock ? "\n" : " "}${delta}`,
         },
     };
 }

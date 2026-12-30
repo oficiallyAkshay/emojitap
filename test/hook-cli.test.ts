@@ -133,6 +133,31 @@ test("runHook claude: PostToolUseFailure still seeds a pick — a failed command
   });
 });
 
+test("handleMessageDisplay puts a first chunk that opens a markdown block on its own line", async () => {
+  const chunks = ["# Title", "- item", "> quote", "1. step", "```js\ncode\n```"];
+  for (const [i, chunk] of chunks.entries()) {
+    const sessionId = `md-block-${i}`;
+    await runHook(
+      "claude",
+      JSON.stringify({
+        hook_event_name: "PostToolUseFailure",
+        session_id: sessionId,
+        tool_name: "Bash",
+        tool_input: { command: "ls /nowhere" },
+      }),
+      dataDir,
+    );
+    const display = await handleMessageDisplay(sessionId, {
+      message_id: "m1",
+      session_id: sessionId,
+      delta: chunk,
+    });
+    assert.deepEqual(display, {
+      hookSpecificOutput: { hookEventName: "MessageDisplay", displayContent: `📂\n${chunk}` },
+    });
+  }
+});
+
 test("runHook claude: an event with no mapped state no-ops", async () => {
   const { output } = await runHook("claude", JSON.stringify({ hook_event_name: "Setup" }), dataDir);
   assert.deepEqual(JSON.parse(output), {});
@@ -744,7 +769,8 @@ test("a 5-step turn: every message is prefixed by its own step's kind, not a sta
     assert.deepEqual(display, {
       hookSpecificOutput: {
         hookEventName: "MessageDisplay",
-        displayContent: `${expectedGlyphs[i]} ${messages[i].delta}`,
+        // The first fixture reply opens with a numbered list item, which goes on its own line.
+        displayContent: `${expectedGlyphs[i]}${/^\d+\)/.test(String(messages[i].delta)) ? "\n" : " "}${messages[i].delta}`,
       },
     });
   }

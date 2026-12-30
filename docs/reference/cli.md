@@ -20,7 +20,8 @@ Codex CLI and Gemini CLI are not built: see [coding agents](../agents.md).
 
 For Claude Code's `MessageDisplay` event specifically, it instead prefixes the reply text with
 the session's last picked glyph (`{"hookSpecificOutput": {"hookEventName": "MessageDisplay",
-"displayContent": "<glyph> <text>"}}`), once per message. This changes what's shown on screen
+"displayContent": "<glyph> <text>"}}`), once per message. A reply that opens with a heading, list
+item, quote or code fence goes on the line after the glyph, so it stays a markdown block. This changes what's shown on screen
 only; the saved transcript keeps the original reply text.
 
 An event name this hook doesn't recognize produces the agent's "no decision" output and exit
