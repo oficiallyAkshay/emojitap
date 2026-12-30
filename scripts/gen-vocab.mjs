@@ -448,17 +448,23 @@ async function main() {
   // Glyph twins: every alias that draws the same character as a status emoji of
   // a shipped surface (hand and raised_hand are both U+270B). They join the
   // look-alikes, so no fun pick offers a status emoji twice.
-  const statusGlyphs = new Set(
+  // A surface's own status names stay: the status filter already keeps them out of
+  // that surface's picks, and they stay offerable where they are not a status.
+  const statusNames = new Set(
     [SLACK_STATUS, GITHUB_STATUS, IMESSAGE_STATUS, TELEGRAM_STATUS]
       .flatMap((t) => Object.values(t))
-      .filter((n) => n != null)
+      .filter((n) => n != null),
+  );
+  const statusGlyphs = new Set(
+    [...statusNames]
       .map((n) => glyphFor(n))
       .filter(Boolean)
       .map(stripVs16),
   );
   for (const name of [...nameToHex.keys()].sort()) {
     const g = glyphFor(name);
-    if (g && statusGlyphs.has(stripVs16(g)) && !LOOKALIKES.includes(name)) LOOKALIKES.push(name);
+    if (g && statusGlyphs.has(stripVs16(g)) && !statusNames.has(name) && !LOOKALIKES.includes(name))
+      LOOKALIKES.push(name);
   }
 
   // Every top-level entry, collapsed to its base (gender-neutral, non-skin-tone)

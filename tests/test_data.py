@@ -52,10 +52,14 @@ def test_lookalikes_hold_glyph_twins_of_status_emoji() -> None:
     assert "hand" in names
     glyphs = data.load_glyphs()
     status_glyphs = set()
+    status_names = set()
     for surface in ("slack", "github", "imessage", "telegram"):
         for name in data.load_surface(surface)["status"].values():
             if name is not None:
+                status_names.add(name)
                 status_glyphs.add(glyphs[name].replace("\ufe0f", ""))
     for name in data.load_vocab_names():
+        if name in status_names:
+            continue
         glyph = glyphs.get(name)
         assert glyph is None or glyph.replace("\ufe0f", "") not in status_glyphs, name
