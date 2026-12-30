@@ -53,7 +53,7 @@ uv run pre-commit run --all-files   # ruff, actionlint, zizmor: the same hooks C
 - `ci.yml`: a `checks` job (ruff and a full-history secrets scan), a `test` job
   (pytest and the Python conformance run, across Python 3.11/3.12/3.14 on `main`), a `node` job
   (lint, `check-dist`, coverage, the TypeScript conformance run, across Node 22/24 on `main`),
-  and a gating `ci` job the branch ruleset requires.
+  and a gating `ci` job. The branch ruleset requires `ci` and `repo-checks`; both must pass before a pull request merges.
 - `repo-checks.yml`: one `repo-checks` job on every pull request, one step per tool: `zizmor`,
   `actionlint`, `spillproof`, `lychee` (own links, offline), `lychee-outside` (warns), `jscpd`
   (warns), `agnix` (warns; checks the agent instruction files), `knip`, `publint`, and `osv-scanner` (blocks only a hole the pull request adds).
