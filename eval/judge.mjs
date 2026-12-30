@@ -27,6 +27,7 @@ const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
 
 export const RUBRIC =
   "The better emoji is the one a glance reads as the action being done; an emotion, a mood or an unrelated object loses; equal quality is a tie.";
+const VERDICTS = new Set(["A", "B", "tie"]);
 const ROWS_PER_CALL = 10;
 // Judge calls in flight at once, matching eval/run-contestants.mjs's CONCURRENCY;
 // run 1 made its 73 calls one at a time.
@@ -92,6 +93,11 @@ export function parseVerdicts(raw, expected) {
     throw new Error(
       `judge returned ${Array.isArray(parsed) ? parsed.length : "non-array"} verdicts for ${expected} rows`,
     );
+  }
+  for (const v of parsed) {
+    if (!v || typeof v !== "object" || !VERDICTS.has(v.winner)) {
+      throw new Error(`judge returned a verdict that is not A, B or tie: ${JSON.stringify(v?.winner)}`);
+    }
   }
   return parsed;
 }
