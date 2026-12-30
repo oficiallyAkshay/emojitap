@@ -30,9 +30,16 @@ function stripSkinTone(name: string): string {
   return name.replace(/::skin-tone-\d+$/, "");
 }
 
+const CACHE_MAX = 1000;
+
 export function slack({ token, fetch: fetchFn = fetch }: SlackOptions): SlackAdapter {
   let botUserId: string | null = null;
   const cache = new Map<string, string[]>(); // target key -> bot's own current reaction names
+  const setCache = (key: string, names: string[]) => {
+    cache.delete(key);
+    cache.set(key, names);
+    if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value as string);
+  };
   const needsResync = new Set<string>(); // target keys whose next apply() must read() first
 
   const targetKey = (t: SlackTarget) => `${t.channel}:${t.ts}`;
@@ -70,7 +77,7 @@ export function slack({ token, fetch: fetchFn = fetch }: SlackOptions): SlackAda
     );
   }
 
-  async function botId(budgetMs = Infinity): Promise<string> {
+  async function botId(budgetMs = 60_000): Promise<string> {
     if (botUserId) return botUserId;
     const body = await withBudget(() => call("auth.test", {}), null, budgetMs);
     if (body.ok === false) throw new Error(`slack auth.test failed: ${body.error}`);
@@ -78,7 +85,7 @@ export function slack({ token, fetch: fetchFn = fetch }: SlackOptions): SlackAda
     return botUserId;
   }
 
-  async function readRaw(target: SlackTarget, budgetMs = Infinity): Promise<string[]> {
+  async function readRaw(target: SlackTarget, budgetMs = 60_000): Promise<string[]> {
     const key = targetKey(target);
     const id = await botId(budgetMs);
     const body = await withBudget(
@@ -95,7 +102,7 @@ export function slack({ token, fetch: fetchFn = fetch }: SlackOptions): SlackAda
     if (body.ok === false) throw new Error(`slack reactions.get failed: ${body.error}`);
     const message = body.message as { reactions?: { name: string; users: string[] }[] } | undefined;
     const names = (message?.reactions ?? []).filter((r) => r.users.includes(id)).map((r) => r.name);
-    cache.set(key, names);
+    setCache(key, names);
     return names;
   }
 
@@ -108,7 +115,7 @@ export function slack({ token, fetch: fetchFn = fetch }: SlackOptions): SlackAda
       const key = targetKey(target);
       // A single deadline shared by every call in this apply(), not a fresh budget per
       // call — otherwise N ops each waiting out one 429 costs up to N times the budget.
-      const deadline = Date.now() + (opts?.sendTimeoutMs ?? Infinity);
+      const deadline = Date.now() + (opts?.sendTimeoutMs ?? 60_000);
 
       if (needsResync.has(key)) {
         await readRaw(target, deadline - Date.now());
@@ -154,7 +161,7 @@ export function slack({ token, fetch: fetchFn = fetch }: SlackOptions): SlackAda
         throw err;
       }
 
-      cache.set(key, current);
+      setCache(key, current);
     },
   };
 }

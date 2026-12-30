@@ -89,7 +89,10 @@ export function github({ token, login, fetch: fetchFn = fetch }: GithubOptions):
         const res = await fetchFn(url, init);
         if (res.status === 429) {
           const retryAfterSec = Number(res.headers.get("retry-after") ?? "0");
-          throw new RateLimitError("github", (Number.isFinite(retryAfterSec) ? retryAfterSec : 0) * 1000);
+          let waitMs = (Number.isFinite(retryAfterSec) ? retryAfterSec : 0) * 1000;
+          const resetSec = Number(res.headers.get("x-ratelimit-reset"));
+          if (waitMs <= 0 && Number.isFinite(resetSec) && resetSec > 0) waitMs = resetSec * 1000 - Date.now();
+          throw new RateLimitError("github", waitMs);
         }
         return res;
       },
@@ -124,7 +127,7 @@ export function github({ token, login, fetch: fetchFn = fetch }: GithubOptions):
   async function listReactions(
     target: GithubTarget,
     content?: string,
-    budgetMs = Infinity,
+    budgetMs = 60_000,
     key: string | null = null,
   ): Promise<Reaction[]> {
     const query = new URLSearchParams({ per_page: String(PER_PAGE) });
@@ -157,7 +160,7 @@ export function github({ token, login, fetch: fetchFn = fetch }: GithubOptions):
       const path = reactionsPath(target);
       const key = JSON.stringify(target);
       // One deadline shared by every call in this apply().
-      const deadline = Date.now() + (opts?.sendTimeoutMs ?? Infinity);
+      const deadline = Date.now() + (opts?.sendTimeoutMs ?? 60_000);
       const left = () => deadline - Date.now();
 
       try {
