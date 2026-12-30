@@ -1,5 +1,5 @@
 // GitHub adapter for issues, pull requests (both are "issues" to this API) and their comments.
-import { parseRetryAfter, RateLimitError, withBudget } from "./rate-limit.js";
+import { RateLimitError, retryAfterMs, withBudget } from "./rate-limit.js";
 // GitHub's reaction content values: https://docs.github.com/rest/reactions/reactions
 export const GITHUB_REACTION_CONTENTS = [
     "+1",
@@ -46,17 +46,14 @@ export function github({ token, login, fetch: fetchFn = fetch }) {
         Accept: "application/vnd.github+json",
         "X-GitHub-Api-Version": API_VERSION,
     });
-    // A 429 becomes a RateLimitError so withBudget can wait it out.
+    // A 429, or a 403 that is a rate limit, becomes a RateLimitError so withBudget can wait it out.
     async function send(url, init, budgetMs, key) {
         return withBudget(async () => {
             const res = await fetchFn(url, init);
-            if (res.status === 429) {
+            if (res.status === 429 || (res.status === 403 && (await isRateLimited(res)))) {
                 const resetSec = Number(res.headers.get("x-ratelimit-reset"));
-                const retryAfter = res.headers.get("retry-after");
-                const waitMs = retryAfter === null && Number.isFinite(resetSec) && resetSec > 0
-                    ? Math.max(resetSec * 1000 - Date.now(), 0)
-                    : parseRetryAfter(retryAfter);
-                throw new RateLimitError("github", waitMs);
+                const resetMs = Number.isFinite(resetSec) && resetSec > 0 ? resetSec * 1000 - Date.now() : 0;
+                throw new RateLimitError("github", retryAfterMs(res.headers, resetMs));
             }
             return res;
         }, key ? () => needsResync.add(key) : null, budgetMs);

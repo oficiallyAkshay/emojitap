@@ -10,13 +10,12 @@ export class RateLimitError extends Error {
 // Never wait less than this when a 429 gives no usable Retry-After.
 const MIN_WAIT_MS = 1000;
 
-// Reads a Retry-After header: delta-seconds or an HTTP-date. Anything else gives MIN_WAIT_MS,
-// and no value is ever below it, so a 429 can never retry in a tight loop.
-export function parseRetryAfter(value: string | null, now = Date.now()): number {
-  if (value === null || value.trim() === "") return MIN_WAIT_MS;
-  const sec = Number(value);
-  const ms = Number.isFinite(sec) ? sec * 1000 : Date.parse(value) - now;
-  return Number.isFinite(ms) ? Math.max(ms, MIN_WAIT_MS) : MIN_WAIT_MS;
+// The wait a rate-limit reply asks for: Retry-After seconds when numeric and positive, else
+// MIN_WAIT_MS. `fallbackMs` (for example GitHub's reset time) is used when the header is unusable.
+export function retryAfterMs(headers: Headers, fallbackMs = 0): number {
+  const sec = Number(headers.get("retry-after"));
+  if (headers.get("retry-after") !== null && Number.isFinite(sec) && sec > 0) return sec * 1000;
+  return fallbackMs > 0 ? fallbackMs : MIN_WAIT_MS;
 }
 
 function sleep(ms: number): Promise<void> {
@@ -36,7 +35,7 @@ export async function withBudget<T>(
       return await attempt();
     } catch (err) {
       if (!(err instanceof RateLimitError)) throw err;
-      const wait = Math.max(Number.isFinite(err.retryAfterMs) ? err.retryAfterMs : 0, MIN_WAIT_MS);
+      const wait = Number.isFinite(err.retryAfterMs) && err.retryAfterMs > 0 ? err.retryAfterMs : MIN_WAIT_MS;
       if (wait > budgetMs) {
         onExhausted?.();
         throw err;

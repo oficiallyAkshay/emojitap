@@ -1,5 +1,5 @@
 // Slack adapter. Needs bot token scopes: reactions:write (add/remove), reactions:read (get, auth.test).
-import { parseRetryAfter, RateLimitError, withBudget } from "./rate-limit.ts";
+import { RateLimitError, retryAfterMs, withBudget } from "./rate-limit.ts";
 import type { Adapter, Fetch, Ops } from "./types.ts";
 
 export interface SlackTarget {
@@ -45,7 +45,7 @@ export function slack({ token, fetch: fetchFn = fetch }: SlackOptions): SlackAda
 
   async function parseOrRateLimit(res: Response): Promise<Record<string, unknown>> {
     if (res.status === 429) {
-      throw new RateLimitError("slack", parseRetryAfter(res.headers.get("retry-after")));
+      throw new RateLimitError("slack", retryAfterMs(res.headers));
     }
     return (await res.json()) as Record<string, unknown>;
   }
