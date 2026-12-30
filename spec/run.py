@@ -85,7 +85,8 @@ def run_case(c):
         if "deadlineMs" in cfg:
             cfg["deadline_ms"] = cfg.pop("deadlineMs")
         if c["decider"] == "keywords":
-            cfg["decider"] = REAL_KEYWORDS_DECIDER
+            table = c["args"].get("keywords")
+            cfg["decider"] = keywords(table) if table else REAL_KEYWORDS_DECIDER
         elif c["decider"] is not None:
             cfg["decider"] = _StubDecider(c["decider"])
         result = react(TapEvent(**args["event"]), args["current"], **cfg)
