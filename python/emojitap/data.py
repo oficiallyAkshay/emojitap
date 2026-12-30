@@ -49,5 +49,42 @@ def load_lookalikes() -> list[str]:
     return load_json("lookalikes.json")["names"]
 
 
+_STATES = ("queued", "running", "waiting_on_you", "waiting_on_others", "blocked", "stopped", "failed", "done")
+
+
+def parse_surface(value: Any) -> Surface:
+    """Checks a parsed Surface file and returns it; raises ValueError naming the first fault."""
+
+    def fail(why: str) -> ValueError:
+        return ValueError(f"invalid surface: {why}")
+
+    def is_str_list(v: Any) -> bool:
+        return isinstance(v, list) and all(isinstance(x, str) for x in v)
+
+    if not isinstance(value, dict):
+        raise fail("not an object")
+    if not isinstance(value.get("name"), str) or value["name"] == "":
+        raise fail("name must be a non-empty string")
+    if value.get("accepts") != "any" and not is_str_list(value.get("accepts")):
+        raise fail('accepts must be "any" or a list of names')
+    status = value.get("status")
+    if not isinstance(status, dict):
+        raise fail("status must be an object")
+    for state in _STATES:
+        entry = status.get(state)
+        if entry is not None and not isinstance(entry, str):
+            raise fail(f"status.{state} must be a name or null")
+    if not isinstance(value.get("fun"), bool):
+        raise fail("fun must be a boolean")
+    slots = value.get("slots")
+    if isinstance(slots, bool) or slots not in (1, 2):
+        raise fail("slots must be 1 or 2")
+    if "glyphs" in value:
+        glyphs = value["glyphs"]
+        if not isinstance(glyphs, dict) or not all(isinstance(x, str) for x in glyphs.values()):
+            raise fail("glyphs must map names to strings")
+    return value  # type: ignore[return-value]
+
+
 def load_surface(name: str) -> Surface:
-    return load_json("surfaces", f"{name}.json")
+    return parse_surface(load_json("surfaces", f"{name}.json"))

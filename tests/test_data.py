@@ -63,3 +63,29 @@ def test_lookalikes_hold_glyph_twins_of_status_emoji() -> None:
             continue
         glyph = glyphs.get(name)
         assert glyph is None or glyph.replace("\ufe0f", "") not in status_glyphs, name
+
+
+def test_parse_surface_rejects_malformed_files() -> None:
+    import copy
+
+    import pytest
+
+    good = data.load_surface("imessage")
+    assert data.parse_surface(copy.deepcopy(good))["name"] == "imessage"
+    bad_status = copy.deepcopy(good)
+    bad_status["status"]["done"] = 5
+    for bad in (
+        None,
+        [],
+        {**good, "name": 3},
+        {**good, "accepts": "some"},
+        {**good, "accepts": [1]},
+        {k: v for k, v in good.items() if k != "status"},
+        bad_status,
+        {**good, "fun": "yes"},
+        {**good, "slots": 3},
+        {**good, "slots": True},
+        {**good, "glyphs": {"a": 1}},
+    ):
+        with pytest.raises(ValueError, match="invalid surface"):
+            data.parse_surface(bad)
