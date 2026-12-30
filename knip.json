@@ -11,5 +11,8 @@
     "scripts/**/*.mjs",
     "eval/**/*.mjs",
     "spec/**/*.ts"
+  ],
+  "ignoreDependencies": [
+    "emojibase-data"
   ]
 }
