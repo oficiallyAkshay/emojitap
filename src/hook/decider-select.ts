@@ -27,9 +27,16 @@ export function settingsProblem(): SettingsProblem | undefined {
         process.env.EMOJITAP_DECIDER_URL ? "" : "EMOJITAP_DECIDER_URL",
         process.env.EMOJITAP_DECIDER_MODEL ? "" : "EMOJITAP_DECIDER_MODEL",
       ].filter(Boolean);
-      return missing.length
-        ? { message: `emojitap: ${missing.join(" and ")} missing, so the model decider is off; ${use}` }
-        : undefined;
+      if (missing.length) {
+        return { message: `emojitap: ${missing.join(" and ")} missing, so the model decider is off; ${use}` };
+      }
+      try {
+        buildOpenaiStyle();
+        return undefined;
+      } catch (err) {
+        const why = err instanceof Error ? err.message : String(err);
+        return { message: `emojitap: ${why}, so the model decider is off; ${use}` };
+      }
     }
     case undefined:
     case "":
@@ -40,6 +47,21 @@ export function settingsProblem(): SettingsProblem | undefined {
         message: `emojitap: EMOJITAP_DECIDER="${name}" is not a known decider (keywords, decider, openai-style); using keywords`,
       };
   }
+}
+
+/** A 400 or 404 means the URL or model is wrong for good: report it as a refused setting. */
+const refusedFetch: typeof fetch = async (input, init) => {
+  const res = await fetch(input, init);
+  return res.status === 400 || res.status === 404 ? new Response(null, { status: 403 }) : res;
+};
+
+function buildOpenaiStyle(): Decider {
+  return openaiStyle({
+    url: process.env.EMOJITAP_DECIDER_URL ?? "",
+    key: process.env.EMOJITAP_DECIDER_KEY,
+    model: process.env.EMOJITAP_DECIDER_MODEL ?? "",
+    fetchImpl: refusedFetch,
+  });
 }
 
 /**
@@ -57,11 +79,13 @@ export async function selectDecider(): Promise<Decider> {
       // vocabulary's first 255 options in dataset order.
       return decider({ apiKey: process.env.EMOJITAP_DECIDER_API_KEY, subgroups: await loadSubgroups() });
     case "openai-style":
-      return openaiStyle({
-        url: process.env.EMOJITAP_DECIDER_URL ?? "",
-        key: process.env.EMOJITAP_DECIDER_KEY,
-        model: process.env.EMOJITAP_DECIDER_MODEL ?? "",
-      });
+      // A bad setting (an http URL to another machine) must not kill the hook: settingsProblem
+      // reports it once, and the keywords decider keeps the status writes going.
+      try {
+        return buildOpenaiStyle();
+      } catch {
+        return keywords({ keywords: {} });
+      }
     case undefined:
     case "":
     case "keywords":
