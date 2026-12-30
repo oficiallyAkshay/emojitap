@@ -31,7 +31,8 @@ than those six exits 1 with no output.
 
 Reads a `PreToolUse`-shaped payload (`tool_name`, `tool_input`, `session_id`) and, using the
 decider selected by `EMOJITAP_DECIDER` (see [deciders](deciders.md)), stores one emoji name
-for the session's next reply prefix. Runs asynchronously and writes no stdout by default; with `--print` (the Claude Code mod's call) it also prints the pick as one line of JSON. A session-scoped
+for the session's next reply prefix. Runs asynchronously and writes no stdout by default;
+with `--print` (the Claude Code mod's call) it also prints the pick as one line of JSON. A session-scoped
 lock (`acquirePickLock`) keeps concurrent tool calls from racing on the same pick.
 
 ## `emojitap statusline`
