@@ -1,0 +1,64 @@
+import { decider } from "../deciders/decider.js";
+import { keywords } from "../deciders/keywords.js";
+import { openaiStyle } from "../deciders/openai-style.js";
+import { loadSubgroups } from "./data.js";
+/**
+ * What is wrong with the decider settings, or undefined when they are fine: an unknown
+ * EMOJITAP_DECIDER name, or a missing key (decider) or URL or model (openai-style).
+ * The hook shows it once per session as a system message.
+ */
+export function settingsProblem() {
+    const name = process.env.EMOJITAP_DECIDER;
+    const use = "using the default emoji for this session";
+    switch (name) {
+        case "decider":
+            return process.env.EMOJITAP_DECIDER_API_KEY
+                ? undefined
+                : { message: `emojitap: EMOJITAP_DECIDER_API_KEY is missing, so the model decider is off; ${use}` };
+        case "openai-style": {
+            const missing = [
+                process.env.EMOJITAP_DECIDER_URL ? "" : "EMOJITAP_DECIDER_URL",
+                process.env.EMOJITAP_DECIDER_MODEL ? "" : "EMOJITAP_DECIDER_MODEL",
+            ].filter(Boolean);
+            return missing.length
+                ? { message: `emojitap: ${missing.join(" and ")} missing, so the model decider is off; ${use}` }
+                : undefined;
+        }
+        case undefined:
+        case "":
+        case "keywords":
+            return undefined;
+        default:
+            return {
+                message: `emojitap: EMOJITAP_DECIDER="${name}" is not a known decider (keywords, decider, openai-style); using keywords`,
+            };
+    }
+}
+/**
+ * EMOJITAP_DECIDER selects which decider factory to build; everything else each one
+ * needs (EMOJITAP_DECIDER_API_KEY, EMOJITAP_DECIDER_URL/KEY/MODEL) comes from the environment
+ * here, never from a shared key like OPENAI_API_KEY (contract.md section 5). The
+ * keywords decider gets no explicit text keywords: redact.ts already derives a "kind"
+ * string (e.g. "shell:npm") that its own default kinds table resolves.
+ */
+export async function selectDecider() {
+    switch (process.env.EMOJITAP_DECIDER) {
+        case "decider":
+            // Without this, every option falls into one "other" subgroup, so the two-step
+            // pick's first question can't narrow anything and the second only ever sees the
+            // vocabulary's first 255 options in dataset order.
+            return decider({ apiKey: process.env.EMOJITAP_DECIDER_API_KEY, subgroups: await loadSubgroups() });
+        case "openai-style":
+            return openaiStyle({
+                url: process.env.EMOJITAP_DECIDER_URL ?? "",
+                key: process.env.EMOJITAP_DECIDER_KEY,
+                model: process.env.EMOJITAP_DECIDER_MODEL ?? "",
+            });
+        case undefined:
+        case "":
+        case "keywords":
+            return keywords({ keywords: {} });
+        default:
+            return keywords({ keywords: {} });
+    }
+}

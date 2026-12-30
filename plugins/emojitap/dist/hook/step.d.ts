@@ -7,6 +7,8 @@ export type PermanentFailure = "out_of_credit" | "rejected";
 export type FailureReason = PermanentFailure | "error" | "timeout" | "invalid";
 /** The one line a user sees when the chosen model decider fails for good. */
 export declare function failureNotice(reason: PermanentFailure): string;
+/** Forgets which failure reasons were already printed (a new session, or a test). */
+export declare function resetFailureWarnings(): void;
 /**
  * Runs a decider against one tool step and resolves the pick to queue, or undefined
  * when the decider answers "keep". Shared by the synchronous PostToolUse fast path, the
