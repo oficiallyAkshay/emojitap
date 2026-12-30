@@ -22,7 +22,9 @@ import { funOptions } from "../src/core.ts";
 import { decider as makeDecider } from "../src/deciders/decider.ts";
 import { keywords } from "../src/deciders/keywords.ts";
 import { loadGlyphs, loadVocabNames } from "../src/hook/data.ts";
-import { isIgnoredTool, redactStep, redactToolName } from "../src/hook/redact.ts";
+import { DECIDER_MAX_OPTIONS } from "../src/deciders/decider.ts";
+import { RUBRIC } from "../src/deciders/prompt.ts";
+import { IGNORED_TOOLS, isIgnoredTool, redactStep, redactToolName } from "../src/hook/redact.ts";
 import { TERMINAL_SURFACE } from "../src/hook/status.ts";
 import { failureNotice } from "../src/hook/step.ts";
 
@@ -229,6 +231,14 @@ test("an agent card lists each Agent call's row, and any other call leaves the c
   assert.equal(agentCard([call("", "Swarm 0")]), null);
   assert.equal(cardRow("Swarm 0", stepFor("Grep", { pattern: "x" })), "🔍️ Swarm 0");
   assert.equal(cardRow("Late", null), "👥 Late");
+});
+
+test("the mod's ignored tools, rubric and option cap are the library's", async () => {
+  const mod = await import("../mods/emojitap/hooks/constants.ts");
+  const stale = "stale: node --experimental-strip-types mods/emojitap/scripts/gen-vocab.ts";
+  assert.deepEqual([...mod.IGNORED_TOOLS], [...IGNORED_TOOLS], stale);
+  assert.equal(mod.RUBRIC, RUBRIC, stale);
+  assert.equal(mod.MAX_OPTIONS, DECIDER_MAX_OPTIONS, stale);
 });
 
 test("a tool that only loads other tools is never a step", () => {

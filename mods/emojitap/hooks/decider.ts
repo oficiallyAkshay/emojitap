@@ -3,6 +3,7 @@
 // request and two-step subgroup pick; test/mod.test.ts fails the build when the two send
 // different requests or read an answer differently.
 
+import { MAX_OPTIONS, RUBRIC } from "./constants.ts";
 import type { PermanentFailure } from "./notice.ts";
 import { OPTIONS } from "./vocab.ts";
 
@@ -12,14 +13,7 @@ type Http = (
 ) => Promise<{ status: number; ok: boolean; text: string }>;
 type Choice = { choice: string; probabilities: Record<string, number> };
 
-// src/deciders/prompt.ts's rubric.
-const RUBRIC =
-  "Pick the emoji a glance reads as what this step does: the thing being acted on, or the action itself. " +
-  "Show a device (computer, phone, keyboard) or a writing hand only when the step is about that device or about writing. " +
-  "Never an emotion. Reply with the exact name.";
 const ENDPOINT = "https://api.typesafe.ai/v1/systemone";
-// The library's batch size for one choice question (src/deciders/decider.ts says why 255).
-const MAX_OPTIONS = 255;
 
 const GLYPHS = new Map(OPTIONS.map(([name, glyph]) => [name, glyph]));
 // Subgroup -> its option names, in option order (the engine's ES2023 has no Map.groupBy).

@@ -15,7 +15,7 @@ const DEFAULT_BASE_URL = "https://api.typesafe.ai";
 // published a per-question option cap either. 255 is a self-imposed batch size
 // for the two-step subgroup fallback below — the full range of a single
 // unsigned byte — not a vendor-confirmed ceiling.
-const DECIDER_MAX_OPTIONS = 255;
+export const DECIDER_MAX_OPTIONS = 255;
 
 export interface DeciderConfig {
   apiKey?: string;
