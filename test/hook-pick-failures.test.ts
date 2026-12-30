@@ -6,7 +6,7 @@ import { afterEach, beforeEach, test } from "node:test";
 import { runHook, runPick, runStatusline } from "../src/hook/cli.ts";
 import { selectDecider } from "../src/hook/decider-select.ts";
 import { writeSessionState } from "../src/hook/session-state.ts";
-import { pickKey } from "../src/hook/step.ts";
+import { decidePick, pickKey } from "../src/hook/step.ts";
 import { useTempCache } from "./temp-cache.ts";
 
 const GLYPHS = { book: "📖", mag: "🔍", thinking_face: "🤔" };
@@ -196,4 +196,56 @@ test("a 402 still prefixes a reply after a tool call and the status line names o
   assert.match(reply.output, /📖 hi/);
   const line = await runStatusline(JSON.stringify({ session_id: "s" }), dataDir);
   assert.match(line.output, /out_of_credit/);
+});
+
+test("a decider that throws shows its reason in the status line", async () => {
+  await writeSessionState("s", { status: { glyph: "🤔", label: "working" } });
+  process.env.EMOJITAP_DECIDER = "openai-style";
+  globalThis.fetch = (async () => {
+    throw new Error("network down");
+  }) as typeof fetch;
+  await runPick(pickInput("1", "Read"), dataDir);
+  const { output } = await runStatusline(JSON.stringify({ session_id: "s" }), dataDir);
+  assert.match(output, /decider error/);
+});
+
+test("decidePick reports a throwing decider as an error", async () => {
+  const reasons: string[] = [];
+  const pick = await decidePick(
+    {
+      defaultDeadlineMs: 0,
+      decide: async () => {
+        throw new Error("boom");
+      },
+    },
+    "Read",
+    {},
+    false,
+    dataDir,
+    (r) => reasons.push(r),
+  );
+  assert.equal(pick, undefined);
+  assert.deepEqual(reasons, ["error"]);
+});
+
+test("a decider answering a status emoji gets no prefix", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "emojitap-data-"));
+  try {
+    // A vocab name that shares a status glyph must not pass as a step pick.
+    const glyphs = { ...GLYPHS, gear: "⚙️", cog: "⚙️" };
+    await writeFile(path.join(dir, "glyphs.json"), JSON.stringify({ glyphs }));
+    await writeFile(path.join(dir, "vocab.json"), JSON.stringify({ names: Object.keys(glyphs) }));
+    for (const answer of ["gear", "cog"]) {
+      const pick = await decidePick(
+        { defaultDeadlineMs: 0, decide: async () => ({ answer }) },
+        "Read",
+        {},
+        false,
+        dir,
+      );
+      assert.equal(pick, undefined, answer);
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });
