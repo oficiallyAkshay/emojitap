@@ -324,8 +324,8 @@ describe("react", () => {
       seen.push(req.deadlineMs);
       return { answer: "keep", reason: "chosen" };
     });
-    await react({ text: "x" }, [], { surface: twoSlot, mode: "fun", decider, vocab: [] });
-    await react({ text: "x" }, [], { surface: twoSlot, mode: "fun", decider, vocab: [], deadlineMs: 42 });
+    await react({ text: "x" }, [], { surface: twoSlot, mode: "fun", decider, vocab: ["rocket"] });
+    await react({ text: "x" }, [], { surface: twoSlot, mode: "fun", decider, vocab: ["rocket"], deadlineMs: 42 });
     assert.deepEqual(seen, [decider.defaultDeadlineMs, 42]);
   });
 
@@ -344,14 +344,14 @@ describe("react", () => {
     assert.equal(seenKind, "edit");
   });
 
-  test("fun mode with no vocab falls back to an empty option pool", async () => {
-    let seenOptions: string[] = [];
-    const decider = fakeDecider((req) => {
-      seenOptions = req.options;
+  test("fun mode with no vocab skips the decider", async () => {
+    let calls = 0;
+    const decider = fakeDecider(() => {
+      calls++;
       return { answer: "keep", reason: "chosen" };
     });
     const ops = await react({ text: "reading files" }, [], { surface: twoSlot, mode: "fun", decider });
-    assert.deepEqual(seenOptions, []);
+    assert.equal(calls, 0);
     assert.deepEqual(ops, { add: [], remove: [] });
   });
 

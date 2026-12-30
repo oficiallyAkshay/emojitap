@@ -296,14 +296,14 @@ def test_react_fun_mode_choosing_keep_leaves_pick_in_place() -> None:
 
 def test_react_deadline_defaults_to_decider_own_and_can_be_overridden() -> None:
     decider = FakeDecider(answer_fn=lambda _req: DecideResult(answer="keep", reason="chosen"))
-    react(TapEvent(text="x"), [], surface=TWO_SLOT, mode="fun", decider=decider, vocab=[])
+    react(TapEvent(text="x"), [], surface=TWO_SLOT, mode="fun", decider=decider, vocab=["rocket"])
     react(
         TapEvent(text="x"),
         [],
         surface=TWO_SLOT,
         mode="fun",
         decider=decider,
-        vocab=[],
+        vocab=["rocket"],
         deadline_ms=42,
     )
     assert [req.deadline_ms for req in decider.seen] == [decider.default_deadline_ms, 42]
@@ -322,10 +322,10 @@ def test_react_passes_event_kind_through_to_decider() -> None:
     assert decider.seen[0].kind == "edit"
 
 
-def test_react_fun_mode_no_vocab_falls_back_to_empty_pool() -> None:
+def test_react_fun_mode_no_vocab_skips_decider() -> None:
     decider = FakeDecider(answer_fn=lambda _req: DecideResult(answer="keep", reason="chosen"))
     ops = react(TapEvent(text="reading files"), [], surface=TWO_SLOT, mode="fun", decider=decider)
-    assert decider.seen[0].options == []
+    assert decider.seen == []
     assert ops == Ops(add=[], remove=[])
 
 
