@@ -311,3 +311,13 @@ test("applying to more targets than the cap keeps the cache at the cap", async (
   }
   assert.equal(adapter.cacheSize(), CACHE_MAX);
 });
+
+test("a 429 with a text retry-after on every call rejects within the send timeout", async () => {
+  const { fn, calls } = mockFetch(() => ({ status: 429, headers: { "retry-after": "soon" } }));
+  const started = Date.now();
+  await assert.rejects(() =>
+    slack({ token: "t", fetch: fn }).apply({ add: ["eyes"], remove: [] }, target, { sendTimeoutMs: 2500 }),
+  );
+  assert.ok(Date.now() - started < 4000);
+  assert.ok(calls.length <= 4);
+});
