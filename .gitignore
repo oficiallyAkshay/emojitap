@@ -19,3 +19,6 @@ coverage/
 
 # uv writes this on `uv sync`; the project has no dependencies to pin at runtime
 uv.lock
+
+# Node trace dumps
+node_trace*.log
