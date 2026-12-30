@@ -292,3 +292,17 @@ test("the cache holds at most 1000 entries, oldest out", async () => {
   await adapter.apply({ add: ["eyes"], remove: [] }, { channel: "C", ts: "1000.1" });
   assert.ok(calls.length > before);
 });
+
+test("a 429 with an HTTP-date retry-after in the past rejects within the send timeout", async () => {
+  const { fn, calls } = mockFetch(() => ({
+    status: 429,
+    headers: { "retry-after": "Wed, 21 Oct 2015 07:28:00 GMT" },
+    json: {},
+  }));
+  const started = Date.now();
+  await assert.rejects(() =>
+    slack({ token: "t", fetch: fn }).apply({ add: ["eyes"], remove: [] }, target, { sendTimeoutMs: 2500 }),
+  );
+  assert.ok(Date.now() - started < 4000);
+  assert.ok(calls.length <= 4);
+});

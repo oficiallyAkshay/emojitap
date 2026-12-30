@@ -294,3 +294,17 @@ test("GITHUB_REACTION_CONTENTS matches accepts in data/surfaces/github.json", ()
   };
   assert.deepEqual([...GITHUB_REACTION_CONTENTS].sort(), [...data.accepts].sort());
 });
+
+test("a 429 with an HTTP-date retry-after in the past rejects within the send timeout", async () => {
+  const { fn, calls } = mockFetch(() => ({
+    status: 429,
+    headers: { "retry-after": "Wed, 21 Oct 2015 07:28:00 GMT" },
+    json: {},
+  }));
+  const started = Date.now();
+  await assert.rejects(() =>
+    github({ token: "t", fetch: fn }).apply({ add: ["eyes"], remove: [] }, issueTarget, { sendTimeoutMs: 2500 }),
+  );
+  assert.ok(Date.now() - started < 4000);
+  assert.ok(calls.length <= 4);
+});

@@ -1,5 +1,5 @@
 // GitHub adapter for issues, pull requests (both are "issues" to this API) and their comments.
-import { RateLimitError, withBudget } from "./rate-limit.ts";
+import { parseRetryAfter, RateLimitError, withBudget } from "./rate-limit.ts";
 import type { Adapter, Fetch, Ops } from "./types.ts";
 
 export type GithubTarget =
@@ -88,10 +88,12 @@ export function github({ token, login, fetch: fetchFn = fetch }: GithubOptions):
       async () => {
         const res = await fetchFn(url, init);
         if (res.status === 429) {
-          const retryAfterSec = Number(res.headers.get("retry-after") ?? "0");
-          let waitMs = (Number.isFinite(retryAfterSec) ? retryAfterSec : 0) * 1000;
           const resetSec = Number(res.headers.get("x-ratelimit-reset"));
-          if (waitMs <= 0 && Number.isFinite(resetSec) && resetSec > 0) waitMs = resetSec * 1000 - Date.now();
+          const retryAfter = res.headers.get("retry-after");
+          const waitMs =
+            retryAfter === null && Number.isFinite(resetSec) && resetSec > 0
+              ? Math.max(resetSec * 1000 - Date.now(), 0)
+              : parseRetryAfter(retryAfter);
           throw new RateLimitError("github", waitMs);
         }
         return res;
