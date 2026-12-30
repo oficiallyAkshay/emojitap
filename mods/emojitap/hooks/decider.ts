@@ -51,7 +51,14 @@ export async function deciderGlyph(
     if (!group || !GROUPS.has(group.choice)) return null;
     labels = shortlist(group);
   }
-  const final = await ask(http, key, step, RUBRIC, Object.fromEntries(labels.map((label) => [label, null])), onFailure);
+  const final = await ask(
+    http,
+    key,
+    step,
+    RUBRIC,
+    Object.fromEntries(labels.map((label) => [label, null])),
+    onFailure,
+  );
   return (final && GLYPHS.get(final.choice)) ?? null;
 }
 
