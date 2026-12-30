@@ -1,0 +1,20 @@
+{
+  "name": "terminal",
+  "source": {
+    "description": "A coding agent's terminal title, status line and reply prefix; accepts any iamcal shortcode",
+    "fetched": "2026-10-11T16:01:41.954Z"
+  },
+  "accepts": "any",
+  "status": {
+    "queued": "hourglass_flowing_sand",
+    "running": "gear",
+    "waiting_on_you": "raised_hand",
+    "waiting_on_others": "hourglass",
+    "blocked": "construction",
+    "stopped": "octagonal_sign",
+    "failed": "x",
+    "done": "checkered_flag"
+  },
+  "fun": true,
+  "slots": 2
+}
