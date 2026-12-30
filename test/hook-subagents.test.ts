@@ -157,6 +157,13 @@ test("a repeated start counts once, and a stop that lands first still cancels it
   assert.equal(await runningAgents("s"), 1);
 });
 
+test("a start mark with no stop counts as zero again on the main agent's next prompt", async () => {
+  await hook({ hook_event_name: "SubagentStart", ...sub(1) });
+  assert.equal(await runningAgents("s"), 1);
+  await hook({ hook_event_name: "UserPromptSubmit", prompt: "next" });
+  assert.equal(await runningAgents("s"), 0);
+});
+
 test("SessionEnd forgets every agent and every cached pick of the session", async () => {
   await hook({ hook_event_name: "SubagentStart", ...sub(1) });
   slowModel("book");

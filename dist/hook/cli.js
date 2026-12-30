@@ -6,7 +6,7 @@ import { isOtherAgent, runAgentHook, runAgentStatusline, text } from "./agents.j
 import { loadGlyphs } from "./data.js";
 import { selectDecider, settingsProblem } from "./decider-select.js";
 import { eventState, isAgent } from "./events.js";
-import { acquirePickLock, cachePick, clearSessionState, dequeuePick, enqueuePick, markAgent, pruneStaleSessions, readCachedPick, readSessionState, runningAgents, STATE_LOCK_HOLD_MS, startCall, updateSessionState, } from "./session-state.js";
+import { acquirePickLock, cachePick, clearAgentMarks, clearSessionState, dequeuePick, enqueuePick, markAgent, pruneStaleSessions, readCachedPick, readSessionState, runningAgents, STATE_LOCK_HOLD_MS, startCall, updateSessionState, } from "./session-state.js";
 import { statusDisplay } from "./status.js";
 import { decidePick, failureNotice, pickKey, placeholderDecider } from "./step.js";
 /** True once any pick has ever been decided this session, shown or still pending. */
@@ -132,6 +132,10 @@ export async function runHook(agent, raw, dataDir) {
         }
         const { status } = sessionId ? await readSessionState(sessionId) : {};
         return { code: 0, output: await titleOutput(status, sessionId, dataDir) };
+    }
+    // A new prompt from the main agent: a subagent still marked started has lost its stop.
+    if (eventName === "UserPromptSubmit" && agentId === undefined && sessionId) {
+        await clearAgentMarks(sessionId).catch(() => undefined);
     }
     const state = eventState(agent, eventName);
     if (!state) {
