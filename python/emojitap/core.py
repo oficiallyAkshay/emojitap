@@ -26,6 +26,25 @@ def _status_emoji_set(status_map: dict[State, str | None]) -> set[str]:
     return {emoji for emoji in status_map.values() if emoji is not None}
 
 
+def _check_entry(
+    surface: Surface, slots: Slots | None, status_map: dict[State, str | None] | None
+) -> None:
+    """Refuses a Surface or slot count a caller hands to react(): slots other than 1 or 2, or
+    a status emoji (the surface's or the caller's override) that the surface does not accept.
+    Raises ValueError naming the first fault.
+    """
+    surface_slots = surface["slots"]
+    for value in (surface_slots, slots):
+        if value is not None and (isinstance(value, bool) or value not in (1, 2)):
+            raise ValueError("invalid surface: slots must be 1 or 2")
+    accepts = surface["accepts"]
+    if accepts == "any":
+        return
+    for emoji in sorted(_status_emoji_set(_merge_status_map(surface, status_map))):
+        if emoji not in accepts:
+            raise ValueError(f'invalid surface: status emoji "{emoji}" is not in accepts')
+
+
 def status_ops(
     state: State,
     current: list[str],
@@ -171,6 +190,7 @@ def react(
     deadline internally). Call this from a thread when used inside `asyncio` code, e.g.
     `await asyncio.to_thread(react, event, current, surface=surface, mode=mode)`.
     """
+    _check_entry(surface, slots, status_map)
     if mode == "status":
         if event.state is None:
             return Ops(add=[], remove=[])

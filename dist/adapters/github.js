@@ -1,16 +1,10 @@
 // GitHub adapter for issues, pull requests (both are "issues" to this API) and their comments.
+import { readFileSync } from "node:fs";
 import { applyWithResync, RateLimitError, retryAfterMs, withBudget } from "./rate-limit.js";
-// GitHub's reaction content values: https://docs.github.com/rest/reactions/reactions
-export const GITHUB_REACTION_CONTENTS = [
-    "+1",
-    "-1",
-    "laugh",
-    "confused",
-    "heart",
-    "hooray",
-    "rocket",
-    "eyes",
-];
+// GitHub's reaction content values, read from data/surfaces/github.json (the one place they
+// are written). That folder sits two levels above this file, at the package root, in dist/
+// and in the plugin alike.
+export const GITHUB_REACTION_CONTENTS = JSON.parse(readFileSync(new URL("../../data/surfaces/github.json", import.meta.url), "utf8")).accepts;
 const BASE_URL = "https://api.github.com";
 // https://docs.github.com/rest/about-the-rest-api/api-versions
 const API_VERSION = "2022-11-28";

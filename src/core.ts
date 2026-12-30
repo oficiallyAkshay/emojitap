@@ -52,6 +52,23 @@ export function parseSurface(value: unknown): Surface {
   return v as unknown as Surface;
 }
 
+/**
+ * Refuses a Surface or slot count a caller hands to react(): a malformed Surface file, slots
+ * other than 1 or 2, or a status emoji (the file's or the caller's override) that the surface
+ * does not accept. Throws a TypeError naming the first fault.
+ */
+function checkEntry(cfg: ReactConfig): void {
+  const surface = parseSurface(cfg.surface);
+  if (cfg.slots !== undefined && cfg.slots !== 1 && cfg.slots !== 2)
+    throw new TypeError("invalid surface: slots must be 1 or 2");
+  if (surface.accepts === "any") return;
+  const accepts = new Set(surface.accepts);
+  for (const emoji of statusEmojiSet(mergeStatusMap(surface, cfg.statusMap))) {
+    if (!accepts.has(emoji))
+      throw new TypeError(`invalid surface: status emoji "${emoji}" is not in accepts`);
+  }
+}
+
 const TERMINAL_STATES: ReadonlySet<State> = new Set(["done", "failed", "stopped"]);
 
 function mergeStatusMap(
@@ -208,6 +225,7 @@ export function acceptAnswer(
  * becomes keep (no change).
  */
 export async function react(event: TapEvent, current: string[], cfg: ReactConfig): Promise<Ops> {
+  checkEntry(cfg);
   if (cfg.mode === "status") {
     if (event.state === undefined) return { add: [], remove: [] };
     return statusOps(event.state, current, cfg.surface, { slots: cfg.slots, statusMap: cfg.statusMap });

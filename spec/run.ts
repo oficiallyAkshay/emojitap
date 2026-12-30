@@ -23,7 +23,8 @@ interface Case {
   args: Record<string, unknown>;
   decider: StubResult | "keywords" | null;
   expectCalls?: number;
-  expect: unknown;
+  expectError?: string;
+  expect?: unknown;
 }
 
 function loadSurface(ref: unknown): Surface {
@@ -103,8 +104,27 @@ async function main(): Promise<number> {
   for (const file of files) {
     const c = JSON.parse(readFileSync(join(casesDir, file), "utf8")) as Case;
     deciderCalls = 0;
-    const actual = await run(c);
-    if (c.expectCalls !== undefined && deciderCalls !== c.expectCalls) {
+    let actual: unknown;
+    let error: string | undefined;
+    try {
+      actual = await run(c);
+    } catch (e) {
+      error = e instanceof Error ? e.message : String(e);
+    }
+    if (c.expectError !== undefined) {
+      if (error === c.expectError) {
+        console.log(`ok   ${c.name}`);
+      } else {
+        failed++;
+        console.log(`FAIL ${c.name}`);
+        console.log(`  expect error: ${c.expectError}`);
+        console.log(`  actual: ${error ?? JSON.stringify(actual)}`);
+      }
+    } else if (error !== undefined) {
+      failed++;
+      console.log(`FAIL ${c.name}`);
+      console.log(`  unexpected error: ${error}`);
+    } else if (c.expectCalls !== undefined && deciderCalls !== c.expectCalls) {
       failed++;
       console.log(`FAIL ${c.name}`);
       console.log(`  expect decider calls: ${c.expectCalls}`);
