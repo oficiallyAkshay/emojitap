@@ -6,7 +6,7 @@ import { afterEach, beforeEach, test } from "node:test";
 import { runHook, runPick, runStatusline } from "../src/hook/cli.ts";
 import { selectDecider } from "../src/hook/decider-select.ts";
 import { writeSessionState } from "../src/hook/session-state.ts";
-import { decidePick, pickKey } from "../src/hook/step.ts";
+import { decidePick, pickKey, resetFailureWarnings } from "../src/hook/step.ts";
 import { useTempCache } from "./temp-cache.ts";
 
 const GLYPHS = { book: "📖", mag: "🔍", thinking_face: "🤔" };
@@ -33,6 +33,7 @@ beforeEach(async () => {
   process.env.EMOJITAP_DECIDER_MODEL = "m";
   process.env.EMOJITAP_DECIDER_API_KEY = "k";
   notices = [];
+  resetFailureWarnings();
   process.stderr.write = ((chunk: string) => {
     notices.push(String(chunk));
     return true;
@@ -248,4 +249,18 @@ test("a decider answering a status emoji gets no prefix", async () => {
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+test("a decider that errors prints its reason on stderr once", async () => {
+  const failing = {
+    name: "stub",
+    defaultDeadlineMs: 50,
+    decide: async () => {
+      throw new Error("boom");
+    },
+  };
+  assert.equal(await decidePick(failing, "Read", {}, false, dataDir), undefined);
+  assert.equal(await decidePick(failing, "Edit", {}, false, dataDir), undefined);
+  assert.equal(notices.length, 1);
+  assert.match(notices[0] ?? "", /decider.*error/);
 });
