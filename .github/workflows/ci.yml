@@ -108,7 +108,21 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
+      # The npm download cache: pull requests only restore it, and a push to
+      # main saves it. npm ci still runs below, so a broken clean install
+      # still fails.
+      - id: npm-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: ci-npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: ci-npm-${{ runner.os }}-
       - run: npm ci
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ github.ref == 'refs/heads/main' && steps.npm-cache.outputs.cache-hit != 'true' }}
+        with:
+          path: ~/.npm
+          key: ci-npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - run: npm run lint
       - run: npm run check-dist
       - run: npm run coverage
