@@ -163,7 +163,7 @@ export async function runHook(agent, raw, dataDir) {
     // model decider) has already written to the session file by then. Any other state
     // (queued/waiting/blocked/stopped/failed/done) keeps its own status display.
     if (eventName === "PreToolUse" && sessionId)
-        startModelPick(raw);
+        startModelPick(raw, process.env.EMOJITAP_DECIDER);
     const isStepStart = eventName === "UserPromptSubmit" || eventName === "PreToolUse";
     const isStepEnd = eventName === "PostToolUse";
     const stateDisplay = isStepStart || isStepEnd ? undefined : await statusDisplay(state, dataDir);
@@ -243,12 +243,11 @@ export async function runHook(agent, raw, dataDir) {
  * Starts `emojitap pick` for a step, detached, only when a model decider is configured:
  * under the default keywords decider no pick process starts at all.
  */
-function startModelPick(raw) {
-    const decider = process.env.EMOJITAP_DECIDER;
+export function startModelPick(raw, decider, spawnPick = spawn) {
     if (decider !== "decider" && decider !== "openai-style")
-        return;
+        return false;
     try {
-        const child = spawn(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), "pick"], {
+        const child = spawnPick(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), "pick"], {
             detached: true,
             stdio: ["pipe", "ignore", "ignore"],
         });
@@ -256,9 +255,11 @@ function startModelPick(raw) {
         child.stdin?.on("error", () => undefined);
         child.stdin?.end(raw);
         child.unref();
+        return true;
     }
     catch {
         // A pick that cannot start leaves the keywords placeholder, as a failed pick would.
+        return false;
     }
 }
 /** The state with a decider failure recorded, once: a failure already recorded stays as it was. */

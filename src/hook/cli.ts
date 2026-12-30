@@ -201,7 +201,7 @@ export async function runHook(
   // before) or passing through whatever hooks.json's async PreToolUse `pick` command (a
   // model decider) has already written to the session file by then. Any other state
   // (queued/waiting/blocked/stopped/failed/done) keeps its own status display.
-  if (eventName === "PreToolUse" && sessionId) startModelPick(raw);
+  if (eventName === "PreToolUse" && sessionId) startModelPick(raw, process.env.EMOJITAP_DECIDER);
   const isStepStart = eventName === "UserPromptSubmit" || eventName === "PreToolUse";
   const isStepEnd = eventName === "PostToolUse";
   const stateDisplay = isStepStart || isStepEnd ? undefined : await statusDisplay(state, dataDir);
@@ -296,11 +296,14 @@ export async function runHook(
  * Starts `emojitap pick` for a step, detached, only when a model decider is configured:
  * under the default keywords decider no pick process starts at all.
  */
-function startModelPick(raw: string): void {
-  const decider = process.env.EMOJITAP_DECIDER;
-  if (decider !== "decider" && decider !== "openai-style") return;
+export function startModelPick(
+  raw: string,
+  decider: string | undefined,
+  spawnPick: typeof spawn = spawn,
+): boolean {
+  if (decider !== "decider" && decider !== "openai-style") return false;
   try {
-    const child = spawn(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), "pick"], {
+    const child = spawnPick(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), "pick"], {
       detached: true,
       stdio: ["pipe", "ignore", "ignore"],
     });
@@ -308,8 +311,10 @@ function startModelPick(raw: string): void {
     child.stdin?.on("error", () => undefined);
     child.stdin?.end(raw);
     child.unref();
+    return true;
   } catch {
     // A pick that cannot start leaves the keywords placeholder, as a failed pick would.
+    return false;
   }
 }
 
