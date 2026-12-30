@@ -84,8 +84,7 @@ async function run(c: Case): Promise<unknown> {
       if (c.decider === "keywords") {
         const table = c.args.keywords as Record<string, string[]> | undefined;
         liveCfg.decider = table ? keywords({ keywords: table }) : realKeywordsDecider;
-      }
-      else if (c.decider !== null) liveCfg.decider = stubDecider(c.decider);
+      } else if (c.decider !== null) liveCfg.decider = stubDecider(c.decider);
       return react(
         c.args.event as Parameters<typeof react>[0],
         c.args.current as string[],
