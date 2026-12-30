@@ -100,6 +100,8 @@ export async function react(event, current, cfg) {
         statusMap: cfg.statusMap,
         exclude: cfg.exclude,
     });
+    if (options.length === 0)
+        return funOps(null, current, cfg.surface, funOpsOpts);
     if (hasFunPick)
         options.push("keep");
     const deadlineMs = cfg.deadlineMs ?? cfg.decider.defaultDeadlineMs;
