@@ -19,11 +19,10 @@ import {
 } from "../mods/emojitap/hooks/step.ts";
 import { OPTIONS } from "../mods/emojitap/hooks/vocab.ts";
 import { funOptions } from "../src/core.ts";
-import { decider as makeDecider } from "../src/deciders/decider.ts";
+import { DECIDER_MAX_OPTIONS, decider as makeDecider } from "../src/deciders/decider.ts";
 import { keywords } from "../src/deciders/keywords.ts";
-import { loadGlyphs, loadVocabNames } from "../src/hook/data.ts";
-import { DECIDER_MAX_OPTIONS } from "../src/deciders/decider.ts";
 import { RUBRIC } from "../src/deciders/prompt.ts";
+import { loadGlyphs, loadVocabNames } from "../src/hook/data.ts";
 import { IGNORED_TOOLS, isIgnoredTool, redactStep, redactToolName } from "../src/hook/redact.ts";
 import { TERMINAL_SURFACE } from "../src/hook/status.ts";
 import { failureNotice } from "../src/hook/step.ts";
