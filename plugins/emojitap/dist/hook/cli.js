@@ -2,7 +2,7 @@
 import { spawn } from "node:child_process";
 import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { VERSION } from "../index.js";
+import { VERSION } from "../version.js";
 import { isOtherAgent, runAgentHook, runAgentStatusline, text } from "./agents.js";
 import { loadGlyphs } from "./data.js";
 import { isModelDecider, selectDecider, settingsProblem } from "./decider-select.js";
