@@ -24,6 +24,7 @@ import { keywords } from "../src/deciders/keywords.ts";
 import { loadGlyphs, loadVocabNames } from "../src/hook/data.ts";
 import { isIgnoredTool, redactStep, redactToolName } from "../src/hook/redact.ts";
 import { TERMINAL_SURFACE } from "../src/hook/status.ts";
+import { failureNotice } from "../src/hook/step.ts";
 
 // The mod runs where src/ and data/ cannot reach, so it carries its own copy of the
 // redaction, the kind table, the fun options and the decider request. These tests hold each
@@ -360,4 +361,34 @@ test("the mod's kind tables are generated from data/kinds.json", async () => {
   );
   assert.deepEqual(vendored.PROGRAM_KINDS, kinds.programs, stale);
   assert.deepEqual(vendored.TOOL_KINDS, kinds.tools, stale);
+});
+
+test("the mod's decider failure notices are generated from the hook's failureNotice", async () => {
+  const { FAILURE_NOTICES } = await import("../mods/emojitap/hooks/notice.ts");
+  for (const reason of ["out_of_credit", "rejected"] as const) {
+    assert.equal(
+      FAILURE_NOTICES[reason],
+      failureNotice(reason),
+      "stale: node --experimental-strip-types mods/emojitap/scripts/gen-vocab.ts",
+    );
+  }
+});
+
+test("the mod reports a lasting decider failure by its status and a single miss not at all", async () => {
+  for (const [status, expected] of [
+    [402, "out_of_credit"],
+    [401, "rejected"],
+    [403, "rejected"],
+    [500, undefined],
+  ] as const) {
+    const reasons: string[] = [];
+    const glyph = await deciderGlyph(
+      async () => ({ status, ok: false, text: "{}" }),
+      "k",
+      "Bash sleep",
+      (reason) => reasons.push(reason),
+    );
+    assert.equal(glyph, null);
+    assert.deepEqual(reasons, expected ? [expected] : [], String(status));
+  }
 });
