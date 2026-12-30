@@ -142,7 +142,7 @@ test("a slow-drip body that outlives the deadline is also a timeout", async () =
 
 test("limit is unbounded and the default deadline is documented", () => {
   const decider = openaiStyle({ url: "https://example.test/v1/chat", model: "gpt-x" });
-  assert.equal(decider.limit, Number.POSITIVE_INFINITY);
+  assert.equal(decider.limit, 1000);
   assert.equal(decider.defaultDeadlineMs, 10_000);
   assert.equal(decider.name, "openai-style");
 });
@@ -199,4 +199,22 @@ test("HTTP 402 is out_of_credit and 401 is rejected", async () => {
     });
     assert.deepEqual(await decider.decide(request({})), { answer: "keep", reason });
   }
+});
+
+test("the request carries at most 1000 enum values and still offers keep", async () => {
+  const options = [...Array.from({ length: 1100 }, (_, i) => `name${i}`), "keep"];
+  let sent: any;
+  const decider = openaiStyle({
+    url: "https://example.test/v1/chat",
+    model: "gpt-x",
+    fetchImpl: async (_url, init) => {
+      sent = JSON.parse(String(init?.body));
+      return jsonResponse(completion(JSON.stringify({ answer: "name0" })));
+    },
+  });
+  assert.ok(decider.limit <= 1000);
+  assert.deepEqual(await decider.decide(request({ options })), { answer: "name0" });
+  const enumValues = sent.response_format.json_schema.schema.properties.answer.enum;
+  assert.equal(enumValues.length, 1000);
+  assert.ok(enumValues.includes("keep"));
 });

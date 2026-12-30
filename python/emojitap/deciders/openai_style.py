@@ -28,6 +28,20 @@ def _is_cleartext_remote(url: str) -> bool:
         return False  # not a URL at all: the poster fails and the decider keeps
 
 
+# OpenAI documents at most 1000 enum values in a strict JSON schema.
+OPENAI_MAX_ENUM_VALUES = 1000
+
+
+def _cap_options(options: list[str]) -> list[str]:
+    """The first values win, but a "keep" option is never cut off."""
+    if len(options) <= OPENAI_MAX_ENUM_VALUES:
+        return options
+    head = options[:OPENAI_MAX_ENUM_VALUES]
+    if "keep" in options and "keep" not in head:
+        head[-1] = "keep"
+    return head
+
+
 def _build_body(model: str, question: str, options: list[str], context: str) -> dict[str, Any]:
     return {
         "model": model,
@@ -89,8 +103,8 @@ class OpenAiStyleDecider:
     poster: Poster = post_json_with_deadline
 
     name: str = "openai-style"
-    limit: float = float("inf")
-    # No documented enum-size cap for OpenAI-compatible structured outputs. TypeSafe's SDK
+    limit: float = OPENAI_MAX_ENUM_VALUES
+    # The request carries at most OPENAI_MAX_ENUM_VALUES options. TypeSafe's SDK
     # defaults a single request to 10000ms; borrowed here since we never call a live
     # OpenAI-compatible endpoint to measure our own p95.
     default_deadline_ms: float = 10_000
@@ -104,7 +118,8 @@ class OpenAiStyleDecider:
         if self.key:
             headers["authorization"] = f"Bearer {self.key}"
 
-        body = _build_body(self.model, req.question, req.options, req.context)
+        options = _cap_options(req.options)
+        body = _build_body(self.model, req.question, options, req.context)
         result = self.poster(self.url, body, headers, req.deadline_ms / 1000)
 
         if isinstance(result, HttpTimeout):
@@ -124,7 +139,7 @@ class OpenAiStyleDecider:
             return DecideResult(answer="keep", reason="error")
 
         normalized = _normalize_answer(_extract_answer(content), self.glyphs)
-        if normalized not in req.options:
+        if normalized not in options:
             return DecideResult(answer="keep", reason="invalid")
         if normalized == "keep":
             return DecideResult(answer="keep", reason="chosen")
