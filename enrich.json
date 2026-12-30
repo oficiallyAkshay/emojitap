@@ -25,7 +25,7 @@
   },
   {
     "id": "coding-agent-hook",
-    "summary": "Show the status and step emoji in a coding agent's title, reply prefix and status line (Claude Code, Codex, Gemini, Amp)",
+    "summary": "Show the status and step emoji in a coding agent's title, reply prefix and status line (Claude Code, Grok Build, GitHub Copilot CLI, Cursor CLI, Amp, OpenCode)",
     "kind": "additive",
     "test": "test/hook-cli.test.ts"
   },

@@ -288,6 +288,39 @@ test("a 429 with no retry-after on every call rejects within the send timeout", 
   assert.ok(calls.length <= 4);
 });
 
+test("a 429 with no retry-after makes at most 5 calls inside the budget and then throws", async () => {
+  const { fn, calls } = mockFetch(() => ({ status: 429, headers: { "retry-after": "abc" } }));
+  await assert.rejects(() =>
+    github({ token: "t", login: "bot", fetch: fn }).apply({ add: ["eyes"], remove: [] }, issueTarget, {
+      sendTimeoutMs: 100,
+    }),
+  );
+  assert.ok(calls.length <= 5);
+});
+
+test("a 403 rate limit is waited out once and then throws at the budget", async () => {
+  let posts = 0;
+  const { fn, calls } = mockFetch((call) => {
+    if (call.method !== "POST") return { json: [] };
+    posts++;
+    if (posts === 1)
+      return { status: 403, headers: { "retry-after": "0.05" }, json: { message: "rate limit" } };
+    return { json: {} };
+  });
+  await github({ token: "t", login: "bot", fetch: fn }).apply({ add: ["eyes"], remove: [] }, issueTarget);
+  assert.equal(calls.filter((c) => c.method === "POST").length, 2);
+
+  const always = mockFetch((call) =>
+    call.method === "POST" ? { status: 403, headers: { "x-ratelimit-remaining": "0" } } : { json: [] },
+  );
+  await assert.rejects(() =>
+    github({ token: "t", login: "bot", fetch: always.fn }).apply({ add: ["eyes"], remove: [] }, issueTarget, {
+      sendTimeoutMs: 100,
+    }),
+  );
+  assert.equal(always.calls.filter((c) => c.method === "POST").length, 1);
+});
+
 test("GITHUB_REACTION_CONTENTS matches accepts in data/surfaces/github.json", () => {
   const data = JSON.parse(readFileSync(new URL("../data/surfaces/github.json", import.meta.url), "utf8")) as {
     accepts: string[];
