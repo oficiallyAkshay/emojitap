@@ -57,7 +57,7 @@ The decider variables are listed once, in the [CLI reference](docs/reference/cli
   `actionlint`, `spillproof`, `lychee` (own links, offline), `lychee-outside` (warns), `jscpd`
   (warns), `agnix` (warns; checks the agent instruction files), `knip`, `publint`, and `osv-scanner` (blocks only a hole the pull request adds).
   Run `npm run knip`, `npm run publint` and `npm run dupes` locally.
-  Leave the Spillproof pin to the weekly Dependabot group; do not open a pull request that only moves it.
+  The `spillproof` pin moves only in the weekly grouped Dependabot pull request for actions, never in a commit of its own per release, so one week of releases runs CI once.
 - `clonometer.yml`: a scheduled job (every 6 hours) that records this repository's clone count to the
   `badges` branch, which the README's clone badge reads. Needs a `TRAFFIC_TOKEN` repository
   secret, a fine-grained token scoped to this repository, with Contents write and
