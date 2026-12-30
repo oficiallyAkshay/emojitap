@@ -1,5 +1,5 @@
 {
-  "count": 1113,
+  "count": 1105,
   "keywords": {
     "100": [
       "100",
@@ -2274,18 +2274,6 @@
       "eyeglasses",
       "eyewear"
     ],
-    "eyes": [
-      "body",
-      "eye",
-      "face",
-      "googly",
-      "look",
-      "looking",
-      "omg",
-      "peep",
-      "see",
-      "seeing"
-    ],
     "face_palm": [
       "again",
       "bewilder",
@@ -3005,14 +2993,6 @@
       "face",
       "pet"
     ],
-    "hand": [
-      "5",
-      "five",
-      "hand",
-      "high",
-      "raised",
-      "stop"
-    ],
     "hand_with_index_finger_and_thumb_crossed": [
       "<3",
       "crossed",
@@ -3049,13 +3029,6 @@
       "sport",
       "throw",
       "toss"
-    ],
-    "handshake": [
-      "agreement",
-      "deal",
-      "hand",
-      "meeting",
-      "shake"
     ],
     "harp": [
       "cupid",
@@ -6079,12 +6052,6 @@
       "stone",
       "tough"
     ],
-    "rocket": [
-      "launch",
-      "rockets",
-      "space",
-      "travel"
-    ],
     "roll_of_paper": [
       "paper",
       "roll",
@@ -6178,19 +6145,6 @@
       "football",
       "rugby",
       "sport"
-    ],
-    "runner": [
-      "fast",
-      "hurry",
-      "marathon",
-      "move",
-      "person",
-      "quick",
-      "race",
-      "racing",
-      "run",
-      "rush",
-      "speed"
     ],
     "running_shirt_with_sash": [
       "athletics",
@@ -6623,11 +6577,6 @@
       "snow",
       "weather"
     ],
-    "snowman": [
-      "cold",
-      "man",
-      "snow"
-    ],
     "snowman_without_snow": [
       "cold",
       "man",
@@ -6980,18 +6929,6 @@
     "taco": [
       "mexican"
     ],
-    "tada": [
-      "awesome",
-      "birthday",
-      "celebrate",
-      "celebration",
-      "excited",
-      "hooray",
-      "party",
-      "popper",
-      "tada",
-      "woohoo"
-    ],
     "takeout_box": [
       "box",
       "chopsticks",
@@ -7112,16 +7049,6 @@
     ],
     "thermometer": [
       "weather"
-    ],
-    "thinking_face": [
-      "chin",
-      "consider",
-      "face",
-      "hmm",
-      "ponder",
-      "pondering",
-      "thinking",
-      "wondering"
     ],
     "third_place_medal": [
       "3rd",
