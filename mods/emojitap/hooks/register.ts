@@ -18,7 +18,7 @@ const named = atom({ plugin: "emojitap-mod", key: "named" } as const, false);
 // reading .ts files ask once. A pick that fails is dropped, so a later step asks again.
 const picks = new Map<string, Promise<string | null>>();
 // Set once the decider fails for good (no credit, a refused key): no more calls this session.
-let lasting: PermanentFailure | null = null;
+const lasting: PermanentFailure | null = null;
 
 export const register: Register = (on, options) => {
   // Set once in the mod's settings (kept in secure storage); empty leaves the decider out.
