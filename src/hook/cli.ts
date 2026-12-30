@@ -22,7 +22,7 @@ import {
   updateSessionState,
 } from "./session-state.ts";
 import { statusDisplay } from "./status.ts";
-import { decidePick, failureNotice, type FailureReason, type PermanentFailure, pickKey, placeholderDecider } from "./step.ts";
+import { decidePick, type FailureReason, failureNotice, pickKey, placeholderDecider } from "./step.ts";
 
 /** True once any pick has ever been decided this session, shown or still pending. */
 function hasAnyPick(state: { pendingPick?: Pick; lastPick?: Pick }): boolean {
