@@ -476,7 +476,9 @@ async function run(argv: string[]): Promise<number> {
       // SessionStart and UserPromptSubmit show a systemMessage; stderr alone is not shown to the user.
       if (shownEvents.has(eventNameOf(event))) {
         const line = (err instanceof Error ? err.message : String(err)).split("\n")[0];
-        process.stdout.write(JSON.stringify({ systemMessage: line.startsWith("emojitap:") ? line : `emojitap: ${line}` }));
+        process.stdout.write(
+          JSON.stringify({ systemMessage: line.startsWith("emojitap:") ? line : `emojitap: ${line}` }),
+        );
       }
       throw err;
     }
