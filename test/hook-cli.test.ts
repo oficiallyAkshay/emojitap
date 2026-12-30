@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import crypto from "node:crypto";
+import { mkdtemp, readdir, readFile, rm, symlink, utimes, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import os from "node:os";
@@ -234,6 +235,26 @@ test("runHook claude: SessionEnd clears the session's cache", async () => {
   const emojitapDir = path.join(cacheRoot, "emojitap");
   const entries = await readdir(emojitapDir).catch(() => []);
   assert.deepEqual(entries, []);
+});
+
+test("runHook claude: SessionStart removes only session files older than 7 days", async () => {
+  await writeSessionState("old-session", { lastPick: { name: "a", glyph: "x", label: "a" } });
+  await writeSessionState("fresh-session", { lastPick: { name: "a", glyph: "x", label: "a" } });
+  const dir = path.join(cacheRoot, "emojitap");
+  const files = (await readdir(dir)).filter((n) => n.endsWith(".json"));
+  assert.equal(files.length, 2);
+  const eightDays = new Date(Date.now() - 8 * 24 * 60 * 60 * 1000);
+  const oldFile = files.find(
+    (n) => n === `${crypto.createHash("sha256").update("old-session").digest("hex")}.json`,
+  );
+  assert.ok(oldFile);
+  await utimes(path.join(dir, oldFile), eightDays, eightDays);
+
+  await runHook("claude", JSON.stringify({ hook_event_name: "SessionStart", session_id: "new" }), dataDir);
+
+  const left = (await readdir(dir)).filter((n) => n.endsWith(".json"));
+  assert.equal(left.length, 2);
+  assert.ok(!left.includes(oldFile));
 });
 
 test("the synchronous hook never touches the network, even with a model decider selected", async () => {

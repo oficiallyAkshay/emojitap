@@ -13,6 +13,7 @@ import {
   clearSessionState,
   markAgent,
   type Pick,
+  pruneStaleSessions,
   readCachedPick,
   readSessionState,
   runningAgents,
@@ -154,6 +155,7 @@ export async function runHook(
     const output = await handleMessageDisplay(sessionId, input, dataDir);
     return { code: 0, output: JSON.stringify(output) };
   }
+  if (eventName === "SessionStart") await pruneStaleSessions().catch(() => undefined);
   if (eventName === "SessionEnd") {
     if (sessionId) await clearSessionState(sessionId);
     return { code: 0, output: JSON.stringify({}) };

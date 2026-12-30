@@ -6,7 +6,7 @@ import { isOtherAgent, runAgentHook, runAgentStatusline } from "./agents.js";
 import { loadGlyphs } from "./data.js";
 import { selectDecider, settingsProblem } from "./decider-select.js";
 import { eventState, isAgent } from "./events.js";
-import { acquirePickLock, cachePick, clearSessionState, markAgent, readCachedPick, readSessionState, runningAgents, STATE_LOCK_HOLD_MS, updateSessionState, } from "./session-state.js";
+import { acquirePickLock, cachePick, clearSessionState, markAgent, pruneStaleSessions, readCachedPick, readSessionState, runningAgents, STATE_LOCK_HOLD_MS, updateSessionState, } from "./session-state.js";
 import { statusDisplay } from "./status.js";
 import { decidePick, failureNotice, pickKey, placeholderDecider } from "./step.js";
 /** True once any pick has ever been decided this session, shown or still pending. */
@@ -120,6 +120,8 @@ export async function runHook(agent, raw, dataDir) {
         const output = await handleMessageDisplay(sessionId, input, dataDir);
         return { code: 0, output: JSON.stringify(output) };
     }
+    if (eventName === "SessionStart")
+        await pruneStaleSessions().catch(() => undefined);
     if (eventName === "SessionEnd") {
         if (sessionId)
             await clearSessionState(sessionId);

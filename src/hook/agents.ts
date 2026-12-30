@@ -1,6 +1,11 @@
 import type { State } from "../types.ts";
 import { type Agent, eventState } from "./events.ts";
-import { clearSessionState, readSessionState, updateSessionState } from "./session-state.ts";
+import {
+  clearSessionState,
+  pruneStaleSessions,
+  readSessionState,
+  updateSessionState,
+} from "./session-state.ts";
 import { statusDisplay } from "./status.ts";
 import { decidePick, placeholderDecider } from "./step.ts";
 
@@ -112,6 +117,8 @@ export async function runAgentHook(
   const state = event.event === undefined ? undefined : eventState(agent, event.event);
   let shown: Shown | undefined;
 
+  if (event.event && /^session[._]?start$/i.test(event.event))
+    await pruneStaleSessions().catch(() => undefined);
   if (event.sessionId && event.event === adapter.sessionEnd) {
     await clearSessionState(event.sessionId);
   } else if (event.sessionId && state) {
