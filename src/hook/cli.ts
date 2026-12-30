@@ -451,15 +451,35 @@ export async function main(argv: string[]): Promise<number> {
   }
 }
 
+const shownEvents = new Set(["SessionStart", "UserPromptSubmit"]);
+
+function eventNameOf(raw: string): string {
+  try {
+    const name = (JSON.parse(raw) as { hook_event_name?: unknown }).hook_event_name;
+    return typeof name === "string" ? name : "";
+  } catch {
+    return "";
+  }
+}
+
 async function run(argv: string[]): Promise<number> {
   const [command, ...rest] = argv;
   if (command === "hook") {
     // Amp's plugin shell has no stdin, so its plugin passes the event in EMOJITAP_EVENT
     // (an environment variable, unlike an argument, is not readable by other users).
     const event = process.env.EMOJITAP_EVENT ?? (await readStdin());
-    const { code, output } = await runHook(rest[0] ?? "", event);
-    if (output) process.stdout.write(output);
-    return code;
+    try {
+      const { code, output } = await runHook(rest[0] ?? "", event);
+      if (output) process.stdout.write(output);
+      return code;
+    } catch (err) {
+      // SessionStart and UserPromptSubmit show a systemMessage; stderr alone is not shown to the user.
+      if (shownEvents.has(eventNameOf(event))) {
+        const line = (err instanceof Error ? err.message : String(err)).split("\n")[0];
+        process.stdout.write(JSON.stringify({ systemMessage: line.startsWith("emojitap:") ? line : `emojitap: ${line}` }));
+      }
+      throw err;
+    }
   }
   if (command === "pick") {
     const { code, output } = await runPick(await readStdin(), undefined, rest.includes("--print"));
