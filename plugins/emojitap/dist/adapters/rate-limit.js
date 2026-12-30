@@ -40,3 +40,24 @@ export async function withBudget(attempt, onExhausted, budgetMs) {
         }
     }
 }
+// The apply skeleton Slack and GitHub share. One deadline covers every call in the apply (not a
+// fresh budget per call). When the target is marked for a resync, `resync` runs first and the mark
+// is cleared once it succeeds. Any error, in the resync or in `run`, marks the target again, since
+// it may now hold only some of the ops, and is rethrown.
+export async function applyWithResync(args) {
+    const { key, needsResync, resync, run } = args;
+    const deadline = Date.now() + (args.sendTimeoutMs ?? 60_000);
+    const left = () => deadline - Date.now();
+    try {
+        let resynced;
+        if (needsResync.has(key)) {
+            resynced = await resync(left);
+            needsResync.delete(key);
+        }
+        await run(left, resynced);
+    }
+    catch (err) {
+        needsResync.add(key);
+        throw err;
+    }
+}
