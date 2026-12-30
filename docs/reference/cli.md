@@ -29,11 +29,19 @@ than those six exits 1 with no output.
 
 ## `emojitap pick [--print]`
 
-Reads a `PreToolUse`-shaped payload (`tool_name`, `tool_input`, `session_id`) and, using the
-decider selected by `EMOJITAP_DECIDER` (see [deciders](deciders.md)), stores one emoji name
-for the session's next reply prefix. Runs asynchronously and writes no stdout by default;
-with `--print` (the Claude Code mod's call) it also prints the pick as one line of JSON. A session-scoped
-lock (`acquirePickLock`) keeps concurrent tool calls from racing on the same pick.
+Reads a `PreToolUse`-shaped payload (`tool_name`, `tool_input`, `session_id`) and asks the
+decider selected by `EMOJITAP_DECIDER` (see [deciders](deciders.md)) for one emoji.
+
+- Under a model decider (`decider` or `openai-style`), it stores the emoji name in the session
+  file for the next reply prefix, when a session file already exists. It writes no stdout unless
+  you pass `--print`, which also prints the pick as one line of JSON (the Claude Code mod's call).
+- Under the default `keywords` decider, it stores nothing and prints nothing, even with
+  `--print`: the hook already set that pick synchronously.
+- With no `session_id`, a settings problem, or a decider that already failed this session, it
+  stores and prints nothing.
+
+The hook starts it detached only for a model decider. A session-scoped lock (`acquirePickLock`)
+keeps concurrent tool calls from racing on the same pick.
 
 ## `emojitap statusline`
 
@@ -52,6 +60,8 @@ exits 0. `emojitap --version` prints the package version and exits 0. An unknown
 prints the list on stderr and exits 1.
 
 ## Environment variables
+
+This table is the one list of decider variables; other pages link here.
 
 | Variable | Used by | Default |
 | --- | --- | --- |
