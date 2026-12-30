@@ -9,7 +9,10 @@ describe("ci workflow npm cache", () => {
   test("saves the npm download cache on main only", () => {
     const saves = file.match(/actions\/cache\/save@/g) ?? [];
     assert.equal(saves.length, 1);
-    assert.match(node, /actions\/cache\/save@[0-9a-f]{40}[^\n]*\n\s+if: \$\{\{ github\.ref == 'refs\/heads\/main' &&/);
+    assert.match(
+      node,
+      /actions\/cache\/save@[0-9a-f]{40}[^\n]*\n\s+if: \$\{\{ github\.ref == 'refs\/heads\/main' &&/,
+    );
   });
   test("pull requests restore the cache without a save", () => {
     assert.match(node, /actions\/cache\/restore@[0-9a-f]{40}/);
