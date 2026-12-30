@@ -2,7 +2,7 @@ import { eventState } from "./events.js";
 import { clearSessionState, pruneStaleSessions, readSessionState, updateSessionState, } from "./session-state.js";
 import { statusDisplay } from "./status.js";
 import { decidePick, placeholderDecider } from "./step.js";
-const text = (value) => (typeof value === "string" ? value : undefined);
+export const text = (value) => (typeof value === "string" ? value : undefined);
 const record = (value) => value && typeof value === "object" ? value : undefined;
 /** "stop" + "completed" → "stop:completed": an outcome the agent reports as a field, not an event name. */
 const withOutcome = (event, outcome) => typeof outcome === "string" ? `${text(event)}:${outcome}` : text(event);

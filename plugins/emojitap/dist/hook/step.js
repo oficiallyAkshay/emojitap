@@ -2,15 +2,8 @@ import { funOptions } from "../core.js";
 import { keywords } from "../deciders/keywords.js";
 import { loadGlyphs, loadVocabNames } from "./data.js";
 import { isIgnoredTool, kindLabel, redactStep } from "./redact.js";
+export { pickKey } from "./redact.js";
 import { TERMINAL_SURFACE } from "./status.js";
-/**
- * The key a model pick is reused under for the session: the step's kind and redacted
- * detail with the tool's own name ("read Read ts"), so two MCP tools never share a pick, so 40 agents reading .ts files cost one model call.
- */
-export function pickKey(toolName, toolInput) {
-    const step = toolName ? redactStep(toolName, toolInput) : { tool: "step", kind: "think", detail: "step" };
-    return `${step.kind} ${step.tool} ${step.detail}`;
-}
 /** The one line a user sees when the chosen model decider fails for good. */
 export function failureNotice(reason) {
     return reason === "out_of_credit"
