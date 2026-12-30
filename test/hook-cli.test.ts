@@ -42,6 +42,8 @@ const VOCAB_NAMES = Object.keys(GLYPHS);
 let dataDir: string;
 let cacheRoot: string;
 let originalXdgCacheHome: string | undefined;
+let originalUrl: string | undefined;
+let originalModel: string | undefined;
 let originalDecider: string | undefined;
 let originalFetch: typeof fetch;
 
@@ -64,6 +66,10 @@ beforeEach(async () => {
 
   originalDecider = process.env.EMOJITAP_DECIDER;
   originalFetch = globalThis.fetch;
+  originalUrl = process.env.EMOJITAP_DECIDER_URL;
+  originalModel = process.env.EMOJITAP_DECIDER_MODEL;
+  process.env.EMOJITAP_DECIDER_URL = "http://localhost:9/v1";
+  process.env.EMOJITAP_DECIDER_MODEL = "stub";
 });
 
 afterEach(async () => {
@@ -72,6 +78,10 @@ afterEach(async () => {
   if (originalDecider === undefined) delete process.env.EMOJITAP_DECIDER;
   else process.env.EMOJITAP_DECIDER = originalDecider;
   globalThis.fetch = originalFetch;
+  if (originalUrl === undefined) delete process.env.EMOJITAP_DECIDER_URL;
+  else process.env.EMOJITAP_DECIDER_URL = originalUrl;
+  if (originalModel === undefined) delete process.env.EMOJITAP_DECIDER_MODEL;
+  else process.env.EMOJITAP_DECIDER_MODEL = originalModel;
   await rm(dataDir, { recursive: true, force: true });
   await rm(cacheRoot, { recursive: true, force: true });
 });

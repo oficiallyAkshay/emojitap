@@ -120,7 +120,11 @@ function checkedState(raw: Record<string, unknown>): SessionState {
   if (isText(raw.lastPrefixedMessageId)) state.lastPrefixedMessageId = raw.lastPrefixedMessageId;
   if (isText(raw.call)) state.call = raw.call;
   if (isText(raw.queuedCall)) state.queuedCall = raw.queuedCall;
-  if (raw.deciderFailed === "out_of_credit" || raw.deciderFailed === "rejected" || raw.deciderFailed === "settings")
+  if (
+    raw.deciderFailed === "out_of_credit" ||
+    raw.deciderFailed === "rejected" ||
+    raw.deciderFailed === "settings"
+  )
     state.deciderFailed = raw.deciderFailed;
   if (isText(raw.notice)) state.notice = raw.notice;
   return state;

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { VERSION } from "../index.js";
 import { isOtherAgent, runAgentHook, runAgentStatusline } from "./agents.js";
 import { loadGlyphs } from "./data.js";
-import { selectDecider } from "./decider-select.js";
+import { selectDecider, settingsProblem } from "./decider-select.js";
 import { eventState, isAgent } from "./events.js";
 import { acquirePickLock, cachePick, clearSessionState, markAgent, readCachedPick, readSessionState, runningAgents, STATE_LOCK_HOLD_MS, updateSessionState, } from "./session-state.js";
 import { statusDisplay } from "./status.js";
@@ -182,6 +182,7 @@ export async function runHook(agent, raw, dataDir) {
     // default this fast path handles, regardless of which event fires it.
     const decider = eventName === "PostToolUse" || eventName === "PostToolUseFailure" ? await selectDecider() : undefined;
     const seedsPick = decider !== undefined && decider.defaultDeadlineMs === 0;
+    let notice;
     let status = stateDisplay
         ? { glyph: stateDisplay.glyph, label: stateDisplay.label }
         : undefined;
@@ -189,7 +190,9 @@ export async function runHook(agent, raw, dataDir) {
         // One atomic read-decide-write: see the comment on updateSessionState's only
         // other caller group, handleMessageDisplay, for why this can't be a plain
         // read-then-write pair.
-        await updateSessionState(sessionId, async (prior) => {
+        await updateSessionState(sessionId, async (recorded) => {
+            const problem = settingsProblem();
+            const prior = problem ? withFailure(recorded, "settings", problem.message) : recorded;
             const placeholder = isStepStart
                 ? await decidePick(placeholderDecider, toolName, toolInput, hasAnyPick(prior), dataDir)
                 : undefined;
@@ -204,15 +207,29 @@ export async function runHook(agent, raw, dataDir) {
                 const step = isStepStart ? placeholder : pick;
                 status = step ? { glyph: step.glyph, label: step.label } : prior.status;
             }
+            // A recorded failure is shown once, on the next event Claude Code lets answer with a message.
+            const showsNotice = eventName === "PostToolUse" || eventName === "UserPromptSubmit";
+            notice = showsNotice ? prior.notice : undefined;
+            const kept = { ...prior };
+            if (showsNotice)
+                delete kept.notice;
             return {
-                ...prior,
+                ...kept,
                 ...(status ? { status } : {}),
                 ...(pick ? { pickQueue: [...(prior.pickQueue ?? []), pick] } : {}),
                 ...(eventName === "PreToolUse" ? { call: asString(input.tool_use_id) } : {}),
             };
         });
     }
-    return { code: 0, output: await titleOutput(status, sessionId, dataDir) };
+    const title = await titleOutput(status, sessionId, dataDir);
+    return {
+        code: 0,
+        output: notice ? JSON.stringify({ ...JSON.parse(title), systemMessage: notice }) : title,
+    };
+}
+/** The state with a decider failure recorded, once: a failure already recorded stays as it was. */
+function withFailure(state, reason, message) {
+    return state.deciderFailed ? state : { ...state, deciderFailed: reason, notice: message };
 }
 /**
  * Decides a model pick for one step and writes it to the session file. With `print`
@@ -230,6 +247,13 @@ export async function runPick(raw, dataDir, print = false) {
     const sessionId = asString(input.session_id) ?? "";
     if (!sessionId)
         return { code: 0, output: "" };
+    const problem = settingsProblem();
+    if (problem) {
+        await updateSessionState(sessionId, (state) => withFailure(state, "settings", problem.message), {
+            create: false,
+        });
+        return { code: 0, output: "" };
+    }
     const decider = await selectDecider();
     // A zero-deadline decider (the default keywords decider) is exactly the one
     // runHook's PostToolUse fast path already ran synchronously with an identical,
@@ -269,13 +293,10 @@ async function decideOnce(sessionId, key, decider, toolName, toolInput, dataDir)
             failure = r;
         });
         if (failure) {
-            let first = false;
-            await updateSessionState(sessionId, (state) => {
-                first = !state.deciderFailed;
-                return state.deciderFailed ? state : { ...state, deciderFailed: failure };
-            }, { create: false });
-            if (first)
-                process.stderr.write(`${failureNotice(failure)}\n`);
+            const reason = failure;
+            await updateSessionState(sessionId, (state) => withFailure(state, reason, failureNotice(reason)), {
+                create: false,
+            });
         }
         if (pick)
             await cachePick(sessionId, key, pick);
