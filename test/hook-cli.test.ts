@@ -560,7 +560,7 @@ test("the CLI runs when started through a symlink, as an npm bin link starts it"
   assert.notEqual(stdout, "");
 });
 
-test("a hook that fails exits 0 with no output and one line on stderr", async () => {
+test("a hook that fails exits 0 with a systemMessage and one line on stderr", async () => {
   const sessionId = "broken-cache";
   await writeSessionState(sessionId, {});
   const emojitapDir = path.join(cacheRoot, "emojitap");
@@ -575,7 +575,7 @@ test("a hook that fails exits 0 with no output and one line on stderr", async ()
     JSON.stringify({ hook_event_name: "SessionStart", session_id: sessionId }),
   );
   assert.equal(code, 0);
-  assert.equal(stdout, "");
+  assert.match(JSON.parse(stdout).systemMessage, /^emojitap: .*symlink/);
   assert.match(stderr, /^emojitap: .*symlink.*\n$/);
   assert.equal(stderr.trimEnd().split("\n").length, 1);
 });
@@ -1088,4 +1088,37 @@ test("handleMessageDisplay with an empty session id writes no state file", async
   const dir = path.join(process.env.XDG_CACHE_HOME ?? "", "emojitap");
   const names = await readdir(dir).catch(() => [] as string[]);
   assert.equal(names.filter((n) => n.endsWith(".json")).length, 0);
+});
+
+test("main prints a systemMessage when a prompt hook cannot write its cache", async () => {
+  const blocker = path.join(cacheRoot, "not-a-folder");
+  await writeFile(blocker, "x");
+  const savedCache = process.env.XDG_CACHE_HOME;
+  const savedEvent = process.env.EMOJITAP_EVENT;
+  process.env.XDG_CACHE_HOME = blocker;
+  process.env.EMOJITAP_EVENT = JSON.stringify({
+    hook_event_name: "UserPromptSubmit",
+    session_id: "s-unwritable",
+    prompt: "hello",
+  });
+  const written: string[] = [];
+  const realWrite = process.stdout.write;
+  const realErr = process.stderr.write;
+  process.stdout.write = ((chunk: string) => {
+    written.push(String(chunk));
+    return true;
+  }) as typeof process.stdout.write;
+  process.stderr.write = (() => true) as typeof process.stderr.write;
+  try {
+    assert.equal(await main(["hook", "claude"]), 0);
+  } finally {
+    process.stdout.write = realWrite;
+    process.stderr.write = realErr;
+    if (savedCache === undefined) delete process.env.XDG_CACHE_HOME;
+    else process.env.XDG_CACHE_HOME = savedCache;
+    if (savedEvent === undefined) delete process.env.EMOJITAP_EVENT;
+    else process.env.EMOJITAP_EVENT = savedEvent;
+  }
+  const message = JSON.parse(written.join("")).systemMessage;
+  assert.match(message, /^emojitap: /);
 });
