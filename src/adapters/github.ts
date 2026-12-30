@@ -1,5 +1,5 @@
 // GitHub adapter for issues, pull requests (both are "issues" to this API) and their comments.
-import { RateLimitError, retryAfterMs, withBudget } from "./rate-limit.ts";
+import { applyWithResync, RateLimitError, retryAfterMs, withBudget } from "./rate-limit.ts";
 import type { Adapter, Fetch, Ops } from "./types.ts";
 
 export type GithubTarget =
@@ -157,55 +157,50 @@ export function github({ token, login, fetch: fetchFn = fetch }: GithubOptions):
 
       const path = reactionsPath(target);
       const key = JSON.stringify(target);
-      // One deadline shared by every call in this apply().
-      const deadline = Date.now() + (opts?.sendTimeoutMs ?? 60_000);
-      const left = () => deadline - Date.now();
-
-      try {
-        let add = ops.add;
-        if (needsResync.has(key)) {
-          // A failed apply may have left some ops done: skip adds that already landed.
+      await applyWithResync<string[]>({
+        key,
+        needsResync,
+        sendTimeoutMs: opts?.sendTimeoutMs,
+        // A failed apply may have left some ops done: read what landed so those adds are skipped.
+        resync: async (left) => {
           const login = await resolveLogin();
-          const have = (await listReactions(target, undefined, left(), key))
+          return (await listReactions(target, undefined, left(), key))
             .filter((r) => r.user.login === login)
             .map((r) => r.content);
-          add = add.filter((c) => !have.includes(c));
-          needsResync.delete(key);
-        }
+        },
+        run: async (left, have) => {
+          const add = have ? ops.add.filter((c) => !have.includes(c)) : ops.add;
+          for (const content of add) {
+            const res = await send(
+              `${BASE_URL}${path}`,
+              {
+                method: "POST",
+                headers: { ...headers(), "Content-Type": "application/json" },
+                body: JSON.stringify({ content }),
+              },
+              left(),
+              key,
+            );
+            if (!res.ok) throw new Error(`github add reaction failed: ${res.status}`);
+          }
 
-        for (const content of add) {
-          const res = await send(
-            `${BASE_URL}${path}`,
-            {
-              method: "POST",
-              headers: { ...headers(), "Content-Type": "application/json" },
-              body: JSON.stringify({ content }),
-            },
-            left(),
-            key,
-          );
-          if (!res.ok) throw new Error(`github add reaction failed: ${res.status}`);
-        }
-
-        if (ops.remove.length > 0) {
-          const login = await resolveLogin();
-          for (const content of ops.remove) {
-            const reactions = await listReactions(target, content, left(), key);
-            for (const r of reactions.filter((reaction) => reaction.user.login === login)) {
-              const res = await send(
-                `${BASE_URL}${path}/${r.id}`,
-                { method: "DELETE", headers: headers() },
-                left(),
-                key,
-              );
-              if (!res.ok) throw new Error(`github remove reaction failed: ${res.status}`);
+          if (ops.remove.length > 0) {
+            const login = await resolveLogin();
+            for (const content of ops.remove) {
+              const reactions = await listReactions(target, content, left(), key);
+              for (const r of reactions.filter((reaction) => reaction.user.login === login)) {
+                const res = await send(
+                  `${BASE_URL}${path}/${r.id}`,
+                  { method: "DELETE", headers: headers() },
+                  left(),
+                  key,
+                );
+                if (!res.ok) throw new Error(`github remove reaction failed: ${res.status}`);
+              }
             }
           }
-        }
-      } catch (err) {
-        needsResync.add(key);
-        throw err;
-      }
+        },
+      });
     },
   };
 }
