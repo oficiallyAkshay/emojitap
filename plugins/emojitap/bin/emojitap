@@ -11,6 +11,15 @@ script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
 bundled_cli="$script_dir/../dist/hook/cli.js"
 repo_root_cli="$script_dir/../../../dist/hook/cli.js"
 
+# The async `pick` start does nothing under the default keywords decider (it is only for a
+# model decider), so skip the sh and node spawn. `pick --print` (the mod's call) still runs.
+if [ "${1:-}" = "pick" ] && [ $# -eq 1 ]; then
+  case "${EMOJITAP_DECIDER:-}" in
+    decider | openai-style) ;;
+    *) cat >/dev/null 2>&1 || true; exit 0 ;;
+  esac
+fi
+
 cli=""
 if [ -f "$bundled_cli" ]; then
   cli="$bundled_cli"

@@ -4,7 +4,7 @@
 import { mkdirSync, watch } from "node:fs";
 import { Plugin, usePlugin } from "@opencode/plugin/tui";
 import { createSignal, onCleanup } from "solid-js";
-import { cacheDir } from "../../src/hook/session-state.ts";
+import { cacheDir, isSessionFile } from "../../src/hook/session-state.ts";
 import { currentStep, record } from "./emojitap.ts";
 
 /** emojitap's session-state directory (src/hook/session-state.ts); every hook write lands here. */
@@ -30,7 +30,9 @@ function Step(props: { sessionID: string }) {
   // Reread when a hook writes the session file, not on every server event (which
   // includes each streamed text delta).
   mkdirSync(STATE_DIR, { recursive: true, mode: 0o700 });
-  const watcher = watch(STATE_DIR, () => void refresh());
+  const watcher = watch(STATE_DIR, (_event, filename) => {
+    if (isSessionFile(filename, props.sessionID)) void refresh();
+  });
   // The run's end has no server hook; the CLI's own event records it.
   const stopDone = context.data.on("session.execution.succeeded", () =>
     record({ event: "session.execution.succeeded", sessionID: props.sessionID }),
