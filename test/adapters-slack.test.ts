@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { slack } from "../src/adapters/slack.ts";
+import { CACHE_MAX, slack } from "../src/adapters/slack.ts";
 
 type Call = { method: string; path: string; body: unknown; headers: Record<string, string> };
 
@@ -291,4 +291,23 @@ test("the cache holds at most 1000 entries, oldest out", async () => {
   await adapter.apply({ add: ["eyes"], remove: [] }, { channel: "C", ts: "0.1" });
   await adapter.apply({ add: ["eyes"], remove: [] }, { channel: "C", ts: "1000.1" });
   assert.ok(calls.length > before);
+});
+
+test("a 429 with no retry-after is fetched once per one-second floor interval", async () => {
+  const { fn, calls } = mockFetch(() => ({ status: 429 }));
+  const started = Date.now();
+  await assert.rejects(() =>
+    slack({ token: "t", fetch: fn }).apply({ add: ["eyes"], remove: [] }, target, { sendTimeoutMs: 2500 }),
+  );
+  assert.equal(calls.length, 3);
+  assert.ok(Date.now() - started >= 2000);
+});
+
+test("applying to more targets than the cap keeps the cache at the cap", async () => {
+  const { fn } = mockFetch(() => ({ json: { ok: true } }));
+  const adapter = slack({ token: "t", fetch: fn });
+  for (let i = 0; i < CACHE_MAX + 5; i++) {
+    await adapter.apply({ add: ["eyes"], remove: [] }, { channel: "C", ts: `${i}.1` });
+  }
+  assert.equal(adapter.cacheSize(), CACHE_MAX);
 });

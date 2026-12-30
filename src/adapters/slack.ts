@@ -21,6 +21,8 @@ interface SlackApplyOptions {
 export interface SlackAdapter extends Adapter<SlackTarget> {
   apply(ops: Ops, target: SlackTarget, opts?: SlackApplyOptions): Promise<void>;
   read(target: SlackTarget): Promise<string[]>;
+  // Number of targets whose reactions are cached; never above CACHE_MAX.
+  cacheSize(): number;
 }
 
 const BASE_URL = "https://slack.com/api";
@@ -29,7 +31,7 @@ function stripSkinTone(name: string): string {
   return name.replace(/::skin-tone-\d+$/, "");
 }
 
-const CACHE_MAX = 1000;
+export const CACHE_MAX = 1000;
 
 export function slack({ token, fetch: fetchFn = fetch }: SlackOptions): SlackAdapter {
   let botUserId: string | null = null;
@@ -105,6 +107,8 @@ export function slack({ token, fetch: fetchFn = fetch }: SlackOptions): SlackAda
   }
 
   return {
+    cacheSize: () => cache.size,
+
     read(target) {
       return readRaw(target);
     },
