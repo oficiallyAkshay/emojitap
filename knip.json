@@ -12,6 +12,9 @@
     "eval/**/*.mjs",
     "spec/**/*.ts"
   ],
+  "ignoreBinaries": [
+    "emojitap"
+  ],
   "ignoreDependencies": [
     "emojibase-data"
   ]
