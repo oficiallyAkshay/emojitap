@@ -53,7 +53,7 @@ The decider variables are listed once, in the [CLI reference](docs/reference/cli
   (pytest and the Python conformance run, across Python 3.11/3.12/3.14 on `main`), a `node` job
   (lint, `check-dist`, coverage, the TypeScript conformance run, across Node 22/24 on `main`),
   and a gating `ci` job. The branch ruleset requires `ci` and `repo-checks`; both must pass before a pull request merges.
-- `repo-checks.yml`: one `repo-checks` job on every pull request, one step per tool: `zizmor`,
+- `repo-checks.yml`: two parallel jobs (`workflow-checks`, `code-checks`) and a gate job `repo-checks` that needs both, on every pull request, one step per tool: `zizmor`,
   `actionlint`, `spillproof`, `lychee` (own links, offline), `lychee-outside` (warns), `jscpd`
   (warns), `agnix` (warns; checks the agent instruction files), `knip`, `publint`, and `osv-scanner` (its own job; blocks only a hole the pull request adds).
   Run `npm run knip`, `npm run publint` and `npm run dupes` locally.
