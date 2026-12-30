@@ -207,6 +207,29 @@ test("updateSessionState serializes two overlapping calls instead of losing one'
   assert.ok(name === "firstsecond" || name === "secondfirst");
 });
 
+test("20 hooks against one stale lock leave exactly one holder, in 50 runs", async () => {
+  for (let run = 0; run < 50; run++) {
+    const call = `stress-${run}`;
+    await writeLock(lockPath("session-stress", call), String(deadPid()));
+    let holders = 0;
+    let maxHolders = 0;
+    let acquired = 0;
+    await Promise.all(
+      Array.from({ length: 20 }, async () => {
+        const release = await acquirePickLock("session-stress", call, 3000);
+        if (!release) return;
+        acquired++;
+        maxHolders = Math.max(maxHolders, ++holders);
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        holders--;
+        await release();
+      }),
+    );
+    assert.equal(maxHolders, 1, `run ${run}: ${maxHolders} holders at once`);
+    assert.equal(acquired, 20, `run ${run}: every hook got its turn`);
+  }
+});
+
 function stem(id: string): string {
   return crypto.createHash("sha256").update(id).digest("hex");
 }
