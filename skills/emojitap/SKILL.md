@@ -19,10 +19,8 @@ Install the plugin from this repository's marketplace:
 /plugin install emojitap@emojitap
 ```
 
-This wires `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`,
-`PostToolUseFailure`, `SubagentStart`, `SubagentStop`, `Notification`, `MessageDisplay`,
-`Stop`, `StopFailure` and `SessionEnd` (twelve hooks) to `emojitap hook claude`, plus an async `emojitap pick` on `PreToolUse`
-for a per-step emoji. See `plugins/emojitap/hooks/hooks.json`.
+This wires every hook event to `emojitap hook claude`, plus an async `emojitap pick` on
+`PreToolUse` for a per-step emoji. The hook list is in `docs/guides/claude-code.md`.
 
 To also show the current state in your terminal's status line, add to your own
 `settings.json`:
@@ -55,6 +53,6 @@ shapes used by the Slack, GitHub and callback adapters.
 ## Choosing a decider
 
 `EMOJITAP_DECIDER` selects how the per-step emoji is picked: `keywords` (default, no
-network), `decider` (needs `EMOJITAP_DECIDER_API_KEY`), or `openai-style` (needs
-`EMOJITAP_DECIDER_URL`, `EMOJITAP_DECIDER_KEY`, `EMOJITAP_DECIDER_MODEL`). Setting
-`OPENAI_API_KEY` alone never turns a model decider on.
+network), `decider` or `openai-style`. The variables each one needs are listed once, in
+`docs/reference/cli.md` (Environment variables). `OPENAI_API_KEY` alone never turns a
+model decider on.

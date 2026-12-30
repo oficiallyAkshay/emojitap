@@ -27,7 +27,7 @@ TypeScript:
 ```
 npm run lint        # biome check .
 npm run build        # tsc, then bundle the Claude Code plugin's dist/data copies
-npm run check-dist   # build, then fail if dist/ or plugins/emojitap/{dist,data} differ
+npm run check-dist   # build, then fail if dist/, plugins/emojitap/{dist,data}, site/vendor/emojitap or site/data differ
 npm test             # node --test over test/**/*.test.ts
 npm run coverage      # the same tests, gated at 70% lines/branches/functions
 npm run spec          # the shared conformance suite, TypeScript side
@@ -45,8 +45,7 @@ uv run pre-commit run --all-files   # ruff, actionlint, zizmor: the same hooks C
 
 ## Settings
 
-`EMOJITAP_DECIDER`, `EMOJITAP_DECIDER_API_KEY`, `EMOJITAP_DECIDER_URL`, `EMOJITAP_DECIDER_KEY`,
-`EMOJITAP_DECIDER_MODEL`: see [CLI reference](docs/reference/cli.md).
+The decider variables are listed once, in the [CLI reference](docs/reference/cli.md#environment-variables).
 
 ## Workflows (`.github/workflows/`)
 

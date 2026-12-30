@@ -4,7 +4,7 @@ Status mode needs no credential and makes no network call: it maps a state strai
 reaction name from a `Surface` table.
 
 Fun mode's per-step pick needs a credential only when `EMOJITAP_DECIDER` is set to `decider` or
-`openai-style`; each sends `EMOJITAP_DECIDER_API_KEY` or `EMOJITAP_DECIDER_KEY` as that one request's
+`openai-style`; each sends its key (see [the CLI reference](cli.md#environment-variables)) as that one request's
 own bearer token, to the configured endpoint only. Setting `OPENAI_API_KEY` alone never turns a
 model decider on. The `keywords` decider (the default) never makes a network call.
 
