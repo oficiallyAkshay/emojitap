@@ -7,10 +7,18 @@
 import type { DecideResult, Decider, Mode, Ops, State, Surface, TapEvent } from "./types.ts";
 
 const SURFACE_STATES: readonly State[] = [
-  "queued", "running", "waiting_on_you", "waiting_on_others", "blocked", "stopped", "failed", "done",
+  "queued",
+  "running",
+  "waiting_on_you",
+  "waiting_on_others",
+  "blocked",
+  "stopped",
+  "failed",
+  "done",
 ];
 
-const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");
+const isStringArray = (v: unknown): v is string[] =>
+  Array.isArray(v) && v.every((x) => typeof x === "string");
 
 /** Checks a parsed Surface file and returns it typed; throws a TypeError naming the first fault. */
 export function parseSurface(value: unknown): Surface {
@@ -22,7 +30,8 @@ export function parseSurface(value: unknown): Surface {
   if (typeof v.name !== "string" || v.name === "") fail("name must be a non-empty string");
   if (v.accepts !== "any" && !isStringArray(v.accepts)) fail('accepts must be "any" or a list of names');
   const status = v.status;
-  if (typeof status !== "object" || status === null || Array.isArray(status)) fail("status must be an object");
+  if (typeof status !== "object" || status === null || Array.isArray(status))
+    fail("status must be an object");
   for (const state of SURFACE_STATES) {
     const entry = (status as Record<string, unknown>)[state];
     if (entry !== null && typeof entry !== "string") fail(`status.${state} must be a name or null`);
@@ -31,7 +40,12 @@ export function parseSurface(value: unknown): Surface {
   if (v.slots !== 1 && v.slots !== 2) fail("slots must be 1 or 2");
   if (v.glyphs !== undefined) {
     const g = v.glyphs;
-    if (typeof g !== "object" || g === null || Array.isArray(g) || !Object.values(g).every((x) => typeof x === "string")) {
+    if (
+      typeof g !== "object" ||
+      g === null ||
+      Array.isArray(g) ||
+      !Object.values(g).every((x) => typeof x === "string")
+    ) {
       fail("glyphs must map names to strings");
     }
   }
