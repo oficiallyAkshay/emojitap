@@ -5,6 +5,8 @@
 # Footfall reads the Clonometer ledger from the ledger branch with no token, so it works only on a public repository.
 # The guard job checks both first. On a private repository, or until the ledger can be read, the footfall job is
 # skipped and the run passes. A run with no observation would end red, which is why the guard comes first.
+# A ledger that stays unreadable for more than 3 days after the last stored count fails the guard, so a ledger that is
+# gone for good does not stop the count silently.
 name: footfall
 
 on:
@@ -39,6 +41,14 @@ jobs:
           else
             echo "present=false" >> "$GITHUB_OUTPUT"
             echo "No Clonometer ledger could be read yet: Footfall skipped"
+            last="$(gh api "repos/${REPOSITORY}/commits/footfall" --jq .commit.committer.date 2>/dev/null || true)"
+            if [ -n "$last" ]; then
+              age="$(node -e 'console.log(Math.floor((Date.now() - Date.parse(process.argv[1])) / 864e5))' "$last")"
+              if [ "$age" -gt 3 ]; then
+                echo "::error::The Clonometer ledger has been unreadable for ${age} days since the last stored count"
+                exit 1
+              fi
+            fi
           fi
 
   footfall:
