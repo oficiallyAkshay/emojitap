@@ -3,13 +3,13 @@
 // request and two-step subgroup pick; test/mod.test.ts fails the build when the two send
 // different requests or read an answer differently.
 
-import { MAX_OPTIONS, RUBRIC } from "./constants.ts";
+import { DEADLINE_MS, MAX_OPTIONS, RUBRIC } from "./constants.ts";
 import type { PermanentFailure } from "./notice.ts";
 import { OPTIONS } from "./vocab.ts";
 
 type Http = (
   url: string,
-  init: { method: string; headers: Record<string, string>; body: string },
+  init: { method: string; headers: Record<string, string>; body: string; signal?: AbortSignal },
 ) => Promise<{ status: number; ok: boolean; text: string }>;
 type Choice = { choice: string; probabilities: Record<string, number> };
 
@@ -32,6 +32,7 @@ export async function deciderGlyph(
   step: string,
   onFailure?: (reason: PermanentFailure) => void,
 ): Promise<string | null> {
+  const deadlineAt = Date.now() + DEADLINE_MS;
   let labels = [...GLYPHS.keys()];
   if (labels.length > MAX_OPTIONS) {
     const group = await ask(
@@ -40,6 +41,7 @@ export async function deciderGlyph(
       step,
       `${RUBRIC} Pick the category holding that emoji.`,
       GROUP_CRITERIA,
+      deadlineAt,
       onFailure,
     );
     if (!group || !GROUPS.has(group.choice)) return null;
@@ -51,6 +53,7 @@ export async function deciderGlyph(
     step,
     RUBRIC,
     Object.fromEntries(labels.map((label) => [label, null])),
+    deadlineAt,
     onFailure,
   );
   return (final && GLYPHS.get(final.choice)) ?? null;
@@ -62,9 +65,22 @@ async function ask(
   state: string,
   instructions: string,
   criteria: Record<string, string | null>,
+  deadlineAt: number,
   onFailure?: (reason: PermanentFailure) => void,
 ): Promise<Choice | null> {
-  const res = await http(ENDPOINT, {
+  // One deadline for the whole pick, as the library's decider has: the request is aborted, and
+  // the race ends the wait even when the host's fetch ignores the signal.
+  const remainingMs = deadlineAt - Date.now();
+  if (remainingMs <= 0) return null;
+  const abort = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const expired = new Promise<null>((resolve) => {
+    timer = setTimeout(() => {
+      abort.abort();
+      resolve(null);
+    }, remainingMs);
+  });
+  const request = http(ENDPOINT, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${key}`,
@@ -75,7 +91,12 @@ async function ask(
       state,
       questions: { pick: { type: "choice", instructions, criteria } },
     }),
+    signal: abort.signal,
   });
+  const res = await Promise.race([request, expired])
+    .catch(() => null)
+    .finally(() => clearTimeout(timer));
+  if (!res) return null;
   if (!res.ok) {
     // As src/deciders/decider.ts: no credit or a refused key will not mend within a session.
     if (res.status === 402) onFailure?.("out_of_credit");

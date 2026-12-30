@@ -1,5 +1,20 @@
 import { KINDS } from "../deciders/keywords.ts";
 
+// An agent's tool name -> the kind deciders/keywords.ts's DEFAULT_KINDS recognizes, from
+// data/kinds.json's tools table, so the keywords decider's fast exact-match path fires. A
+// tool the table doesn't cover (an MCP tool, or one an agent adds later) falls back to
+// "think" rather than guessing. The table holds Claude Code's names (verified live against
+// v2.1.280 on 2026-10-11; NotebookRead, MultiEdit, LS, BashOutput and TodoWrite are kept for
+// builds that carry them) and other agents' own names for the same tools: Cursor's Shell
+// (https://cursor.com/docs/agent/hooks); Amp's shell_command, edit_file, finder, web_search
+// and read_web_page (https://ampcode.com/manual/plugin-api); OpenCode's and Amp's
+// apply_patch (https://opencode.ai/docs/tools/). OpenCode's lowercase bash, read, edit,
+// write, grep, glob, webfetch and websearch, and Grok's and Copilot's Claude-style names,
+// match through the case-insensitive lookup below.
+const TOOL_KIND_BY_LOWERCASE = new Map(
+  Object.entries(KINDS.tools).map(([name, kind]) => [name.toLowerCase(), kind]),
+);
+
 // mod-shared begin: hooks/redact.ts is generated from this block by mods/emojitap/scripts/gen-vocab.ts
 // Shell commands this hook strips before looking at the program name: a leading run of
 // VAR=value assignments, then a leading run of wrapper commands that don't name the real
@@ -68,30 +83,13 @@ function redactDetail(input: Record<string, unknown>): string {
   if (typeof input.path === "string") return redactFileExtension(input.path);
   return "step";
 }
-// mod-shared end
-
-// An agent's tool name -> the kind deciders/keywords.ts's DEFAULT_KINDS recognizes, from
-// data/kinds.json's tools table, so the keywords decider's fast exact-match path fires. A
-// tool the table doesn't cover (an MCP tool, or one an agent adds later) falls back to
-// "think" rather than guessing. The table holds Claude Code's names (verified live against
-// v2.1.280 on 2026-10-11; NotebookRead, MultiEdit, LS, BashOutput and TodoWrite are kept for
-// builds that carry them) and other agents' own names for the same tools: Cursor's Shell
-// (https://cursor.com/docs/agent/hooks); Amp's shell_command, edit_file, finder, web_search
-// and read_web_page (https://ampcode.com/manual/plugin-api); OpenCode's and Amp's
-// apply_patch (https://opencode.ai/docs/tools/). OpenCode's lowercase bash, read, edit,
-// write, grep, glob, webfetch and websearch, and Grok's and Copilot's Claude-style names,
-// match through the case-insensitive lookup below.
-const TOOL_KIND_BY_LOWERCASE = new Map(
-  Object.entries(KINDS.tools).map(([name, kind]) => [name.toLowerCase(), kind]),
-);
-
 // Tools that only load other tools rather than performing a user-visible step. Confirmed
 // live (2026-10-11): Claude Code calls ToolSearch to load a deferred tool (WebFetch,
 // WebSearch, NotebookEdit, ...) right before calling it. If ToolSearch were treated like
 // any other unrecognized tool, its "think" kind would queue a pick ahead of the real
 // tool's, and the next reply would show ToolSearch's glyph instead of the step it was
 // actually about — observed live as a WebFetch/WebSearch step prefixed with 🤔.
-export const IGNORED_TOOLS: ReadonlySet<string> = new Set(["ToolSearch"]);
+const IGNORED_TOOLS: ReadonlySet<string> = new Set(["ToolSearch"]);
 
 /** True for a tool call that never represents a step shown to the user (see IGNORED_TOOLS). */
 export function isIgnoredTool(toolName: string): boolean {
@@ -139,3 +137,16 @@ export function kindLabel(step: RedactedStep): string {
   /* node:coverage ignore next */
   return label ?? "working";
 }
+
+/**
+ * The key a model pick is reused under for the session: the step's kind and redacted
+ * detail with the tool's own name ("read Read ts"), so two MCP tools never share a pick, so 40 agents reading .ts files cost one model call.
+ */
+export function pickKey(
+  toolName: string | undefined,
+  toolInput: Record<string, unknown> | undefined,
+): string {
+  const step = toolName ? redactStep(toolName, toolInput) : { tool: "step", kind: "think", detail: "step" };
+  return `${step.kind} ${step.tool} ${step.detail}`;
+}
+// mod-shared end
