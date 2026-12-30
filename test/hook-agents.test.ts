@@ -166,7 +166,11 @@ test("statusline rejects an unknown agent", async () => {
 
 test("amp and opencode: a session-end event deletes the session file and the agent's latest file", async () => {
   const cases: [string, Record<string, unknown>, Record<string, unknown>][] = [
-    ["amp", { event: "agent.end", status: "done", thread: { id: "t" } }, { event: "session.end", thread: { id: "t" } }],
+    [
+      "amp",
+      { event: "agent.end", status: "done", thread: { id: "t" } },
+      { event: "session.end", thread: { id: "t" } },
+    ],
     ["opencode", { event: "prompt", sessionID: "o" }, { event: "session.end", sessionID: "o" }],
   ];
   for (const [agent, turn, end] of cases) {
