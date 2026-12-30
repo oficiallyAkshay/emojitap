@@ -63,11 +63,14 @@ function describeGroups(groups: Record<string, string[]>): Record<string, string
 // to the option limit.
 function shortlist(groups: Record<string, string[]>, pick: Choice, limit: number): string[] {
   const ranked = Object.entries(pick.probabilities)
-    .filter(([group, p]) => p > 0 && group in groups)
+    .filter(([group, p]) => p > 0 && Object.hasOwn(groups, group))
     .sort((a, b) => b[1] - a[1])
     .map(([group]) => group);
   const order = ranked.length > 0 ? ranked : [pick.choice];
-  return order.flatMap((group) => groups[group]).slice(0, limit);
+  // keep is the model's way to say "none of these", so it stays whichever group is chosen.
+  const hasKeep = Object.values(groups).some((names) => names.includes("keep"));
+  const names = order.flatMap((group) => groups[group]).filter((name) => name !== "keep");
+  return hasKeep ? [...names.slice(0, limit - 1), "keep"] : names.slice(0, limit);
 }
 
 export function decider(config: DeciderConfig = {}): Decider {
@@ -140,7 +143,7 @@ export function decider(config: DeciderConfig = {}): Decider {
         deadlineAt,
       );
       if (!groupPick.ok) return { answer: "keep", reason: groupPick.reason };
-      if (!(groupPick.choice in groups)) return { answer: "keep", reason: "invalid" };
+      if (!Object.hasOwn(groups, groupPick.choice)) return { answer: "keep", reason: "invalid" };
       labels = shortlist(groups, groupPick, DECIDER_MAX_OPTIONS);
     }
 
