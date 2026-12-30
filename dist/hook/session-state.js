@@ -80,8 +80,12 @@ function checkedState(raw) {
         state.call = raw.call;
     if (isText(raw.queuedCall))
         state.queuedCall = raw.queuedCall;
-    if (raw.deciderFailed === "out_of_credit" || raw.deciderFailed === "rejected")
+    if (raw.deciderFailed === "out_of_credit" ||
+        raw.deciderFailed === "rejected" ||
+        raw.deciderFailed === "settings")
         state.deciderFailed = raw.deciderFailed;
+    if (isText(raw.notice))
+        state.notice = raw.notice;
     return state;
 }
 /** The session's state, or undefined when it has no file; a corrupt file reads as empty. */

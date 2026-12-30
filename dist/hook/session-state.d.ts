@@ -31,6 +31,8 @@ export interface SessionState {
     queuedCall?: string;
     /** Set once the model decider failed for good (no credit, key refused): no later step asks it again. */
     deciderFailed?: string;
+    /** The notice for that failure, kept until the next sync hook event shows it as a systemMessage. */
+    notice?: string;
 }
 /** emojitap's cache folder; the OpenCode plugin watches it too. */
 export declare function cacheDir(): string;

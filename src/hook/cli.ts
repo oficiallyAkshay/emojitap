@@ -265,11 +265,18 @@ export async function runHook(
   }
 
   const title = await titleOutput(status, sessionId, dataDir);
-  return { code: 0, output: notice ? JSON.stringify({ ...JSON.parse(title), systemMessage: notice }) : title };
+  return {
+    code: 0,
+    output: notice ? JSON.stringify({ ...JSON.parse(title), systemMessage: notice }) : title,
+  };
 }
 
 /** The state with a decider failure recorded, once: a failure already recorded stays as it was. */
-function withFailure(state: SessionState, reason: SessionState["deciderFailed"], message: string): SessionState {
+function withFailure(
+  state: SessionState,
+  reason: SessionState["deciderFailed"],
+  message: string,
+): SessionState {
   return state.deciderFailed ? state : { ...state, deciderFailed: reason, notice: message };
 }
 
