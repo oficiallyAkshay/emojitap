@@ -26,8 +26,10 @@ export interface SessionState {
   lastPrefixedMessageId?: string;
   /** The main agent's current tool call, so a model pick that lands late never shows over the next step. */
   call?: string;
-  /** The last main-agent call whose model pick was queued, so a second pick for that call queues nothing. */
-  queuedCall?: string;
+  /** The main agent's call that finished last since the newest call started: its pick is the one a reply shows. */
+  completedCall?: string;
+  /** Recent picks by call, kept so a pick that lands before its tool finishes is queued when it does. */
+  picks?: Record<string, Pick>;
   /** Set once the model decider failed for good (no credit, key refused): no later step asks it again. */
   deciderFailed?: string;
   /** The notice for that failure, kept until the next sync hook event shows it as a systemMessage. */
@@ -114,7 +116,11 @@ function checkedState(raw: Record<string, unknown>): SessionState {
   }
   if (isText(raw.lastPrefixedMessageId)) state.lastPrefixedMessageId = raw.lastPrefixedMessageId;
   if (isText(raw.call)) state.call = raw.call;
-  if (isText(raw.queuedCall)) state.queuedCall = raw.queuedCall;
+  if (isText(raw.completedCall)) state.completedCall = raw.completedCall;
+  if (raw.picks && typeof raw.picks === "object" && !Array.isArray(raw.picks)) {
+    const picks = Object.entries(raw.picks).filter(([, pick]) => isPick(pick)) as [string, Pick][];
+    if (picks.length > 0) state.picks = Object.fromEntries(picks);
+  }
   if (
     raw.deciderFailed === "out_of_credit" ||
     raw.deciderFailed === "rejected" ||
@@ -170,9 +176,9 @@ type Release = () => Promise<void>;
 // takes this lock (https://code.claude.com/docs/en/hooks); a holder still on it after
 // that has been killed or is stuck.
 export const STATE_LOCK_HOLD_MS = 1500;
-// The wait between tries for a held lock: 120 concurrent hooks for one session
-// serialized through it with no lost write (correctness audit, 2026-10-11).
-const LOCK_POLL_MS = 5;
+// The wait between tries for a held lock. A hold is one local read and write, so a
+// waiter that tries every 25 ms still gets in within a few tries, without 5 ms polling.
+const LOCK_POLL_MS = 25;
 
 function isAlive(pid: number): boolean {
   try {
@@ -409,4 +415,57 @@ export async function pruneStaleSessions(now = Date.now()): Promise<void> {
       // gone already, or unreadable: leave it
     }
   }
+}
+
+const MAX_QUEUED_PICKS = 16;
+
+/** The state after the main agent starts a call: no call has finished since. */
+export function startCall(state: SessionState, call: string | undefined): SessionState {
+  const { completedCall: _done, ...rest } = state;
+  return { ...rest, ...(call ? { call } : {}) };
+}
+
+/**
+ * The one place the pick queue is written. The pick a reply shows is the one of the
+ * tool that finished last, whichever order the model picks land in:
+ * - `completed`: the call finished, with its pick when the decider answered at once
+ *   (otherwise the pick that landed for it earlier is queued now).
+ * - a landed pick (not `completed`): kept for its call; it is queued and shown on the
+ *   status line only when its call is the one that finished last (or, with none
+ *   finished yet, the newest one). A second pick for a call queues nothing.
+ */
+export function enqueuePick(
+  state: SessionState,
+  event: { call?: string; pick?: Pick; completed?: boolean },
+): SessionState {
+  const { call, pick, completed = false } = event;
+  const known = call ? state.picks?.[call] : undefined;
+  if (!completed && (known || !pick)) return state;
+  const next: SessionState = { ...state };
+  if (call && pick) {
+    next.picks = Object.fromEntries(
+      Object.entries({ ...state.picks, [call]: pick }).slice(-MAX_QUEUED_PICKS),
+    );
+  }
+  const queued = pick ?? known;
+  if (completed) {
+    if (call) next.completedCall = call;
+    if (queued) next.pendingPick = queued;
+    return next;
+  }
+  if (!pick) return next;
+  const latest = state.completedCall ?? state.call;
+  if (latest && latest !== call) return next;
+  return {
+    ...next,
+    status: { glyph: pick.glyph, label: pick.label },
+    pendingPick: pick,
+  };
+}
+
+/** Takes the pending pick for a reply: the pick shown, or the last one shown when none is pending. */
+export function dequeuePick(state: SessionState): { state: SessionState; shown?: Pick } {
+  const shown = state.pendingPick ?? state.lastPick;
+  const { pendingPick: _taken, ...rest } = state;
+  return { state: { ...rest, ...(shown ? { lastPick: shown } : {}) }, shown };
 }

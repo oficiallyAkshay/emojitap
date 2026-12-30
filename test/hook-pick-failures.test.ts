@@ -183,6 +183,40 @@ test("a late pick for step 1 never replaces step 2's pick on the reply", async (
   assert.match(reply.output, /🔍 hi/);
 });
 
+test("two model picks landing out of order: the reply uses the pick of the tool that finished last", async () => {
+  await startSession();
+  process.env.EMOJITAP_DECIDER = "openai-style";
+  const hookIn = (event: string, id: string, tool: string) =>
+    JSON.stringify({
+      session_id: "s",
+      hook_event_name: event,
+      tool_use_id: id,
+      tool_name: tool,
+      tool_input: {},
+    });
+  let answer = "book";
+  globalThis.fetch = (async () =>
+    new Response(
+      JSON.stringify({ choices: [{ message: { content: JSON.stringify({ answer }) } }] }),
+    )) as typeof fetch;
+  // Two parallel tools start; the Grep (t2) finishes first, the Read (t1) last.
+  await runHook("claude", hookIn("PreToolUse", "t1", "Read"), dataDir);
+  await runHook("claude", hookIn("PreToolUse", "t2", "Grep"), dataDir);
+  answer = "mag";
+  await runPick(pickInput("t2", "Grep"), dataDir);
+  await runHook("claude", hookIn("PostToolUse", "t2", "Grep"), dataDir);
+  // The Read's pick lands after the Grep finished, before the Read does.
+  answer = "book";
+  await runPick(pickInput("t1", "Read"), dataDir);
+  await runHook("claude", hookIn("PostToolUse", "t1", "Read"), dataDir);
+  const reply = await runHook(
+    "claude",
+    JSON.stringify({ session_id: "s", hook_event_name: "MessageDisplay", message_id: "m1", delta: "hi" }),
+    dataDir,
+  );
+  assert.match(reply.output, /📖 hi/);
+});
+
 test("a 402 still prefixes a reply after a tool call and the status line names out_of_credit", async () => {
   await startSession();
   stub(402);
