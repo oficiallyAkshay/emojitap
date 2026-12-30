@@ -12,3 +12,6 @@ The revert command, or the file to delete.
 
 - [ ] `uv run pre-commit run --all-files`
 - [ ] `uv run pytest --cov`
+- [ ] `npm run lint`
+- [ ] `npm run check-dist`
+- [ ] `npm run knip`
