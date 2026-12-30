@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import { funOps, funOptions, react, statusOps } from "../src/core.ts";
 import type { DecideRequest, DecideResult, Decider, State, Surface } from "../src/types.ts";
@@ -273,6 +274,25 @@ describe("react", () => {
     assert.ok(!seenOptions.includes("running"));
     assert.ok(!seenOptions.includes("ok_hand"));
     assert.ok(seenOptions.includes("rocket"));
+  });
+
+  test("shipped look-alikes drop the glyph twin of a showing status emoji", async () => {
+    const read = (f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8"));
+    const slack = read("surfaces/slack.json");
+    let seenOptions: string[] = [];
+    const decider = fakeDecider((req) => {
+      seenOptions = req.options;
+      return { answer: "hand", reason: "chosen" };
+    });
+    const ops = await react({ text: "waiting" }, ["raised_hand"], {
+      surface: slack,
+      mode: "fun",
+      decider,
+      vocab: [...read("vocab.json").names, "hand"],
+      exclude: read("lookalikes.json").names,
+    });
+    assert.ok(!seenOptions.includes("hand"));
+    assert.ok(!ops.add.includes("hand"));
   });
 
   test('"keep" is only offered when a fun pick is already showing', async () => {

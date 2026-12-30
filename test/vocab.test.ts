@@ -137,3 +137,19 @@ test("committed provenance names no path or person, only the maintainer", () => 
     );
   }
 });
+
+const stripVs16 = (s: string) => s.replaceAll("️", "");
+
+test("no vocab name draws the same glyph as a status emoji of a shipped surface", () => {
+  const statusGlyphs = new Set<string>();
+  for (const surface of Object.values(surfaces)) {
+    for (const name of Object.values(surface.status)) {
+      if (name !== null) statusGlyphs.add(stripVs16(glyphs.glyphs[name as string]));
+    }
+  }
+  for (const name of vocab.names) {
+    const g = glyphs.glyphs[name];
+    assert.ok(!g || !statusGlyphs.has(stripVs16(g)), `${name} is a glyph twin of a status emoji`);
+  }
+  assert.ok(lookalikes.names.includes("hand"), "hand twins raised_hand");
+});

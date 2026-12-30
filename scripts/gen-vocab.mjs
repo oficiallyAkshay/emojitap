@@ -220,6 +220,66 @@ const BLOCKLIST = [
   "prayer_beads",
 ];
 
+// Fixed status tables, one per surface (null = no reaction for that state).
+const SLACK_STATUS = {
+  queued: "inbox_tray",
+  running: "runner",
+  waiting_on_you: "raised_hand",
+  waiting_on_others: "hourglass_flowing_sand",
+  blocked: "octagonal_sign",
+  stopped: "black_square_for_stop",
+  failed: "warning",
+  done: "checkered_flag",
+};
+const TELEGRAM_STATUS = {
+  queued: null,
+  running: "eyes",
+  waiting_on_you: "thinking_face",
+  waiting_on_others: "handshake",
+  blocked: null,
+  stopped: "snowman",
+  failed: "broken_heart",
+  done: "tada",
+};
+const GITHUB_STATUS = {
+  queued: null,
+  running: "eyes",
+  waiting_on_you: null,
+  waiting_on_others: null,
+  blocked: null,
+  stopped: null,
+  failed: "confused",
+  done: "rocket",
+};
+const IMESSAGE_STATUS = {
+  queued: null,
+  running: "like",
+  waiting_on_you: "question",
+  waiting_on_others: null,
+  blocked: "emphasize",
+  stopped: null,
+  failed: "dislike",
+  done: "love",
+};
+
+// Names that reach a glyph lookup although they are not iamcal shortcodes
+// (GitHub reaction contents and Apple tapback types).
+const EXTRA_GLYPHS = {
+  "+1": "\u{1F44D}",
+  "-1": "\u{1F44E}",
+  laugh: "\u{1F604}",
+  confused: "\u{1F615}",
+  heart: "❤️",
+  hooray: "\u{1F389}",
+  rocket: "\u{1F680}",
+  eyes: "\u{1F440}",
+  love: "❤️",
+  like: "\u{1F44D}",
+  dislike: "\u{1F44E}",
+  emphasize: "‼️",
+  question: "❓",
+};
+
 // The maintainer's prior RESERVED + STATUS_LOOKALIKES, plus thumbs up/down, clap,
 // raised_hands, the plain cross mark and the full colour-circle/square set —
 // surfaces (Slack, GitHub) use some of these as fixed status/outcome reactions,
@@ -378,6 +438,29 @@ async function main() {
     for (const alias of Array.isArray(aliases) ? aliases : [aliases]) nameToHex.set(alias, hexcode);
   }
 
+  const emojiByHex = new Map();
+  for (const e of entries) emojiByHex.set(e.hexcode, e.emoji);
+  const glyphFor = (name) => {
+    const hexcode = nameToHex.get(name);
+    return hexcode ? (emojiByHex.get(hexcode) ?? null) : (EXTRA_GLYPHS[name] ?? null);
+  };
+
+  // Glyph twins: every alias that draws the same character as a status emoji of
+  // a shipped surface (hand and raised_hand are both U+270B). They join the
+  // look-alikes, so no fun pick offers a status emoji twice.
+  const statusGlyphs = new Set(
+    [SLACK_STATUS, GITHUB_STATUS, IMESSAGE_STATUS, TELEGRAM_STATUS]
+      .flatMap((t) => Object.values(t))
+      .filter((n) => n != null)
+      .map((n) => glyphFor(n))
+      .filter(Boolean)
+      .map(stripVs16),
+  );
+  for (const name of [...nameToHex.keys()].sort()) {
+    const g = glyphFor(name);
+    if (g && statusGlyphs.has(stripVs16(g)) && !LOOKALIKES.includes(name)) LOOKALIKES.push(name);
+  }
+
   // Every top-level entry, collapsed to its base (gender-neutral, non-skin-tone)
   // Emojibase shortcode and de-duplicated by name, in Emojibase dataset order.
   // No Unicode frequency ranking: that page's terms of use forbid republishing
@@ -484,7 +567,8 @@ async function main() {
         source: {
           description:
             "Generalised from the maintainer's prior blocklist's RESERVED and STATUS_LOOKALIKES, plus " +
-            "thumbs up/down, clapping, raised_hands, the plain cross mark and the full coloured circle/square set",
+            "thumbs up/down, clapping, raised_hands, the plain cross mark and the full coloured circle/square set, " +
+            "and every alias that draws the same glyph as a status emoji of a shipped surface",
           fetched: fetchDate,
         },
         count: LOOKALIKES.length,
@@ -525,17 +609,7 @@ async function main() {
   slackAccepts.sort();
   log(`slack accepts: ${slackAccepts.length} names`);
 
-  const slackStatus = {
-    queued: "inbox_tray",
-    running: "runner",
-    waiting_on_you: "raised_hand",
-    waiting_on_others: "hourglass_flowing_sand",
-    blocked: "octagonal_sign",
-    stopped: "black_square_for_stop",
-    failed: "warning",
-    done: "checkered_flag",
-  };
-  assertKnown(Object.values(slackStatus), nameToHex, "slack status");
+  assertKnown(Object.values(SLACK_STATUS), nameToHex, "slack status");
 
   const slackSurface = {
     name: "slack",
@@ -545,7 +619,7 @@ async function main() {
       fetched: fetchDate,
     },
     accepts: slackAccepts,
-    status: slackStatus,
+    status: SLACK_STATUS,
     fun: true,
     slots: 2,
   };
@@ -558,16 +632,7 @@ async function main() {
       fetched: fetchDate,
     },
     accepts: ["+1", "-1", "laugh", "confused", "heart", "hooray", "rocket", "eyes"],
-    status: {
-      queued: null,
-      running: "eyes",
-      waiting_on_you: null,
-      waiting_on_others: null,
-      blocked: null,
-      stopped: null,
-      failed: "confused",
-      done: "rocket",
-    },
+    status: GITHUB_STATUS,
     fun: false,
     slots: 2,
   };
@@ -577,16 +642,7 @@ async function main() {
     name: "imessage",
     source: { description: "Apple's six tapback types", fetched: fetchDate },
     accepts: ["love", "like", "dislike", "laugh", "emphasize", "question"],
-    status: {
-      queued: null,
-      running: "like",
-      waiting_on_you: "question",
-      waiting_on_others: null,
-      blocked: "emphasize",
-      stopped: null,
-      failed: "dislike",
-      done: "love",
-    },
+    status: IMESSAGE_STATUS,
     fun: false,
     slots: 1,
   };
@@ -603,19 +659,9 @@ async function main() {
   });
   log(`telegram accepts: ${telegramNames.length} names`);
 
-  const telegramStatus = {
-    queued: null,
-    running: "eyes",
-    waiting_on_you: "thinking_face",
-    waiting_on_others: "handshake",
-    blocked: null,
-    stopped: "snowman",
-    failed: "broken_heart",
-    done: "tada",
-  };
   const telegramNameSet = new Set(telegramNames);
-  const telegramStatusValues = Object.values(telegramStatus).filter((v) => v != null);
-  const statusNotAllowed = telegramStatusValues.filter((v) => !telegramNameSet.has(v));
+  const TELEGRAM_STATUSValues = Object.values(TELEGRAM_STATUS).filter((v) => v != null);
+  const statusNotAllowed = TELEGRAM_STATUSValues.filter((v) => !telegramNameSet.has(v));
   if (statusNotAllowed.length)
     throw new Error(`telegram status names not on the allowed list: ${statusNotAllowed.join(", ")}`);
 
@@ -627,7 +673,7 @@ async function main() {
       fetched: fetchDate,
     },
     accepts: telegramNames,
-    status: telegramStatus,
+    status: TELEGRAM_STATUS,
     fun: false,
     slots: 1,
   };
@@ -636,12 +682,6 @@ async function main() {
   // glyphs.json: name -> character, for every name used anywhere ------------
 
   const glyphs = {};
-  const emojiByHex = new Map();
-  for (const e of entries) emojiByHex.set(e.hexcode, e.emoji);
-  const glyphFor = (name) => {
-    const hexcode = nameToHex.get(name);
-    return hexcode ? (emojiByHex.get(hexcode) ?? null) : null;
-  };
   // Names that reach a glyph lookup only through a hook, not through any surface
   // or vocab list above: the coding-agent terminal surface (src/hook/status.ts,
   // owned by agents) and the keywords decider's kind table (src/deciders/keywords.ts,
@@ -683,21 +723,7 @@ async function main() {
     if (g) glyphs[name] = g;
   }
   // Names used only by surfaces whose canonical form isn't an iamcal shortcode.
-  Object.assign(glyphs, {
-    "+1": "\u{1F44D}",
-    "-1": "\u{1F44E}",
-    laugh: "\u{1F604}",
-    confused: "\u{1F615}",
-    heart: "❤️",
-    hooray: "\u{1F389}",
-    rocket: "\u{1F680}",
-    eyes: "\u{1F440}",
-    love: "❤️",
-    like: "\u{1F44D}",
-    dislike: "\u{1F44E}",
-    emphasize: "‼️",
-    question: "❓",
-  });
+  Object.assign(glyphs, EXTRA_GLYPHS);
   writeFileSync(
     join(DATA, "glyphs.json"),
     `${JSON.stringify({ count: Object.keys(glyphs).length, glyphs: Object.fromEntries(Object.entries(glyphs).sort()) }, null, 2)}\n`,
