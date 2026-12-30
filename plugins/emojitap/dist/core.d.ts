@@ -1,4 +1,6 @@
 import type { DecideResult, Decider, Mode, Ops, State, Surface, TapEvent } from "./types.ts";
+/** Checks a parsed Surface file and returns it typed; throws a TypeError naming the first fault. */
+export declare function parseSurface(value: unknown): Surface;
 export interface StatusOpsOptions {
     slots?: 1 | 2;
     statusMap?: Partial<Record<State, string | null>>;
