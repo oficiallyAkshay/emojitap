@@ -7,7 +7,7 @@ export class RateLimitError extends Error {
     }
 }
 // Never wait less than this when a 429 gives no usable Retry-After.
-export const MIN_WAIT_MS = 1000;
+const MIN_WAIT_MS = 1000;
 function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
