@@ -14,6 +14,7 @@ import {
   runningAgents,
   writeSessionState,
 } from "../src/hook/session-state.ts";
+import { useTempCache } from "./temp-cache.ts";
 
 // The swarm size the owner runs one session at.
 const SWARM = 40;
@@ -31,8 +32,8 @@ const GLYPHS = {
 
 let dataDir: string;
 let cacheRoot: string;
+let tempCache: Awaited<ReturnType<typeof useTempCache>>;
 const saved = {
-  cache: process.env.XDG_CACHE_HOME,
   decider: process.env.EMOJITAP_DECIDER,
   url: process.env.EMOJITAP_DECIDER_URL,
   model: process.env.EMOJITAP_DECIDER_MODEL,
@@ -43,15 +44,14 @@ beforeEach(async () => {
   dataDir = await mkdtemp(path.join(os.tmpdir(), "emojitap-data-"));
   await writeFile(path.join(dataDir, "glyphs.json"), JSON.stringify({ glyphs: GLYPHS }));
   await writeFile(path.join(dataDir, "vocab.json"), JSON.stringify({ names: Object.keys(GLYPHS) }));
-  cacheRoot = await mkdtemp(path.join(os.tmpdir(), "emojitap-cache-"));
-  process.env.XDG_CACHE_HOME = cacheRoot;
+  tempCache = await useTempCache();
+  cacheRoot = tempCache.root;
   process.env.EMOJITAP_DECIDER_URL = "http://localhost:9/v1";
   process.env.EMOJITAP_DECIDER_MODEL = "stub";
 });
 
 afterEach(async () => {
   for (const [name, value] of [
-    ["XDG_CACHE_HOME", saved.cache],
     ["EMOJITAP_DECIDER", saved.decider],
     ["EMOJITAP_DECIDER_URL", saved.url],
     ["EMOJITAP_DECIDER_MODEL", saved.model],
@@ -61,7 +61,7 @@ afterEach(async () => {
   }
   globalThis.fetch = saved.fetch;
   await rm(dataDir, { recursive: true, force: true });
-  await rm(cacheRoot, { recursive: true, force: true });
+  await tempCache.restore();
 });
 
 const hook = async (event: Record<string, unknown>) => {

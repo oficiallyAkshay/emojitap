@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
-import os from "node:os";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import { main, runHook, runStatusline } from "../src/hook/cli.ts";
+import { useTempCache } from "./temp-cache.ts";
 
 // What each agent's hook must print so approvals and flow are never affected; null for
 // the plugin agents, whose plugin shows the hook's output as the current step.
@@ -24,12 +24,13 @@ async function fixture(agent: string): Promise<Fixture> {
 }
 
 let cacheRoot: string;
+let tempCache: Awaited<ReturnType<typeof useTempCache>>;
 const saved: Record<string, string | undefined> = {};
 
 beforeEach(async () => {
-  cacheRoot = await mkdtemp(path.join(os.tmpdir(), "emojitap-agents-"));
-  for (const name of ["XDG_CACHE_HOME", "GROK_HOOK_EVENT", "EMOJITAP_EVENT"]) saved[name] = process.env[name];
-  process.env.XDG_CACHE_HOME = cacheRoot;
+  tempCache = await useTempCache("emojitap-agents-");
+  cacheRoot = tempCache.root;
+  for (const name of ["GROK_HOOK_EVENT", "EMOJITAP_EVENT"]) saved[name] = process.env[name];
   delete process.env.GROK_HOOK_EVENT;
   delete process.env.EMOJITAP_EVENT;
 });
@@ -39,7 +40,7 @@ afterEach(async () => {
     if (value === undefined) delete process.env[name];
     else process.env[name] = value;
   }
-  await rm(cacheRoot, { recursive: true, force: true });
+  await tempCache.restore();
 });
 
 /** The session id each fixture's payloads carry, under that agent's own field name. */

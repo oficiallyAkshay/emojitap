@@ -10,6 +10,7 @@ import { afterEach, beforeEach, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { handleMessageDisplay, main, runHook, runPick, runStatusline } from "../src/hook/cli.ts";
 import { acquirePickLock, writeSessionState } from "../src/hook/session-state.ts";
+import { useTempCache } from "./temp-cache.ts";
 
 // A fixture data directory standing in for data/vocab.json and data/glyphs.json (owned by
 // the vocab track, not yet published): one glyph per terminal-status name plus one per
@@ -42,7 +43,7 @@ const VOCAB_NAMES = Object.keys(GLYPHS);
 
 let dataDir: string;
 let cacheRoot: string;
-let originalXdgCacheHome: string | undefined;
+let tempCache: Awaited<ReturnType<typeof useTempCache>>;
 let originalUrl: string | undefined;
 let originalModel: string | undefined;
 let originalDecider: string | undefined;
@@ -61,9 +62,8 @@ beforeEach(async () => {
     JSON.stringify({ source: "fixture", rows: [], names: VOCAB_NAMES }),
   );
 
-  cacheRoot = await mkdtemp(path.join(os.tmpdir(), "emojitap-cache-"));
-  originalXdgCacheHome = process.env.XDG_CACHE_HOME;
-  process.env.XDG_CACHE_HOME = cacheRoot;
+  tempCache = await useTempCache();
+  cacheRoot = tempCache.root;
 
   originalDecider = process.env.EMOJITAP_DECIDER;
   originalFetch = globalThis.fetch;
@@ -74,8 +74,6 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
-  if (originalXdgCacheHome === undefined) delete process.env.XDG_CACHE_HOME;
-  else process.env.XDG_CACHE_HOME = originalXdgCacheHome;
   if (originalDecider === undefined) delete process.env.EMOJITAP_DECIDER;
   else process.env.EMOJITAP_DECIDER = originalDecider;
   globalThis.fetch = originalFetch;
@@ -84,7 +82,7 @@ afterEach(async () => {
   if (originalModel === undefined) delete process.env.EMOJITAP_DECIDER_MODEL;
   else process.env.EMOJITAP_DECIDER_MODEL = originalModel;
   await rm(dataDir, { recursive: true, force: true });
-  await rm(cacheRoot, { recursive: true, force: true });
+  await tempCache.restore();
 });
 
 test("runHook claude: SessionStart sets the queued title via terminalSequence", async () => {
