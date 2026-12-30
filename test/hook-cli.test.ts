@@ -1055,3 +1055,11 @@ test("coding-agent-hook: a session start shows the queued emoji in the title and
   assert.equal(line.code, 0);
   assert.match(line.output, /⏳/);
 });
+
+test("handleMessageDisplay with an empty session id writes no state file", async () => {
+  const out = await handleMessageDisplay("", { message_id: "m1", delta: "hi" });
+  assert.deepEqual(out, {});
+  const dir = path.join(process.env.XDG_CACHE_HOME ?? "", "emojitap");
+  const names = await readdir(dir).catch(() => [] as string[]);
+  assert.equal(names.filter((n) => n.endsWith(".json")).length, 0);
+});

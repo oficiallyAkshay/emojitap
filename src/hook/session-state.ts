@@ -387,6 +387,9 @@ export async function updateSessionState(
     if (!prior && !create) return {};
     const next = await update(prior ?? {});
     await writeSessionState(sessionId, next);
+    // A crash or a host with no session end leaves files nobody clears: sweep them on
+    // the next write. Best effort, and the session just written is never old.
+    await pruneStaleSessions().catch(() => undefined);
     return next;
   });
 }
