@@ -25,7 +25,7 @@ export const GITHUB_REACTION_CONTENTS = [
 
 interface GithubApplyOptions {
   // Upper bound on how long apply() waits out 429 Retry-After headers before giving up.
-  // Unbounded by default, as for Slack.
+  // Defaults to 60 seconds (60_000 ms) when not given, as for Slack.
   sendTimeoutMs?: number;
 }
 
