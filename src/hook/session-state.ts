@@ -63,6 +63,11 @@ async function refuseSymlink(targetPath: string): Promise<void> {
   }
 }
 
+/** True when a watch event on the cache folder is the given session's own state file (or names no file). */
+export function isSessionFile(filename: string | null, sessionId: string): boolean {
+  return filename === null || filename === `${sessionFileStem(sessionId)}.json`;
+}
+
 function sessionFilePath(dir: string, sessionId: string): string {
   return path.join(dir, `${sessionFileStem(sessionId)}.json`);
 }
