@@ -89,7 +89,7 @@ function redactDetail(input: Record<string, unknown>): string {
 // any other unrecognized tool, its "think" kind would queue a pick ahead of the real
 // tool's, and the next reply would show ToolSearch's glyph instead of the step it was
 // actually about — observed live as a WebFetch/WebSearch step prefixed with 🤔.
-export const IGNORED_TOOLS: ReadonlySet<string> = new Set(["ToolSearch"]);
+const IGNORED_TOOLS: ReadonlySet<string> = new Set(["ToolSearch"]);
 
 /** True for a tool call that never represents a step shown to the user (see IGNORED_TOOLS). */
 export function isIgnoredTool(toolName: string): boolean {
