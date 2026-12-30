@@ -22,6 +22,20 @@ export function failureNotice(reason: PermanentFailure): string {
     : "emojitap: the model decider's key was refused; using the default emoji for the rest of this session";
 }
 
+const warned = new Set<FailureReason>();
+
+/** Forgets which failure reasons were already printed (a new session, or a test). */
+export function resetFailureWarnings(): void {
+  warned.clear();
+}
+
+/** Prints a failure's reason on stderr once; a permanent one already has its own notice. */
+function warnOnce(reason: FailureReason): void {
+  if (reason === "out_of_credit" || reason === "rejected" || warned.has(reason)) return;
+  warned.add(reason);
+  process.stderr.write(`emojitap: the model decider gave no pick (${reason}); using the default emoji\n`);
+}
+
 /**
  * Runs a decider against one tool step and resolves the pick to queue, or undefined
  * when the decider answers "keep". Shared by the synchronous PostToolUse fast path, the
@@ -52,7 +66,10 @@ export async function decidePick(
   const answer = acceptAnswer(result, baseOptions, TERMINAL_SURFACE, glyphMap);
   if (answer === null) {
     const reason = "reason" in result ? result.reason : "invalid";
-    if (reason !== "chosen") onFailure?.(reason);
+    if (reason !== "chosen") {
+      warnOnce(reason);
+      onFailure?.(reason);
+    }
     return undefined;
   }
   const glyph = glyphMap[answer];
