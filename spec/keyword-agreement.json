@@ -1,0 +1,17 @@
+{
+  "about": "One step -> one emoji, read by test/keyword-agreement.test.ts (library and mod) and tests/test_keyword_agreement.py (Python). tool and input are a coding agent's call; key is the pick key; kind is the redacted step kind; emoji is the keywords decider's answer for that kind.",
+  "cases": [
+    { "tool": "Bash", "input": { "command": "npm test" }, "key": "shell:npm Bash npm", "kind": "shell:npm", "emoji": "package" },
+    { "tool": "Bash", "input": { "command": "rg needle src" }, "key": "shell:rg Bash rg", "kind": "shell:rg", "emoji": "mag" },
+    { "tool": "Bash", "input": { "command": "pytest -q" }, "key": "shell:pytest Bash pytest", "kind": "shell:pytest", "emoji": "test_tube" },
+    { "tool": "Bash", "input": { "command": "git status" }, "key": "shell:git Bash git", "kind": "shell:git", "emoji": "twisted_rightwards_arrows" },
+    { "tool": "Bash", "input": { "command": "./deploy.sh" }, "key": "shell:command Bash command", "kind": "shell:command", "emoji": "computer" },
+    { "tool": "Read", "input": { "file_path": "/tmp/a.ts" }, "key": "read Read ts", "kind": "read", "emoji": "book" },
+    { "tool": "Edit", "input": { "file_path": "/tmp/a.py" }, "key": "edit Edit py", "kind": "edit", "emoji": "pencil2" },
+    { "tool": "Write", "input": { "file_path": "/tmp/a.md" }, "key": "write Write md", "kind": "write", "emoji": "memo" },
+    { "tool": "Grep", "input": { "pattern": "x" }, "key": "search Grep content", "kind": "search", "emoji": "mag" },
+    { "tool": "WebFetch", "input": { "url": "https://example.com" }, "key": "web WebFetch step", "kind": "web", "emoji": "globe_with_meridians" },
+    { "tool": "Task", "input": {}, "key": "delegate Task step", "kind": "delegate", "emoji": "busts_in_silhouette" },
+    { "tool": "mcp__acme__lookup", "input": {}, "key": "think lookup step", "kind": "think", "emoji": "thinking_face" }
+  ]
+}

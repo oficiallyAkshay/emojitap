@@ -688,11 +688,10 @@ async function main() {
   // glyphs.json: name -> character, for every name used anywhere ------------
 
   const glyphs = {};
-  // Names that reach a glyph lookup only through a hook, not through any surface
-  // or vocab list above: the coding-agent terminal surface (src/hook/status.ts,
-  // owned by agents) and the keywords decider's kind table (src/deciders/keywords.ts,
-  // owned by deciders). Neither file is importable here, so the names are mirrored;
-  // keep this list in sync if either one adds a name.
+  // Names that reach a glyph lookup only through a hook: the coding-agent terminal surface
+  // (src/hook/status.ts), which is mirrored here, and every glyph of data/kinds.json, read
+  // from the file so a new kind is never missed.
+  const kindsFile = JSON.parse(readFileSync(join(DATA, "kinds.json"), "utf8"));
   const hookOnlyNames = [
     "hourglass_flowing_sand",
     "gear",
@@ -701,16 +700,8 @@ async function main() {
     "construction",
     "octagonal_sign",
     "x",
-    "white_check_mark",
-    "open_book",
-    "pencil2",
-    "memo",
-    "computer",
-    "mag",
-    "test_tube",
-    "globe_with_meridians",
-    "package",
-    "thinking_face",
+    "checkered_flag",
+    ...Object.values(kindsFile.glyphs),
   ];
   const allSurfaceStatusNames = [slackSurface, githubSurface, imessageSurface, telegramSurface].flatMap((s) =>
     Object.values(s.status).filter((v) => v != null),
