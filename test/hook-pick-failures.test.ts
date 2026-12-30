@@ -11,7 +11,6 @@ import { useTempCache } from "./temp-cache.ts";
 
 const GLYPHS = { book: "📖", mag: "🔍", thinking_face: "🤔" };
 let dataDir: string;
-let cacheRoot: string;
 let tempCache: Awaited<ReturnType<typeof useTempCache>>;
 const saved = {
   decider: process.env.EMOJITAP_DECIDER,
@@ -28,7 +27,6 @@ beforeEach(async () => {
   await writeFile(path.join(dataDir, "glyphs.json"), JSON.stringify({ glyphs: GLYPHS }));
   await writeFile(path.join(dataDir, "vocab.json"), JSON.stringify({ names: Object.keys(GLYPHS) }));
   tempCache = await useTempCache();
-  cacheRoot = tempCache.root;
   process.env.EMOJITAP_DECIDER_URL = "http://localhost:9/v1";
   process.env.EMOJITAP_DECIDER_MODEL = "m";
   process.env.EMOJITAP_DECIDER_API_KEY = "k";
