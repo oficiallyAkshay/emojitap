@@ -103,7 +103,9 @@ def fun_options(
     to status.
     """
     accepts = surface["accepts"]
-    if accepts != "any" and not (isinstance(accepts, list) and all(isinstance(x, str) for x in accepts)):
+    if accepts != "any" and not (
+        isinstance(accepts, list) and all(isinstance(x, str) for x in accepts)
+    ):
         raise ValueError('invalid surface: accepts must be "any" or a list of names')
     if not surface["fun"]:
         return []
