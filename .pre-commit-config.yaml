@@ -31,35 +31,15 @@ repos:
     hooks:
       - id: zizmor
 
-  # CI lints the TypeScript side with biome in the node job (npm run lint).
-  # This runs the repo's own biome on push, so a lint or format fault stops
-  # locally instead of costing a CI round trip. Pre-push only: CI's
-  # pre-commit step runs the default stage, so biome is not run twice there.
-  # Needs `npm ci` once; the hook never downloads biome.
+  # CI runs biome, check-dist (the shipped output matches a fresh build) and
+  # knip (unused code) in the node job, and each fails often as a fix-up round.
+  # One pre-push hook runs all three through `npm run precheck`; CI keeps its
+  # own steps. Needs `npm ci` once.
   - repo: local
     hooks:
-      - id: biome
-        name: biome check
-        entry: npx --no-install biome check --no-errors-on-unmatched --files-ignore-unknown=true
-        language: system
-        types_or: [ts, tsx, javascript, json]
-        stages: [pre-push]
-
-  # CI also runs knip (unused code) and check-dist (the shipped output matches
-  # a fresh build) in the node job. Both fail often as fix-up rounds, so they
-  # run here on push too. CI keeps both checks. Needs `npm ci` once.
-  - repo: local
-    hooks:
-      - id: knip
-        name: knip
-        entry: npm run --silent knip
-        language: system
-        pass_filenames: false
-        always_run: true
-        stages: [pre-push]
-      - id: check-dist
-        name: check-dist
-        entry: npm run --silent check-dist
+      - id: precheck
+        name: precheck (biome, check-dist, knip)
+        entry: npm run --silent precheck
         language: system
         pass_filenames: false
         always_run: true

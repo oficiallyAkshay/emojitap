@@ -33,7 +33,9 @@ server names. See `src/hook/redact.ts`.
 
 Install the git hooks once per clone, after `uv sync` and `npm ci`:
 `uv run pre-commit install --hook-type pre-commit --hook-type pre-push`. Ruff, gitleaks,
-actionlint and zizmor then run on each commit, and biome also runs on each push.
+actionlint and zizmor then run on each commit, and `npm run precheck` (biome, check-dist, knip)
+runs on each push. When `git config core.hooksPath` is set, pre-commit cannot install: run
+`npm run precheck` by hand before every push.
 
 ## More
 

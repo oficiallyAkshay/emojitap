@@ -39,7 +39,8 @@
     "eval": "node eval/score.mjs",
     "publint": "publint",
     "dupes": "jscpd src python",
-    "knip": "knip"
+    "knip": "knip",
+    "precheck": "biome check . && npm run --silent check-dist && knip"
   },
   "devDependencies": {
     "@avifen/agnix": "0.68.0",
