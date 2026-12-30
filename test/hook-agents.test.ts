@@ -163,3 +163,16 @@ test("main reads the event from EMOJITAP_EVENT, the channel Amp's plugin uses", 
 test("statusline rejects an unknown agent", async () => {
   assert.deepEqual(await runStatusline("{}", undefined, "nonsense"), { code: 1, output: "" });
 });
+
+test("amp and opencode: a session-end event deletes the session file and the agent's latest file", async () => {
+  const cases: [string, Record<string, unknown>, Record<string, unknown>][] = [
+    ["amp", { event: "agent.end", status: "done", thread: { id: "t" } }, { event: "session.end", thread: { id: "t" } }],
+    ["opencode", { event: "prompt", sessionID: "o" }, { event: "session.end", sessionID: "o" }],
+  ];
+  for (const [agent, turn, end] of cases) {
+    await runHook(agent, JSON.stringify(turn));
+    assert.equal((await readdirNames()).length, 2, `${agent} leaves a session file and a latest file`);
+    assert.equal((await runHook(agent, JSON.stringify(end))).output, "");
+    assert.deepEqual(await readdirNames(), [], agent);
+  }
+});
