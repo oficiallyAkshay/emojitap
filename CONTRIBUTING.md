@@ -55,7 +55,7 @@ The decider variables are listed once, in the [CLI reference](docs/reference/cli
   and a gating `ci` job. The branch ruleset requires `ci` and `repo-checks`; both must pass before a pull request merges.
 - `repo-checks.yml`: one `repo-checks` job on every pull request, one step per tool: `zizmor`,
   `actionlint`, `spillproof`, `lychee` (own links, offline), `lychee-outside` (warns), `jscpd`
-  (warns), `agnix` (warns; checks the agent instruction files), `knip`, `publint`, and `osv-scanner` (blocks only a hole the pull request adds).
+  (warns), `agnix` (warns; checks the agent instruction files), `knip`, `publint`, and `osv-scanner` (its own job; blocks only a hole the pull request adds).
   Run `npm run knip`, `npm run publint` and `npm run dupes` locally.
   The `spillproof` pin moves only in the weekly grouped Dependabot pull request for actions, never in a commit of its own per release, so one week of releases runs CI once.
 - `clonometer.yml`: a scheduled job (every 6 hours) that records this repository's clone count to the

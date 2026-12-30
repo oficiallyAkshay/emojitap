@@ -123,40 +123,16 @@ jobs:
             echo '```'
           } >> "${GITHUB_STEP_SUMMARY}"
 
-      # Security holes: blocks only one this pull request adds. These four steps
-      # need a base branch, so they run on a pull request only. The scan of
-      # the base branch runs from a second checkout, last, so no tool above
-      # reads it.
-      - name: Check out the base branch
-        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
-          path: _base
-          persist-credentials: false
-      - name: Scan the base branch for holes
-        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
-        continue-on-error: true
-        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
-        with:
-          scan-args: |-
-            scan
-            source
-            --lockfile=_base/package-lock.json
-            --format=json
-            --output-file=osv-base.json
-      - name: Scan this pull request for holes
-        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
-        continue-on-error: true
-        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
-        with:
-          scan-args: |-
-            scan
-            source
-            --lockfile=package-lock.json
-            --format=json
-            --output-file=osv-head.json
-      # A scan that crashed leaves no report, and this step then fails.
-      - name: osv-scanner
-        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
-        run: node scripts/osv-diff.mjs osv-base.json osv-head.json
+  # Security holes: fails only on one this pull request adds. The scanner's own
+  # reusable workflow scans the base branch and this branch and compares them.
+  osv-scanner:
+    if: ${{ github.event_name == 'pull_request' }}
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@b063649de1d90608953d3544d68935524358a428 # v2.8.1
+    with:
+      scan-args: |-
+        --lockfile=package-lock.json
+      upload-sarif: false
