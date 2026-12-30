@@ -1,0 +1,23 @@
+{
+  "name": "react-fun-symbol-trigger-matches",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "<3"
+    },
+    "current": [],
+    "keywords": {
+      "heart": ["<3"]
+    },
+    "cfg": {
+      "surface": "slack",
+      "mode": "fun",
+      "vocab": ["heart"]
+    }
+  },
+  "decider": "keywords",
+  "expect": {
+    "add": ["heart"],
+    "remove": []
+  }
+}
