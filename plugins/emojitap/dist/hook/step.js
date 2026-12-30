@@ -5,11 +5,17 @@ import { isIgnoredTool, kindLabel, redactStep } from "./redact.js";
 import { TERMINAL_SURFACE } from "./status.js";
 /**
  * The key a model pick is reused under for the session: the step's kind and redacted
- * detail ("read ts"), so 40 agents reading .ts files cost one model call.
+ * detail with the tool's own name ("read Read ts"), so two MCP tools never share a pick, so 40 agents reading .ts files cost one model call.
  */
 export function pickKey(toolName, toolInput) {
-    const step = toolName ? redactStep(toolName, toolInput) : { kind: "think", detail: "step" };
-    return `${step.kind} ${step.detail}`;
+    const step = toolName ? redactStep(toolName, toolInput) : { tool: "step", kind: "think", detail: "step" };
+    return `${step.kind} ${step.tool} ${step.detail}`;
+}
+/** The one line a user sees when the chosen model decider fails for good. */
+export function failureNotice(reason) {
+    return reason === "out_of_credit"
+        ? "emojitap: the model decider is out of credit; using the default emoji for the rest of this session"
+        : "emojitap: the model decider's key was refused; using the default emoji for the rest of this session";
 }
 /**
  * Runs a decider against one tool step and resolves the pick to queue, or undefined
@@ -17,7 +23,7 @@ export function pickKey(toolName, toolInput) {
  * async `pick` command and every other agent's hook so all resolve a step's emoji the
  * same way.
  */
-export async function decidePick(decider, toolName, toolInput, hasPriorPick, dataDir) {
+export async function decidePick(decider, toolName, toolInput, hasPriorPick, dataDir, onFailure) {
     // A tool that only loads other tools (ToolSearch) is never the step a reply is about;
     // deciding and queuing a pick for it would jump the queue ahead of the real tool's pick
     // (confirmed live, 2026-10-11 — see IGNORED_TOOLS in redact.ts).
@@ -34,8 +40,12 @@ export async function decidePick(decider, toolName, toolInput, hasPriorPick, dat
         kind: step.kind,
         deadlineMs: decider.defaultDeadlineMs,
     });
-    if (result.answer === "keep")
+    if (result.answer === "keep") {
+        const reason = "reason" in result ? result.reason : undefined;
+        if (reason === "out_of_credit" || reason === "rejected")
+            onFailure?.(reason);
         return undefined;
+    }
     const glyphMap = await loadGlyphs(dataDir);
     const glyph = glyphMap[result.answer];
     if (!glyph)

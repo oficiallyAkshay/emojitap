@@ -8,7 +8,7 @@ import { selectDecider } from "./decider-select.js";
 import { eventState, isAgent } from "./events.js";
 import { acquirePickLock, cachePick, clearSessionState, markAgent, readCachedPick, readSessionState, runningAgents, STATE_LOCK_HOLD_MS, updateSessionState, } from "./session-state.js";
 import { statusDisplay } from "./status.js";
-import { decidePick, pickKey, placeholderDecider } from "./step.js";
+import { decidePick, failureNotice, pickKey, placeholderDecider } from "./step.js";
 /** True once any pick has ever been decided this session, shown or still queued. */
 function hasAnyPick(state) {
     return Boolean(state.pickQueue?.length || state.lastPick);
@@ -237,6 +237,9 @@ export async function runPick(raw, dataDir, print = false) {
     // pick for the same step and misalign every later step's place in the queue.
     if (decider.defaultDeadlineMs === 0)
         return { code: 0, output: "" };
+    // A decider that failed for good this session is not asked again.
+    if ((await readSessionState(sessionId)).deciderFailed)
+        return { code: 0, output: "" };
     const toolName = asString(input.tool_name);
     const toolInput = input.tool_input;
     const key = pickKey(toolName, toolInput);
@@ -261,7 +264,19 @@ async function decideOnce(sessionId, key, decider, toolName, toolInput, dataDir)
         if (cached)
             return cached;
         const prior = await readSessionState(sessionId);
-        const pick = await decidePick(decider, toolName, toolInput, hasAnyPick(prior), dataDir);
+        let failure;
+        const pick = await decidePick(decider, toolName, toolInput, hasAnyPick(prior), dataDir, (r) => {
+            failure = r;
+        });
+        if (failure) {
+            let first = false;
+            await updateSessionState(sessionId, (state) => {
+                first = !state.deciderFailed;
+                return state.deciderFailed ? state : { ...state, deciderFailed: failure };
+            }, { create: false });
+            if (first)
+                process.stderr.write(`${failureNotice(failure)}\n`);
+        }
         if (pick)
             await cachePick(sessionId, key, pick);
         return pick;

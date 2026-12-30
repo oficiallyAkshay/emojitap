@@ -77,7 +77,7 @@ test("a non-2xx response is an error", async () => {
   const decider = openaiStyle({
     url: "https://example.test/v1/chat",
     model: "gpt-x",
-    fetchImpl: async () => jsonResponse({ error: "out of credit" }, 402),
+    fetchImpl: async () => jsonResponse({ error: "boom" }, 500),
   });
   const result = await decider.decide(request({}));
   assert.deepEqual(result, { answer: "keep", reason: "error" });
@@ -185,4 +185,18 @@ test("openai-style-decider: posts the model and offered options to the configure
   assert.equal(sent[0].url, "https://example.test/v1/chat");
   assert.equal(sent[0].body.model, "gpt-x");
   assert.match(JSON.stringify(sent[0].body.response_format), /"enum":\["rocket","package"\]/);
+});
+
+test("HTTP 402 is out_of_credit and 401 is rejected", async () => {
+  for (const [status, reason] of [
+    [402, "out_of_credit"],
+    [401, "rejected"],
+  ] as const) {
+    const decider = openaiStyle({
+      url: "https://example.test/v1/chat",
+      model: "gpt-x",
+      fetchImpl: async () => jsonResponse({ error: "no" }, status),
+    });
+    assert.deepEqual(await decider.decide(request({})), { answer: "keep", reason });
+  }
 });

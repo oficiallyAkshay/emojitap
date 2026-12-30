@@ -85,6 +85,8 @@ export function decider(config = {}) {
         }
         if (res.status === 402)
             return { ok: false, reason: "out_of_credit" };
+        if (res.status === 401 || res.status === 403)
+            return { ok: false, reason: "rejected" };
         if (!res.ok)
             return { ok: false, reason: "error" };
         try {

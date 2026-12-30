@@ -82,6 +82,10 @@ export function openaiStyle(config) {
                 return { answer: "keep", reason: "timeout" };
             return { answer: "keep", reason: "error" };
         }
+        if (res.status === 402)
+            return { answer: "keep", reason: "out_of_credit" };
+        if (res.status === 401 || res.status === 403)
+            return { answer: "keep", reason: "rejected" };
         if (!res.ok)
             return { answer: "keep", reason: "error" };
         let content;
