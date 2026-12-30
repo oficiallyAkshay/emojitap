@@ -1,4 +1,5 @@
 // GitHub adapter for issues, pull requests (both are "issues" to this API) and their comments.
+import { readFileSync } from "node:fs";
 import { applyWithResync, RateLimitError, retryAfterMs, withBudget } from "./rate-limit.ts";
 import type { Adapter, Fetch, Ops } from "./types.ts";
 
@@ -11,17 +12,14 @@ export interface GithubOptions {
   fetch?: Fetch;
 }
 
-// GitHub's reaction content values: https://docs.github.com/rest/reactions/reactions
-export const GITHUB_REACTION_CONTENTS = [
-  "+1",
-  "-1",
-  "laugh",
-  "confused",
-  "heart",
-  "hooray",
-  "rocket",
-  "eyes",
-];
+// GitHub's reaction content values, read from data/surfaces/github.json (the one place they
+// are written). That folder sits two levels above this file, at the package root, in dist/
+// and in the plugin alike.
+export const GITHUB_REACTION_CONTENTS: string[] = (
+  JSON.parse(readFileSync(new URL("../../data/surfaces/github.json", import.meta.url), "utf8")) as {
+    accepts: string[];
+  }
+).accepts;
 
 interface GithubApplyOptions {
   // Upper bound on how long apply() waits out 429 Retry-After headers before giving up.

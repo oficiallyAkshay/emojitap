@@ -1,0 +1,17 @@
+{
+  "name": "react-refuses-slots-3",
+  "fn": "react",
+  "args": {
+    "event": {
+      "state": "done"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "github",
+      "mode": "status",
+      "slots": 3
+    }
+  },
+  "decider": null,
+  "expectError": "invalid surface: slots must be 1 or 2"
+}

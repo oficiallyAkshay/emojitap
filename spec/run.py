@@ -111,6 +111,19 @@ def main() -> int:
     failed = 0
     for path in files:
         c = json.loads(path.read_text())
+        if "expectError" in c:
+            try:
+                actual = f"no error: {json.dumps(to_plain(run_case(c)))}"
+            except ValueError as e:
+                actual = str(e)
+            if actual == c["expectError"]:
+                print(f"ok   {c['name']}")
+            else:
+                failed += 1
+                print(f"FAIL {c['name']}")
+                print(f"  expect error: {c['expectError']}")
+                print(f"  actual: {actual}")
+            continue
         actual = to_plain(run_case(c))
         expect = {"calls": c["expectCalls"]} if "expectCalls" in c else c["expect"]
         if actual == expect:

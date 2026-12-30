@@ -1,0 +1,19 @@
+{
+  "name": "react-refuses-status-emoji-outside-accepts",
+  "fn": "react",
+  "args": {
+    "event": {
+      "state": "done"
+    },
+    "current": [],
+    "cfg": {
+      "surface": "github",
+      "mode": "status",
+      "statusMap": {
+        "done": "tada"
+      }
+    }
+  },
+  "decider": null,
+  "expectError": "invalid surface: status emoji \"tada\" is not in accepts"
+}
