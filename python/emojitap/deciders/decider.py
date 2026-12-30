@@ -18,9 +18,9 @@ import time
 from dataclasses import dataclass, field
 from typing import Literal
 
+from ..data import load_json
 from ..types import DecideRequest, DecideResult
 from ._http import HttpError, HttpResult, HttpTimeout, Poster, post_json_with_deadline
-from ..data import load_json
 from .prompt import RUBRIC
 
 DEFAULT_BASE_URL = "https://api.typesafe.ai"
