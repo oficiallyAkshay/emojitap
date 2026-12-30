@@ -45,3 +45,17 @@ def test_load_surface_for_every_shipped_surface() -> None:
     for name in ["slack", "github", "imessage", "telegram"]:
         surface = data.load_surface(name)
         assert surface["name"] == name
+
+
+def test_lookalikes_hold_glyph_twins_of_status_emoji() -> None:
+    names = data.load_lookalikes()
+    assert "hand" in names
+    glyphs = data.load_glyphs()
+    status_glyphs = set()
+    for surface in ("slack", "github", "imessage", "telegram"):
+        for name in data.load_surface(surface)["status"].values():
+            if name is not None:
+                status_glyphs.add(glyphs[name].replace("\ufe0f", ""))
+    for name in data.load_vocab_names():
+        glyph = glyphs.get(name)
+        assert glyph is None or glyph.replace("\ufe0f", "") not in status_glyphs, name
