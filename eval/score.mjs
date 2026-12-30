@@ -20,6 +20,9 @@ const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
 /** Which side ("left" | "right" | "tie" | "timeout") a single order-row's raw A/B winner names. */
 export function sideWinner(row, left, right) {
   if (row.winner === "tie" || row.winner === "timeout") return row.winner;
+  if (row.winner !== "A" && row.winner !== "B") {
+    throw new Error(`verdict winner must be A, B or tie, got ${JSON.stringify(row.winner)}`);
+  }
   const winningName = row.winner === "A" ? row.nameA : row.nameB;
   const leftPick = row.order === "straight" ? row.nameA : row.nameB;
   return winningName === leftPick ? left : right;

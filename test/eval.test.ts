@@ -128,6 +128,14 @@ describe("eval/judge.mjs", () => {
     assert.throws(() => parseVerdicts("[]", 1));
     assert.throws(() => parseVerdicts("not json at all", 1));
   });
+
+  test("parseVerdicts rejects a verdict that is not A, B or tie", () => {
+    assert.throws(() => parseVerdicts('[{"row":1,"winner":"C"}]', 1), /not A, B or tie/);
+    assert.throws(() => parseVerdicts('[{"row":1,"winner":"a"}]', 1), /not A, B or tie/);
+    assert.throws(() => parseVerdicts('[{"row":1}]', 1), /not A, B or tie/);
+    assert.throws(() => parseVerdicts("[null]", 1));
+    assert.equal(parseVerdicts('[{"row":1,"winner":"tie"}]', 1)[0].winner, "tie");
+  });
 });
 
 describe("eval/score.mjs", () => {
@@ -176,6 +184,8 @@ describe("eval/score.mjs", () => {
     assert.equal(sideWinner({ ...flipped, winner: "B" }, "left", "right"), "left");
     assert.equal(sideWinner({ ...straight, winner: "tie" }, "left", "right"), "tie");
     assert.equal(sideWinner({ ...straight, winner: "timeout" }, "left", "right"), "timeout");
+    assert.throws(() => sideWinner({ ...straight, winner: "C" }, "left", "right"), /winner/);
+    assert.throws(() => sideWinner({ ...straight }, "left", "right"), /winner/);
   });
 
   test("scoreComparison: agreeing orders decide, disagreeing orders tie, missing/timeout verdicts count separately, and nulls never need a judge call", () => {
