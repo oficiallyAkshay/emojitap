@@ -32,6 +32,8 @@ export interface SessionState {
 }
 /** emojitap's cache folder; the OpenCode plugin watches it too. */
 export declare function cacheDir(): string;
+/** True when a watch event on the cache folder is the given session's own state file (or names no file). */
+export declare function isSessionFile(filename: string | null, sessionId: string): boolean;
 export declare function readSessionState(sessionId: string): Promise<SessionState>;
 export declare function writeSessionState(sessionId: string, state: SessionState): Promise<void>;
 type Release = () => Promise<void>;
