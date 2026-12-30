@@ -5,11 +5,11 @@ step, from a list of option names. `fun` mode calls it with a deadline; a decide
 out, errors, or answers something outside the option list falls back to `keep` rather than
 guessing.
 
-| Decider | Needs | Default deadline | Proof |
+| Decider | Needs (variables: [CLI reference](cli.md#environment-variables)) | Default deadline | Proof |
 | --- | --- | --- | --- |
 | `keywords` | nothing | 0 ms (no call to wait on) | live-proven: it's the default path for every Claude Code step |
-| `decider` | `EMOJITAP_DECIDER_API_KEY` | 1000 ms | live-proven against the real API (`src/deciders/decider.ts`) |
-| `openai-style` | `EMOJITAP_DECIDER_URL`, `EMOJITAP_DECIDER_MODEL`, optional `EMOJITAP_DECIDER_KEY` | 10000 ms | fixture-proven only: no live OpenAI-compatible endpoint in this repo's tests |
+| `decider` | an API key | 1000 ms | live-proven against the real API (`src/deciders/decider.ts`) |
+| `openai-style` | an endpoint URL and model, optional key | 10000 ms | fixture-proven only: no live OpenAI-compatible endpoint in this repo's tests |
 
 ## `keywords`
 
