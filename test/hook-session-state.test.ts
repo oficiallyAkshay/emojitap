@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
-import { mkdir, mkdtemp, readdir, rm, stat, symlink, utimes, writeFile } from "node:fs/promises";
-import os from "node:os";
+import { mkdir, readdir, rm, stat, symlink, utimes, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import {
@@ -14,20 +13,18 @@ import {
   updateSessionState,
   writeSessionState,
 } from "../src/hook/session-state.ts";
+import { useTempCache } from "./temp-cache.ts";
 
 let cacheRoot: string;
-let originalXdgCacheHome: string | undefined;
+let tempCache: Awaited<ReturnType<typeof useTempCache>>;
 
 beforeEach(async () => {
-  cacheRoot = await mkdtemp(path.join(os.tmpdir(), "emojitap-cache-"));
-  originalXdgCacheHome = process.env.XDG_CACHE_HOME;
-  process.env.XDG_CACHE_HOME = cacheRoot;
+  tempCache = await useTempCache();
+  cacheRoot = tempCache.root;
 });
 
 afterEach(async () => {
-  if (originalXdgCacheHome === undefined) delete process.env.XDG_CACHE_HOME;
-  else process.env.XDG_CACHE_HOME = originalXdgCacheHome;
-  await rm(cacheRoot, { recursive: true, force: true });
+  await tempCache.restore();
 });
 
 test("writeSessionState then readSessionState round-trips", async () => {
