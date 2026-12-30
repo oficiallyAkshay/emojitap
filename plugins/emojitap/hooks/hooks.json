@@ -7,16 +7,7 @@
       { "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/bin/emojitap hook claude" }] }
     ],
     "PreToolUse": [
-      {
-        "hooks": [
-          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/bin/emojitap hook claude" },
-          {
-            "type": "command",
-            "command": "case \"${EMOJITAP_DECIDER:-}\" in decider|openai-style) exec \"${CLAUDE_PLUGIN_ROOT}\"/bin/emojitap pick ;; *) cat >/dev/null ;; esac",
-            "async": true
-          }
-        ]
-      }
+      { "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/bin/emojitap hook claude" }] }
     ],
     "PostToolUse": [
       { "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/bin/emojitap hook claude" }] }
