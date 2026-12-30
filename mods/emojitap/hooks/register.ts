@@ -18,7 +18,9 @@ const named = atom({ plugin: "emojitap-mod", key: "named" } as const, false);
 // reading .ts files ask once. A pick that fails is dropped, so a later step asks again.
 const picks = new Map<string, Promise<string | null>>();
 // Set once the decider fails for good (no credit, a refused key): no more calls this session.
-const lasting: PermanentFailure | null = null;
+let lasting: PermanentFailure | null = null;
+// The notice for that failure, until the next Spinner draw shows it once (the host offers no toast).
+let pendingNotice: string | null = null;
 
 export const register: Register = (on, options) => {
   // Set once in the mod's settings (kept in secure storage); empty leaves the decider out.
@@ -65,7 +67,9 @@ export const register: Register = (on, options) => {
     const agent = e.requestId === (await $.session.id()) ? MAIN : e.requestId;
     const step = await read($, memberOf(steps, { requestId: agent }));
     const isAgent = e.surface === "desktop" && (await read($, memberOf(named, { requestId: e.props.word })));
-    const word = spinnerWord(e.surface, e.props.word, step, isAgent);
+    const shown = pendingNotice;
+    pendingNotice = null;
+    const word = shown ?? spinnerWord(e.surface, e.props.word, step, isAgent);
     return next(word === null ? e : { ...e, props: { ...e.props, word } });
   });
 
@@ -108,7 +112,16 @@ async function swapInModelPick(
 
 /** The decider over the host's network: the one model pick the desktop app can make. */
 function askDecider($: EngineInterface, e: ToolCallInput, key: string): Promise<string | null> {
-  return deciderGlyph((url, init) => $.http.fetch(url, init), key, stepText(String(e.tool), e));
+  return deciderGlyph(
+    (url, init) => $.http.fetch(url, init),
+    key,
+    stepText(String(e.tool), e),
+    (reason) => {
+      if (lasting) return;
+      lasting = reason;
+      pendingNotice = FAILURE_NOTICES[reason];
+    },
+  );
 }
 
 /**

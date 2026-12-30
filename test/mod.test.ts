@@ -392,3 +392,54 @@ test("the mod reports a lasting decider failure by its status and a single miss 
     assert.deepEqual(reasons, expected ? [expected] : [], String(status));
   }
 });
+
+test("the mod stops asking after a 402 and shows its notice once", async () => {
+  const { register: hook } = await import("node:module");
+  const stub =
+    "export const atom=(k)=>k;export const memberOf=(f,m)=>({f,m});" +
+    "const store=new Map();const id=(x)=>JSON.stringify(x);" +
+    "export const read=async(_,m)=>store.get(id(m))??null;" +
+    "export const update=async(_,m,fn)=>{store.set(id(m),fn(store.get(id(m))??null))};";
+  const loader =
+    "export async function resolve(s,c,n){if(s==='claude-code')return{url:'data:text/javascript,'+encodeURIComponent(" +
+    JSON.stringify(stub) +
+    "),shortCircuit:true};try{return await n(s,c)}catch(err){if(s.startsWith('.'))return n(s+'.ts',c);throw err}}";
+  hook(`data:text/javascript,${encodeURIComponent(loader)}`);
+  const { register } = await import("../mods/emojitap/hooks/register.ts");
+  const handlers: Record<string, (...a: unknown[]) => Promise<{ props: { word: unknown } }>> = {};
+  register(
+    ((name: string, a: unknown, b?: unknown) => {
+      handlers[`${name}:${typeof a === "function" ? "" : (a as { component: string }).component}`] = (
+        typeof a === "function" ? a : b
+      ) as never;
+    }) as never,
+    { deciderKey: "k" } as never,
+  );
+  let calls = 0;
+  const $ = {
+    http: {
+      fetch: async () => {
+        calls++;
+        return { status: 402, ok: false, text: "{}" };
+      },
+    },
+    session: { id: async () => "s" },
+  };
+  const next = async (e: unknown) => e;
+  for (const file of ["a.ts", "b.py", "c.md"]) {
+    await handlers["tool.call:"]($, { tool: "Read", file_path: file, tool_use_id: file }, next);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
+  assert.equal(calls, 1, "one decider call over 3 steps");
+  const words: unknown[] = [];
+  for (let i = 0; i < 3; i++) {
+    const out = await handlers["ui.render:Spinner"](
+      $,
+      { surface: "terminal", requestId: "s", props: { message: null, word: "Thinking" } },
+      next,
+    );
+    words.push(out.props.word);
+  }
+  const { FAILURE_NOTICES } = await import("../mods/emojitap/hooks/notice.ts");
+  assert.equal(words.filter((w) => w === FAILURE_NOTICES.out_of_credit).length, 1);
+});
