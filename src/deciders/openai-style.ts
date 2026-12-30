@@ -86,6 +86,7 @@ export function openaiStyle(config: OpenAiStyleConfig): Decider {
         method: "POST",
         headers,
         body: JSON.stringify(buildBody(config.model, req.question, req.options, req.context)),
+        redirect: "manual", // a redirect would carry the body to another host
         signal: AbortSignal.timeout(req.deadlineMs),
       });
     } catch (err) {
@@ -94,6 +95,7 @@ export function openaiStyle(config: OpenAiStyleConfig): Decider {
     }
     if (res.status === 402) return { answer: "keep", reason: "out_of_credit" };
     if (res.status === 401 || res.status === 403) return { answer: "keep", reason: "rejected" };
+    if (res.status >= 300 && res.status < 400) return { answer: "keep", reason: "error" };
     if (!res.ok) return { answer: "keep", reason: "error" };
 
     let content: unknown;
