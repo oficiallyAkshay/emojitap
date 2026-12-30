@@ -10,12 +10,13 @@ type Case = { tool: string; input: Record<string, unknown>; key: string; kind: s
 const spec = JSON.parse(readFileSync(new URL("../spec/keyword-agreement.json", import.meta.url), "utf8")) as {
   cases: Case[];
 };
-const glyphs = JSON.parse(readFileSync(new URL("../data/glyphs.json", import.meta.url), "utf8")).glyphs as Record<
-  string,
-  string
->;
+const glyphs = JSON.parse(readFileSync(new URL("../data/glyphs.json", import.meta.url), "utf8"))
+  .glyphs as Record<string, string>;
 const OPTIONS = Object.values(
-  JSON.parse(readFileSync(new URL("../data/kinds.json", import.meta.url), "utf8")).glyphs as Record<string, string>,
+  JSON.parse(readFileSync(new URL("../data/kinds.json", import.meta.url), "utf8")).glyphs as Record<
+    string,
+    string
+  >,
 );
 
 for (const c of spec.cases) {
