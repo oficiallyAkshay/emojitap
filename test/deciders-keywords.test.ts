@@ -201,7 +201,9 @@ test("site.js builds its keyword pattern with boundaries that fit the symbols", 
   const { readFileSync } = await import("node:fs");
   const src = readFileSync("site/site.js", "utf8");
   const body = src.slice(src.indexOf("function matchedWord"), src.indexOf("function matchedWord") + 600);
-  const fn = new Function(`const D = { keywords: { k: ["a+", "<3", "on!", "*", "ship"] } }; ${body.slice(0, body.indexOf("\n}\n") + 3)} return matchedWord;`)();
+  const fn = new Function(
+    `const D = { keywords: { k: ["a+", "<3", "on!", "*", "ship"] } }; ${body.slice(0, body.indexOf("\n}\n") + 3)} return matchedWord;`,
+  )();
   for (const w of ["a+", "<3", "on!", "*"]) assert.equal(fn("k", `x ${w} y`), w);
   assert.equal(fn("k", "a shipment"), "");
 });
