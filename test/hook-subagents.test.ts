@@ -233,11 +233,11 @@ test("a subagent's model pick is cached but never shown as the main step", async
   await runPick(pickFor(1, READ), dataDir);
   const state = await readSessionState("s");
   assert.equal(state.status?.label, "searching");
-  assert.deepEqual(state.pickQueue ?? [], []);
+  assert.equal(state.pendingPick, undefined);
   assert.equal((await readCachedPick("s", "read Read ts"))?.glyph, "📖");
 });
 
-test("a main pick that lands after the main agent moved on is queued but not shown", async () => {
+test("a main pick that lands after the main agent moved on is dropped", async () => {
   await hook({
     hook_event_name: "PreToolUse",
     tool_name: "Read",
@@ -255,5 +255,5 @@ test("a main pick that lands after the main agent moved on is queued but not sho
   await pick;
   const state = await readSessionState("s");
   assert.equal(state.status?.label, "searching");
-  assert.equal(state.pickQueue?.at(-1)?.glyph, "💻");
+  assert.equal(state.pendingPick, undefined);
 });

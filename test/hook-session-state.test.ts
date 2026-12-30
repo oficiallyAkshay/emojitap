@@ -184,36 +184,30 @@ test("updateSessionState with create false leaves a missing session missing", as
 });
 
 test("updateSessionState reads, transforms and writes in one step", async () => {
-  await writeSessionState("session-f", { pickQueue: [{ name: "a", glyph: "a", label: "a" }] });
+  await writeSessionState("session-f", { pendingPick: { name: "a", glyph: "a", label: "a" } });
   const result = await updateSessionState("session-f", (state) => ({
     ...state,
-    pickQueue: [...(state.pickQueue ?? []), { name: "b", glyph: "b", label: "b" }],
+    pendingPick: { name: `${state.pendingPick?.name}b`, glyph: "b", label: "b" },
   }));
-  assert.deepEqual(
-    result.pickQueue?.map((p) => p.name),
-    ["a", "b"],
-  );
-  assert.deepEqual(
-    (await readSessionState("session-f")).pickQueue?.map((p) => p.name),
-    ["a", "b"],
-  );
+  assert.equal(result.pendingPick?.name, "ab");
+  assert.equal((await readSessionState("session-f")).pendingPick?.name, "ab");
 });
 
 test("updateSessionState serializes two overlapping calls instead of losing one's write", async () => {
   // Starts both before either finishes, the exact shape of the race confirmed live
   // (2026-10-11): a MessageDisplay dequeue and a PreToolUse enqueue, both reading
-  // pickQueue before either had written it back, so the one that wrote last
+  // pendingPick before either had written it back, so the one that wrote last
   // silently discarded the other's change. Without the lock, this pattern reliably
   // drops one of the two appends below.
   const append = (name: string) => () =>
     updateSessionState("session-g", (state) => ({
       ...state,
-      pickQueue: [...(state.pickQueue ?? []), { name, glyph: name, label: name }],
+      pendingPick: { name: `${state.pendingPick?.name ?? ""}${name}`, glyph: name, label: name },
     }));
   await Promise.all([append("first")(), append("second")()]);
 
-  const names = (await readSessionState("session-g")).pickQueue?.map((p) => p.name).sort();
-  assert.deepEqual(names, ["first", "second"]);
+  const name = (await readSessionState("session-g")).pendingPick?.name;
+  assert.ok(name === "firstsecond" || name === "secondfirst");
 });
 
 function stem(id: string): string {
@@ -247,7 +241,7 @@ test("a wrong-shaped state file or pick file never yields undefined fields", asy
   await mkdir(path.join(dir, `${stem}.swarm`), { recursive: true });
   await writeFile(
     path.join(dir, `${stem}.json`),
-    JSON.stringify({ pickQueue: "abc", lastPick: { name: 1 }, status: [], call: 5 }),
+    JSON.stringify({ pendingPick: "abc", lastPick: { name: 1 }, status: [], call: 5 }),
   );
   assert.deepEqual(await readSessionState("shape"), {});
   const step = "Bash";

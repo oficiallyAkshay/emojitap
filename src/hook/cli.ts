@@ -23,9 +23,9 @@ import {
 import { statusDisplay } from "./status.ts";
 import { decidePick, failureNotice, type PermanentFailure, pickKey, placeholderDecider } from "./step.ts";
 
-/** True once any pick has ever been decided this session, shown or still queued. */
-function hasAnyPick(state: { pickQueue?: Pick[]; lastPick?: Pick }): boolean {
-  return Boolean(state.pickQueue?.length || state.lastPick);
+/** True once any pick has ever been decided this session, shown or still pending. */
+function hasAnyPick(state: { pendingPick?: Pick; lastPick?: Pick }): boolean {
+  return Boolean(state.pendingPick || state.lastPick);
 }
 
 async function readStdin(): Promise<string> {
@@ -98,12 +98,9 @@ export async function handleMessageDisplay(
 
   let alreadyPrefixed = false;
   let shown: { glyph: string } | null | undefined;
-  // Read, take the most recently queued pick, and write back as one atomic step: a
-  // later step's PostToolUse can enqueue its pick concurrently with this call, between
-  // the read and the write, for a message that isn't the one that step's pick is for
-  // (confirmed live, 2026-10-11 — see updateSessionState in session-state.ts). Without
-  // this, the two calls' read-modify-write of pickQueue can interleave and lose one
-  // side's update, corrupting the queue for every later message too.
+  // Read, take the pending pick, and write back as one atomic step: a later step's
+  // PostToolUse can set its pick concurrently with this call (see updateSessionState
+  // in session-state.ts), and an interleaved read-modify-write would lose one side.
   await updateSessionState(sessionId, async (state) => {
     if (state.lastPrefixedMessageId === messageId) {
       alreadyPrefixed = true;
@@ -111,21 +108,17 @@ export async function handleMessageDisplay(
     }
     if (text === undefined) return state;
 
-    // The queue holds every pick decided since the last message was shown, oldest
-    // first; only the LAST one — the most recently completed tool — is this message's
-    // pick, and the rest are discarded, never shown on a later message. Confirmed
-    // live (2026-10-11): a reply that follows several tools must show the tool that
-    // most recently finished, not the one queued first (see runHook's PostToolUse
-    // comment for the exact repro). No queued pick at all means no tool finished since
-    // the last message shown, so the last pick actually shown is reused. With neither
-    // — no tool has run yet this session — the reply gets no prefix at all: confirmed
-    // live (2026-10-11), a reply before any tool call in the turn must show no glyph,
-    // not a generic "running" one.
-    const queue = state.pickQueue ?? [];
-    const dequeued = queue.at(-1);
-    const lastPick = dequeued ?? state.lastPick;
+    // A reply shows the pending pick (the newest one decided since the last reply), else
+    // the last pick shown, else no prefix at all: a reply before any tool call must show
+    // no glyph, not a generic "running" one (confirmed live, 2026-10-11).
+    const lastPick = state.pendingPick ?? state.lastPick;
     shown = lastPick ?? null;
-    return { ...state, lastPrefixedMessageId: messageId, pickQueue: [], ...(lastPick ? { lastPick } : {}) };
+    return {
+      ...state,
+      lastPrefixedMessageId: messageId,
+      ...(lastPick ? { lastPick } : {}),
+      pendingPick: undefined,
+    };
   });
 
   if (alreadyPrefixed || text === undefined || !shown) return {};
@@ -201,8 +194,7 @@ export async function runHook(
 
   // Seeds the pick synchronously, inside the hook Claude Code already waits on, once
   // the tool has actually finished — successfully (PostToolUse) or not
-  // (PostToolUseFailure) — rather than when it starts (PreToolUse), so pickQueue's
-  // append order is always true completion order, even when a slower tool starts
+  // (PostToolUseFailure) — rather than when it starts (PreToolUse), so the pending pick is always the most recently completed step's, even when a slower tool starts
   // before a faster one but finishes after it. Queuing at start order (the pre-fix
   // design) instead showed a reply that followed several tools the FIRST-completed
   // tool's emoji, never the one that had actually just finished: confirmed live
@@ -220,13 +212,17 @@ export async function runHook(
   const decider =
     eventName === "PostToolUse" || eventName === "PostToolUseFailure" ? await selectDecider() : undefined;
   const seedsPick = decider !== undefined && decider.defaultDeadlineMs === 0;
+  // A model decider that failed for good this session still gets a reply prefix, from the
+  // keywords pick.
+  const failedReason = sessionId ? (await readSessionState(sessionId)).deciderFailed : undefined;
+  const seedsFallback = !seedsPick && decider !== undefined && failedReason !== undefined;
 
   let notice: string | undefined;
   let status: { glyph: string; label: string } | undefined = stateDisplay
     ? { glyph: stateDisplay.glyph, label: stateDisplay.label }
     : undefined;
 
-  if (sessionId && (stateDisplay || seedsPick || isStepStart || isStepEnd)) {
+  if (sessionId && (stateDisplay || seedsPick || seedsFallback || isStepStart || isStepEnd)) {
     // One atomic read-decide-write: see the comment on updateSessionState's only
     // other caller group, handleMessageDisplay, for why this can't be a plain
     // read-then-write pair.
@@ -237,8 +233,14 @@ export async function runHook(
         ? await decidePick(placeholderDecider, toolName, toolInput, hasAnyPick(prior), dataDir)
         : undefined;
       const pick =
-        seedsPick && decider
-          ? await decidePick(decider, toolName, toolInput, hasAnyPick(prior), dataDir)
+        (seedsPick || seedsFallback) && decider
+          ? await decidePick(
+              seedsFallback ? placeholderDecider : decider,
+              toolName,
+              toolInput,
+              hasAnyPick(prior),
+              dataDir,
+            )
           : undefined;
 
       if (isStepStart || isStepEnd) {
@@ -247,7 +249,11 @@ export async function runHook(
         // glyph, or — at step end — a model decider still in flight) keeps whatever
         // the session file already holds, so the display never regresses to nothing.
         const step = isStepStart ? placeholder : pick;
-        status = step ? { glyph: step.glyph, label: step.label } : prior.status;
+        const label =
+          step && seedsFallback && prior.deciderFailed
+            ? `${step.label} (${prior.deciderFailed})`
+            : step?.label;
+        status = step && label ? { glyph: step.glyph, label } : prior.status;
       }
 
       // A recorded failure is shown once, on the next event Claude Code lets answer with a message.
@@ -258,7 +264,7 @@ export async function runHook(
       return {
         ...kept,
         ...(status ? { status } : {}),
-        ...(pick ? { pickQueue: [...(prior.pickQueue ?? []), pick] } : {}),
+        ...(pick ? { pendingPick: pick } : {}),
         ...(eventName === "PreToolUse" ? { call: asString(input.tool_use_id) } : {}),
       };
     });
@@ -310,8 +316,7 @@ export async function runPick(
   const decider = await selectDecider();
   // A zero-deadline decider (the default keywords decider) is exactly the one
   // runHook's PostToolUse fast path already ran synchronously with an identical,
-  // deterministic input; running it again here would only queue a second, redundant
-  // pick for the same step and misalign every later step's place in the queue.
+  // deterministic input; running it again here would only set a redundant pick.
   if (decider.defaultDeadlineMs === 0) return { code: 0, output: "" };
 
   // A decider that failed for good this session is not asked again.
@@ -366,8 +371,9 @@ async function decideOnce(
 }
 
 /**
- * Queues the main agent's pick for its reply, once per call, and shows it on the title
- * and status line unless the main agent has moved on to another call. No event fires here
+ * Sets the main agent's pick for its reply, once per call, and shows it on the title
+ * and status line, unless the main agent has moved on to another call: a late pick for
+ * an earlier step is dropped, so it never overwrites a newer one. No event fires here
  * to redraw the title, so the next hook event that runs (ordinarily this step's own
  * PostToolUse) picks it up from the session file.
  */
@@ -377,7 +383,7 @@ function showPick(state: SessionState, call: string, pick: Pick): SessionState {
   return {
     ...state,
     ...(isCurrent ? { status: { glyph: pick.glyph, label: pick.label } } : {}),
-    pickQueue: [...(state.pickQueue ?? []), pick],
+    ...(isCurrent ? { pendingPick: pick } : {}),
     queuedCall: call,
   };
 }
