@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { GITHUB_REACTION_CONTENTS, github } from "../src/adapters/github.ts";
 
@@ -285,4 +286,11 @@ test("a 429 with no retry-after on every call rejects within the send timeout", 
   );
   assert.ok(Date.now() - started < 4000);
   assert.ok(calls.length <= 4);
+});
+
+test("GITHUB_REACTION_CONTENTS matches accepts in data/surfaces/github.json", () => {
+  const data = JSON.parse(
+    readFileSync(new URL("../data/surfaces/github.json", import.meta.url), "utf8"),
+  ) as { accepts: string[] };
+  assert.deepEqual([...GITHUB_REACTION_CONTENTS].sort(), [...data.accepts].sort());
 });
