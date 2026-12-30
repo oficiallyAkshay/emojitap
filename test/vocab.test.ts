@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { surfaceNames } from "./surfaces.ts";
 
 const DATA = join(import.meta.dirname, "..", "data");
 const readJson = (...parts: string[]) => JSON.parse(readFileSync(join(DATA, ...parts), "utf8"));
@@ -13,12 +14,11 @@ const glyphs = readJson("glyphs.json");
 const keywords = readJson("keywords.json");
 const subgroups = readJson("subgroups.json");
 const maintainerPicks = readJson("maintainer-picks.json");
-const surfaces = {
-  slack: readJson("surfaces", "slack.json"),
-  github: readJson("surfaces", "github.json"),
-  imessage: readJson("surfaces", "imessage.json"),
-  telegram: readJson("surfaces", "telegram.json"),
-};
+// Every file of data/surfaces, found by folder: a new surface needs no edit here.
+const surfaces: Record<string, { accepts: "any" | string[]; status: Record<string, string | null> }> =
+  Object.fromEntries(surfaceNames(join(DATA, "surfaces")).map((n) => [n, readJson("surfaces", `${n}.json`)]));
+// A surface that accepts any name (the terminal) has no reaction list to check against or to keep twins out of.
+const reactionSurfaces = Object.entries(surfaces).filter(([, s]) => s.accepts !== "any");
 
 test("every file parses and its count matches its own array/object length", () => {
   assert.equal(blocklist.names.length, blocklist.count);
@@ -46,7 +46,7 @@ test("no look-alike appears in vocab", () => {
 });
 
 test("every surface status emoji is in that surface's accepts, or null", () => {
-  for (const [surfaceName, surface] of Object.entries(surfaces)) {
+  for (const [surfaceName, surface] of reactionSurfaces) {
     const accepts = new Set(surface.accepts);
     for (const [state, name] of Object.entries(surface.status)) {
       if (name === null) continue;
@@ -68,7 +68,8 @@ test("every vocab name has a glyph, keywords and a subgroup", () => {
 
 test("every surface accepts name and status emoji has a glyph", () => {
   for (const surface of Object.values(surfaces)) {
-    for (const name of surface.accepts) assert.ok(name in glyphs.glyphs, `${name} has no glyph`);
+    if (surface.accepts !== "any")
+      for (const name of surface.accepts) assert.ok(name in glyphs.glyphs, `${name} has no glyph`);
     for (const name of Object.values(surface.status)) {
       if (name !== null) assert.ok((name as string) in glyphs.glyphs, `${name} has no glyph`);
     }
@@ -143,7 +144,7 @@ const stripVs16 = (s: string) => s.replaceAll("️", "");
 test("no vocab name draws the same glyph as a status emoji of a shipped surface", () => {
   const statusGlyphs = new Set<string>();
   const statusNames = new Set<string>();
-  for (const surface of Object.values(surfaces)) {
+  for (const [, surface] of reactionSurfaces) {
     for (const name of Object.values(surface.status)) {
       if (name === null) continue;
       statusNames.add(name as string);

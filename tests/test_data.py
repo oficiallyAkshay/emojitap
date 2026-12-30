@@ -1,4 +1,12 @@
+from pathlib import Path
+
 from emojitap import data
+
+
+def shipped_surface_names() -> list[str]:
+    """Every file of data/surfaces, found by folder: a new surface needs no edit to a test list."""
+    folder = Path(__file__).resolve().parents[1] / "data" / "surfaces"
+    return sorted(p.stem for p in folder.glob("*.json"))
 
 
 def test_load_vocab_names_returns_a_nonempty_popularity_ordered_list() -> None:
@@ -42,7 +50,7 @@ def test_load_surface_returns_the_surface_shape() -> None:
 
 
 def test_load_surface_for_every_shipped_surface() -> None:
-    for name in ["slack", "github", "imessage", "telegram"]:
+    for name in shipped_surface_names():
         surface = data.load_surface(name)
         assert surface["name"] == name
 
@@ -53,7 +61,9 @@ def test_lookalikes_hold_glyph_twins_of_status_emoji() -> None:
     glyphs = data.load_glyphs()
     status_glyphs = set()
     status_names = set()
-    for surface in ("slack", "github", "imessage", "telegram"):
+    for surface in shipped_surface_names():
+        if data.load_surface(surface)["accepts"] == "any":
+            continue  # the terminal accepts any name, so it has no reaction set to keep twins out of
         for name in data.load_surface(surface)["status"].values():
             if name is not None:
                 status_names.add(name)

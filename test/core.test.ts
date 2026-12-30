@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import { funOps, funOptions, parseSurface, react, statusOps } from "../src/core.ts";
 import type { DecideRequest, DecideResult, Decider, State, Surface } from "../src/types.ts";
+import { surfaceNames } from "./surfaces.ts";
 
 // Two-slot surface: status and fun reactions live side by side. "blocked" is deliberately
 // null-mapped (no reaction shown for it).
@@ -379,7 +380,9 @@ describe("react", () => {
 describe("parseSurface", () => {
   const good = JSON.parse(readFileSync(new URL("../data/surfaces/imessage.json", import.meta.url), "utf8"));
   test("accepts every shipped surface", () => {
-    for (const n of ["slack", "github", "imessage", "telegram"]) {
+    const shipped = surfaceNames(new URL("../data/surfaces/", import.meta.url));
+    assert.ok(shipped.includes("terminal"));
+    for (const n of shipped) {
       const s = JSON.parse(readFileSync(new URL(`../data/surfaces/${n}.json`, import.meta.url), "utf8"));
       assert.equal(parseSurface(s).name, n);
     }
