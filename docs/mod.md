@@ -37,7 +37,8 @@ process environment or the `env` block of `~/.claude/settings.json`).
 | `pytest`, `jest`, `vitest` | 🧪 Testing |
 | WebFetch, WebSearch, `curl`, `wget` | 🌐 Browsing the web |
 | `npm`, `pnpm`, `yarn`, `pip`, `uv`, `cargo`, `go` | 📦️ Running npm (the program's name) |
-| Any other shell program, `git` included | 💻️ Running sleep (the program's name) |
+| `git` (Version control) | 🔀 Running git |
+| Any other shell program | 💻️ Running sleep (the program's name) |
 | Agent, Task | 👥 Delegating |
 | TodoWrite, TaskCreate | 📋️ Planning |
 | Any other tool, an MCP tool included | 🤔 Using list_events (the tool's own name) |
@@ -57,8 +58,8 @@ The emoji is first the keywords decider's pick for the step's kind, the one the 
 mod cannot import the library, so `mods/emojitap/hooks/step.ts` carries a copy of the kind table,
 and `hooks/redact.ts` is generated from the redaction of `src/hook/redact.ts`; `test/mod.test.ts` fails the build when that copy and the library disagree. One
 difference: the library's git emoji (twisted_rightwards_arrows) is outside the fun vocabulary, so
-the decider keeps the previous pick there; the mod has no previous pick to keep and shows git as
-the shell step it is.
+the decider keeps the previous pick there; the mod has no previous pick to keep and shows the
+Version control emoji (🔀) for git.
 
 The line shows the keywords emoji at once and swaps in a model's when it lands, only if the line
 is still on that call; it never waits on the model, and on any failure it keeps the keywords emoji.

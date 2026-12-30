@@ -46,8 +46,16 @@ const ADAPTERS = {
         sessionEnd: "sessionEnd",
         neutral: "{}",
     },
-    amp: { read: (input) => readPluginEvent(input, record(input.thread)?.id), neutral: null },
-    opencode: { read: (input) => readPluginEvent(input, input.sessionID), neutral: null },
+    amp: {
+        read: (input) => readPluginEvent(input, record(input.thread)?.id),
+        sessionEnd: "session.end",
+        neutral: null,
+    },
+    opencode: {
+        read: (input) => readPluginEvent(input, input.sessionID),
+        sessionEnd: "session.end",
+        neutral: null,
+    },
 };
 export function isOtherAgent(agent) {
     return agent !== "claude";
@@ -72,6 +80,9 @@ export async function runAgentHook(agent, input, dataDir) {
         await pruneStaleSessions().catch(() => undefined);
     if (event.sessionId && event.event === adapter.sessionEnd) {
         await clearSessionState(event.sessionId);
+        // A plugin agent's latest-step file is the only status its plugin can fall back to, so it ends with the session.
+        if (adapter.neutral === null)
+            await clearSessionState(latestKey(agent));
     }
     else if (event.sessionId && state) {
         const next = await display(state, event, dataDir);
