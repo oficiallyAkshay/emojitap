@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-export declare function handleMessageDisplay(sessionId: string, input: Record<string, unknown>, _dataDir?: string): Promise<Record<string, unknown>>;
+export declare function handleMessageDisplay(sessionId: string, input: Record<string, unknown>): Promise<Record<string, unknown>>;
 export declare function runHook(agent: string, raw: string, dataDir?: string): Promise<{
     code: number;
     output: string;
