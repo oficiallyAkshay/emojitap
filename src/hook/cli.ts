@@ -11,6 +11,8 @@ import {
   acquirePickLock,
   cachePick,
   clearSessionState,
+  dequeuePick,
+  enqueuePick,
   markAgent,
   type Pick,
   pruneStaleSessions,
@@ -19,6 +21,7 @@ import {
   runningAgents,
   type SessionState,
   STATE_LOCK_HOLD_MS,
+  startCall,
   updateSessionState,
 } from "./session-state.ts";
 import { statusDisplay } from "./status.ts";
@@ -109,14 +112,9 @@ export async function handleMessageDisplay(
     // A reply shows the pending pick (the newest one decided since the last reply), else
     // the last pick shown, else no prefix at all: a reply before any tool call must show
     // no glyph, not a generic "running" one (confirmed live, 2026-10-11).
-    const lastPick = state.pendingPick ?? state.lastPick;
-    shown = lastPick ?? null;
-    return {
-      ...state,
-      lastPrefixedMessageId: messageId,
-      ...(lastPick ? { lastPick } : {}),
-      pendingPick: undefined,
-    };
+    const taken = dequeuePick(state);
+    shown = taken.shown ?? null;
+    return { ...taken.state, lastPrefixedMessageId: messageId };
   });
 
   if (alreadyPrefixed || delta === undefined || !shown) return {};
@@ -260,12 +258,13 @@ export async function runHook(
       notice = showsNotice ? prior.notice : undefined;
       const kept = { ...prior };
       if (showsNotice) delete kept.notice;
-      return {
-        ...kept,
-        ...(status ? { status } : {}),
-        ...(pick ? { pendingPick: pick } : {}),
-        ...(eventName === "PreToolUse" ? { call: text(input.tool_use_id) } : {}),
-      };
+      const started = eventName === "PreToolUse" ? startCall(kept, text(input.tool_use_id)) : kept;
+      const finished = isStepEnd
+        ? enqueuePick(started, { call: text(input.tool_use_id), pick, completed: true })
+        : pick
+          ? enqueuePick(started, { pick, completed: true })
+          : started;
+      return { ...finished, ...(status ? { status } : {}) };
     });
   }
 
@@ -331,7 +330,7 @@ export async function runPick(
 
   if (input.agent_id === undefined) {
     const call = text(input.tool_use_id) ?? "";
-    await updateSessionState(sessionId, (state) => showPick(state, call, pick), { create: false });
+    await updateSessionState(sessionId, (state) => enqueuePick(state, { call, pick }), { create: false });
   }
   return { code: 0, output: print ? `${JSON.stringify(pick)}\n` : "" };
 }
@@ -378,24 +377,6 @@ async function decideOnce(
   } finally {
     await release();
   }
-}
-
-/**
- * Sets the main agent's pick for its reply, once per call, and shows it on the title
- * and status line, unless the main agent has moved on to another call: a late pick for
- * an earlier step is dropped, so it never overwrites a newer one. No event fires here
- * to redraw the title, so the next hook event that runs (ordinarily this step's own
- * PostToolUse) picks it up from the session file.
- */
-function showPick(state: SessionState, call: string, pick: Pick): SessionState {
-  if (call && state.queuedCall === call) return state;
-  const isCurrent = !state.call || state.call === call;
-  return {
-    ...state,
-    ...(isCurrent ? { status: { glyph: pick.glyph, label: pick.label } } : {}),
-    ...(isCurrent ? { pendingPick: pick } : {}),
-    queuedCall: call,
-  };
 }
 
 export async function runStatusline(

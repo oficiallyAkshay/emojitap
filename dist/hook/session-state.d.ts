@@ -22,8 +22,10 @@ export interface SessionState {
     lastPrefixedMessageId?: string;
     /** The main agent's current tool call, so a model pick that lands late never shows over the next step. */
     call?: string;
-    /** The last main-agent call whose model pick was queued, so a second pick for that call queues nothing. */
-    queuedCall?: string;
+    /** The main agent's call that finished last since the newest call started: its pick is the one a reply shows. */
+    completedCall?: string;
+    /** Recent picks by call, kept so a pick that lands before its tool finishes is queued when it does. */
+    picks?: Record<string, Pick>;
     /** Set once the model decider failed for good (no credit, key refused): no later step asks it again. */
     deciderFailed?: string;
     /** The notice for that failure, kept until the next sync hook event shows it as a systemMessage. */
@@ -82,4 +84,25 @@ export declare function updateSessionState(sessionId: string, update: (state: Se
  * with no session end (Amp, OpenCode) and killed sessions never clear their own.
  */
 export declare function pruneStaleSessions(now?: number): Promise<void>;
+/** The state after the main agent starts a call: no call has finished since. */
+export declare function startCall(state: SessionState, call: string | undefined): SessionState;
+/**
+ * The one place the pick queue is written. The pick a reply shows is the one of the
+ * tool that finished last, whichever order the model picks land in:
+ * - `completed`: the call finished, with its pick when the decider answered at once
+ *   (otherwise the pick that landed for it earlier is queued now).
+ * - a landed pick (not `completed`): kept for its call; it is queued and shown on the
+ *   status line only when its call is the one that finished last (or, with none
+ *   finished yet, the newest one). A second pick for a call queues nothing.
+ */
+export declare function enqueuePick(state: SessionState, event: {
+    call?: string;
+    pick?: Pick;
+    completed?: boolean;
+}): SessionState;
+/** Takes the pending pick for a reply: the pick shown, or the last one shown when none is pending. */
+export declare function dequeuePick(state: SessionState): {
+    state: SessionState;
+    shown?: Pick;
+};
 export {};
