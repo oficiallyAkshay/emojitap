@@ -3,20 +3,11 @@ import { keywords } from "../deciders/keywords.ts";
 import type { Decider } from "../types.ts";
 import { loadGlyphs, loadVocabNames } from "./data.ts";
 import { isIgnoredTool, kindLabel, redactStep } from "./redact.ts";
+
+export { pickKey } from "./redact.ts";
+
 import type { Pick } from "./session-state.ts";
 import { TERMINAL_SURFACE } from "./status.ts";
-
-/**
- * The key a model pick is reused under for the session: the step's kind and redacted
- * detail with the tool's own name ("read Read ts"), so two MCP tools never share a pick, so 40 agents reading .ts files cost one model call.
- */
-export function pickKey(
-  toolName: string | undefined,
-  toolInput: Record<string, unknown> | undefined,
-): string {
-  const step = toolName ? redactStep(toolName, toolInput) : { tool: "step", kind: "think", detail: "step" };
-  return `${step.kind} ${step.tool} ${step.detail}`;
-}
 
 /** A reason a model decider will keep failing for the rest of the session: no credit, or a refused key. */
 export type PermanentFailure = "out_of_credit" | "rejected";

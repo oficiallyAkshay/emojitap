@@ -3,7 +3,8 @@ import { atom, memberOf, read, update } from "claude-code";
 import { cliCandidates } from "./cli";
 import { deciderGlyph } from "./decider";
 import { FAILURE_NOTICES, type PermanentFailure } from "./notice";
-import { agentCard, cardRow, pickKey, spinnerWord, stepFor, stepText, withModelPick } from "./step";
+import { pickKey } from "./redact";
+import { agentCard, cardRow, spinnerWord, stepFor, stepText, withModelPick } from "./step";
 
 // The main loop's key, and the id the desktop draws its Spinner under (measured
 // 2026-10-11). Every subagent's loop carries its own id.
@@ -96,11 +97,11 @@ async function swapInModelPick(
   agent: string,
   deciderKey: string,
 ): Promise<void> {
-  if (lasting && deciderKey) return;
+  if (lasting) return;
   const key = pickKey(String(e.tool), e);
   let pick = picks.get(key);
   if (!pick) {
-    pick = deciderKey ? askDecider($, e, deciderKey) : askLibrary($, e);
+    pick = askConfigured($, e, deciderKey);
     picks.set(key, pick);
     const forget = () => picks.delete(key);
     pick.then((glyph) => glyph === null && forget(), forget);
@@ -108,6 +109,20 @@ async function swapInModelPick(
   const glyph = await pick;
   if (!glyph) return;
   await update($, memberOf(steps, { requestId: agent }), (step) => withModelPick(step, e.tool_use_id, glyph));
+}
+
+/**
+ * One model call per step, from the decider EMOJITAP_DECIDER names, as the hook does: "decider"
+ * goes over the host's network (the key from the mod's settings, else EMOJITAP_DECIDER_API_KEY),
+ * another name through the library's command, "keywords" asks nothing. With no EMOJITAP_DECIDER
+ * set, the mod's own key alone turns the network decider on.
+ */
+async function askConfigured($: EngineInterface, e: ToolCallInput, modKey: string): Promise<string | null> {
+  const name = (await $.env.get("EMOJITAP_DECIDER")) || (modKey ? "decider" : "keywords");
+  if (name === "keywords") return null;
+  if (name !== "decider") return askLibrary($, e);
+  const key = modKey || (await $.env.get("EMOJITAP_DECIDER_API_KEY")) || "";
+  return key ? askDecider($, e, key) : null;
 }
 
 /** The decider over the host's network: the one model pick the desktop app can make. */
@@ -130,8 +145,6 @@ function askDecider($: EngineInterface, e: ToolCallInput, key: string): Promise<
  * the line keeps the keywords emoji.
  */
 async function askLibrary($: EngineInterface, e: ToolCallInput): Promise<string | null> {
-  const decider = await $.env.get("EMOJITAP_DECIDER");
-  if (decider === undefined || decider === "keywords") return null;
   const { tool, tool_use_id, agentId, requestMeta, ...toolInput } = e;
   const stdin = JSON.stringify({
     session_id: await $.session.id(),
