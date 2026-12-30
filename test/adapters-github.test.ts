@@ -303,7 +303,8 @@ test("a 403 rate limit is waited out once and then throws at the budget", async 
   const { fn, calls } = mockFetch((call) => {
     if (call.method !== "POST") return { json: [] };
     posts++;
-    if (posts === 1) return { status: 403, headers: { "retry-after": "0.05" }, json: { message: "rate limit" } };
+    if (posts === 1)
+      return { status: 403, headers: { "retry-after": "0.05" }, json: { message: "rate limit" } };
     return { json: {} };
   });
   await github({ token: "t", login: "bot", fetch: fn }).apply({ add: ["eyes"], remove: [] }, issueTarget);
