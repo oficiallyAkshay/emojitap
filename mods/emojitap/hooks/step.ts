@@ -10,56 +10,25 @@
 //   kind, so these tables are the whole of its pick there.
 
 import type { Step } from "../types";
-import { IGNORED_TOOLS } from "./constants.ts";
 import { KIND_GLYPHS, type Kind, PROGRAM_KINDS, TOOL_KINDS } from "./kinds.ts";
-import { redactDetail, redactShellCommand, redactToolName } from "./redact.ts";
-
-// label null: the words come from the call itself ("Running sleep", "Using list_events").
-const LABELS: Record<Kind, string | null> = {
-  read: "Reading",
-  edit: "Editing",
-  write: "Writing",
-  shell: null,
-  search: "Searching",
-  list: "Listing files",
-  test: "Testing",
-  web: "Browsing the web",
-  git: "Version control",
-  package: null,
-  think: null,
-  delegate: "Delegating",
-  plan: "Planning",
-};
-
-/**
- * The key a model pick is reused under for the session: the step's kind and redacted
- * detail ("read ts"), so 40 agents reading .ts files cost one pick, as the hook's own
- * picks are keyed (src/hook/step.ts).
- */
-export function pickKey(tool: string, input: Record<string, unknown>): string {
-  return `${stepFor(tool, input)?.kind ?? "think"} ${redactToolName(tool)} ${redactDetail(input)}`;
-}
+import { isIgnoredTool, kindLabel, redactStep, redactToolName } from "./redact.ts";
 
 /** What a model decider reads of a call, the hook's own text for it: "Bash sleep", "Read ts". */
 export function stepText(tool: string, input: Record<string, unknown>): string {
-  return `${redactToolName(tool)} ${redactDetail(input)}`;
+  const { tool: name, detail } = redactStep(tool, input);
+  return `${name} ${detail}`;
 }
 
 /** The step a tool call shows, or null for a call that is never a step of its own. */
 export function stepFor(tool: string, input: Record<string, unknown>): Step | null {
-  const name = redactToolName(tool);
-  if (IGNORED_TOOLS.has(name)) return null;
-  const kind = TOOL_KINDS[name] ?? "think";
-  if (kind !== "shell") return describe(kind, `Using ${name}`);
-  const program = typeof input.command === "string" ? redactShellCommand(input.command) : "command";
-  return describe(
-    PROGRAM_KINDS[program] ?? "shell",
-    program === "command" ? "Running a command" : `Running ${program}`,
-  );
-}
-
-function describe(kind: Kind, words: string): Step {
-  return { glyph: KIND_GLYPHS[kind], label: LABELS[kind] ?? words, kind };
+  if (isIgnoredTool(tool)) return null;
+  const step = redactStep(tool, input);
+  const kind = step.kind.startsWith("shell:")
+    ? (PROGRAM_KINDS[step.detail] ?? "shell")
+    : (TOOL_KINDS[step.tool] ?? "think");
+  // The words are the hook's own (kindLabel), so the thinking line and the title never disagree.
+  const words = kindLabel(step);
+  return { glyph: KIND_GLYPHS[kind], label: words[0].toUpperCase() + words.slice(1), kind };
 }
 
 /** The thinking line's text for a step: "💻 Running sleep". */

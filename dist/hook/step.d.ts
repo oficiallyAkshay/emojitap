@@ -1,10 +1,6 @@
 import type { Decider } from "../types.ts";
+export { pickKey } from "./redact.ts";
 import type { Pick } from "./session-state.ts";
-/**
- * The key a model pick is reused under for the session: the step's kind and redacted
- * detail with the tool's own name ("read Read ts"), so two MCP tools never share a pick, so 40 agents reading .ts files cost one model call.
- */
-export declare function pickKey(toolName: string | undefined, toolInput: Record<string, unknown> | undefined): string;
 /** A reason a model decider will keep failing for the rest of the session: no credit, or a refused key. */
 export type PermanentFailure = "out_of_credit" | "rejected";
 /** The one line a user sees when the chosen model decider fails for good. */
