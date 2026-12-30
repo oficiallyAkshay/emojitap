@@ -1,4 +1,4 @@
-import type { Decider, Mode, Ops, State, Surface, TapEvent } from "./types.ts";
+import type { DecideResult, Decider, Mode, Ops, State, Surface, TapEvent } from "./types.ts";
 export interface StatusOpsOptions {
     slots?: 1 | 2;
     statusMap?: Partial<Record<State, string | null>>;
@@ -50,6 +50,12 @@ export interface ReactConfig {
     /** overrides decider.defaultDeadlineMs */
     deadlineMs?: number;
 }
+export declare function askDecider(decider: Decider, options: string[], context: string, deadlineMs: number, kind: string | undefined): Promise<DecideResult>;
+/**
+ * The rule every fun answer passes (contract rule 3): the answer must be one of the options
+ * and never a status emoji, by name or by glyph. Returns the answer, or null for keep.
+ */
+export declare function acceptAnswer(result: DecideResult, options: string[], surface: Surface, glyphs?: Record<string, string>): string | null;
 /**
  * For status mode, a thin wrapper over statusOps. For fun mode, asks the decider to choose
  * from funOptions (plus "keep" when a fun pick is already showing), then applies the answer
