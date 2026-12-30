@@ -327,3 +327,28 @@ test("GITHUB_REACTION_CONTENTS matches accepts in data/surfaces/github.json", ()
   };
   assert.deepEqual([...GITHUB_REACTION_CONTENTS].sort(), [...data.accepts].sort());
 });
+
+test("a 429 with no retry-after is fetched once per one-second floor interval", async () => {
+  const { fn, calls } = mockFetch(() => ({ status: 429 }));
+  const started = Date.now();
+  await assert.rejects(() =>
+    github({ token: "t", login: "bot", fetch: fn }).apply({ add: ["eyes"], remove: [] }, issueTarget, {
+      sendTimeoutMs: 2500,
+    }),
+  );
+  const posts = calls.filter((c) => c.method === "POST").length;
+  assert.equal(posts, 3);
+  assert.ok(Date.now() - started >= 2000);
+});
+
+test("a 403 with retry-after is waited out like a 429 and the reaction then applies", async () => {
+  let posts = 0;
+  const { fn, calls } = mockFetch((call) => {
+    if (call.method !== "POST") return { json: [] };
+    posts++;
+    if (posts === 1) return { status: 403, headers: { "retry-after": "0.05" } };
+    return { status: 200, json: { id: 1 } };
+  });
+  await github({ token: "t", login: "bot", fetch: fn }).apply({ add: ["eyes"], remove: [] }, issueTarget);
+  assert.equal(calls.filter((c) => c.method === "POST").length, 2);
+});
