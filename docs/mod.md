@@ -86,7 +86,7 @@ The mod then sends the decider what the library's decider sends for the step: th
 hook builds ("Bash sleep", "Read ts", "Read secret-file"), never an argument, a path or file
 content, as the same two questions (the emoji's Emojibase subgroup, then the emoji among that
 subgroup's options). `mods/emojitap/hooks/decider.ts` carries a copy of the library's request and
-`mods/emojitap/hooks/vocab.ts` a copy of the hook's 1090 fun options with their glyphs and
+`mods/emojitap/hooks/vocab.ts` a copy of the hook's fun options with their glyphs and
 subgroups and `mods/emojitap/hooks/kinds.ts` the step-kind tables of `data/kinds.json`, because
 Claude Code installs a plugin by copying its folder alone. `test/mod.test.ts`
 fails the build when any copy drifts: it runs the library's decider and the mod over the same

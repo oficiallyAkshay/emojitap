@@ -14,9 +14,9 @@ an iMessage/Telegram tapback, or a Claude Code reply prefix, title and status li
 ## Two modes
 
 - `status`: a fixed state → reaction mapping, no key, no network.
-- `fun`: a per-step pick from a `Decider`: `keywords` (default, no key), `decider`
-  (`EMOJITAP_DECIDER_API_KEY`), or `openai-style` (`EMOJITAP_DECIDER_URL`/`_KEY`/`_MODEL`).
-  `EMOJITAP_DECIDER` selects which one; `OPENAI_API_KEY` alone never turns one on.
+- `fun`: a per-step pick from a `Decider`: `keywords` (default, no key), `decider` or
+  `openai-style`. `EMOJITAP_DECIDER` selects which one; its variables are in
+  `docs/reference/cli.md`.
 
 ## Privacy
 
