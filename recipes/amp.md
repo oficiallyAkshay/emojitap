@@ -33,9 +33,10 @@ results and the turn are unchanged.
 
 ## Limits
 
-- Amp documents no event for a thread ending, so the plugin sends no `session.end`. Its
-  session files are cleared by emojitap's age sweep: files over 7 days old are removed on
-  the next write.
+- Amp documents no event for a thread ending, so the plugin uses its own teardown: when the
+  Amp process exits or gets SIGINT or SIGTERM, it sends `session.end` for each thread it
+  recorded, which clears that thread's file and the latest-step file. A crash skips it, and
+  emojitap's age sweep is the backstop: files over 7 days old are removed on the next write.
 - The emoji moves when a tool finishes, not when it starts, since `tool.call` is unused.
 - Passing the event as an environment-variable prefix assumes Amp's `$` follows Bun shell
   syntax, which its docs imply ("does not provide Bun shell chaining methods") but do not state.
