@@ -283,3 +283,45 @@ test("a decider answering a status emoji gets no prefix", async () => {
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("a plain-http remote URL still writes the status and title, with one notice", async () => {
+  await startSession();
+  process.env.EMOJITAP_DECIDER = "openai-style";
+  process.env.EMOJITAP_DECIDER_URL = "http://models.example.test/v1";
+  const run = (event: string) => runHook("claude", syncInput(event), dataDir);
+  const first = await run("PostToolUse");
+  const firstOut = JSON.parse(first.output);
+  assert.match(firstOut.terminalSequence ?? "", /\u001b\]0;\S+ /);
+  assert.match(firstOut.systemMessage ?? "", /must use https/);
+  const second = JSON.parse((await run("PostToolUse")).output);
+  assert.equal(second.systemMessage, undefined);
+  assert.ok(second.terminalSequence);
+});
+
+test("a 404 shows one notice and the decider is asked once", async () => {
+  await startSession();
+  const model = stub(404);
+  await runPick(pickInput("1", "Read"), dataDir);
+  await runPick(pickInput("2", "Edit"), dataDir);
+  assert.equal(model.asked, 1);
+  const [first, second] = await messages("PostToolUse", "PostToolUse");
+  assert.match(first ?? "", /key was refused/);
+  assert.equal(second, undefined);
+});
+
+test("an answer outside the options gives no pick and no failure", async () => {
+  const off = { name: "off", limit: Infinity, defaultDeadlineMs: 0, decide: async () => ({ answer: "zzz" }) };
+  const failures: string[] = [];
+  const pick = await decidePick(off, "Read", {}, false, dataDir, (r) => failures.push(r));
+  assert.equal(pick, undefined);
+  assert.deepEqual(failures, []);
+});
+
+test("a non-object tool_input is treated as no input", async () => {
+  const { output } = await runHook(
+    "claude",
+    JSON.stringify({ session_id: "s", hook_event_name: "PostToolUse", tool_name: "Read", tool_input: "x" }),
+    dataDir,
+  );
+  assert.ok(JSON.parse(output).terminalSequence);
+});
