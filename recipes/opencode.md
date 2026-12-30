@@ -37,6 +37,9 @@ OpenCode loads side by side.
 
 ## Limits
 
+- OpenCode v2 documents no event for a session ending or being deleted, so the plugin sends
+  no `session.end`. Its session files are cleared by emojitap's age sweep: files over 7 days
+  old are removed on the next write.
 - The CLI half reads emojitap's files on the machine it runs on, so a remote OpenCode server
   shows nothing.
 - The docs do not list a `sessionID` field on the tool hook events; when it is missing,

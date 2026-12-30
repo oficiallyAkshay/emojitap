@@ -8,6 +8,10 @@ import { record } from "./emojitap.ts";
 export default Plugin.define({
   id: "emojitap",
   async setup(ctx) {
+    // No session.end: OpenCode v2's session hooks (prompt, context, compaction, ...) and its
+    // docs name no event for a session ending or being deleted, so this plugin cannot send
+    // one. Its session files are cleared by emojitap's age sweep (files over 7 days old,
+    // removed on the next write), not by the host.
     // The hooks only read their events, so the prompt, the tool input and the result
     // pass through unchanged.
     const hooks = await Promise.all([
