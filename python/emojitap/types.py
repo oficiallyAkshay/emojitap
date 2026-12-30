@@ -50,9 +50,7 @@ class Ops:
     remove: list[str] = field(default_factory=list)
 
 
-FailureReason = Literal[
-    "timeout", "error", "out_of_credit", "rejected", "invalid", "chosen"
-]
+FailureReason = Literal["timeout", "error", "out_of_credit", "rejected", "invalid", "chosen"]
 
 
 @dataclass
