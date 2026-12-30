@@ -10,6 +10,7 @@ import { eventState, isAgent } from "./events.ts";
 import {
   acquirePickLock,
   cachePick,
+  clearAgentMarks,
   clearSessionState,
   dequeuePick,
   enqueuePick,
@@ -169,6 +170,11 @@ export async function runHook(
     }
     const { status } = sessionId ? await readSessionState(sessionId) : {};
     return { code: 0, output: await titleOutput(status, sessionId, dataDir) };
+  }
+
+  // A new prompt from the main agent: a subagent still marked started has lost its stop.
+  if (eventName === "UserPromptSubmit" && agentId === undefined && sessionId) {
+    await clearAgentMarks(sessionId).catch(() => undefined);
   }
 
   const state = eventState(agent, eventName);
