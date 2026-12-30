@@ -61,7 +61,7 @@ interface DecideRequest {
 }
 type DecideResult =
   | { answer: string }                          // must be one of options, else treated as keep
-  | { answer: "keep"; reason: "timeout" | "error" | "out_of_credit" | "invalid" | "chosen" };
+  | { answer: "keep"; reason: "timeout" | "error" | "out_of_credit" | "rejected" | "invalid" | "chosen" };
 
 interface Decider {
   name: string;

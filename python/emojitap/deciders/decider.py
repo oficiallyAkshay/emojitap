@@ -28,7 +28,7 @@ DEFAULT_BASE_URL = "https://api.typesafe.ai"
 # The per-question option limit, shared through data/kinds.json.
 DECIDER_MAX_OPTIONS: int = load_json("kinds.json")["decider"]["maxOptions"]
 
-CallFailure = Literal["timeout", "error", "out_of_credit"]
+CallFailure = Literal["timeout", "error", "out_of_credit", "rejected"]
 
 _DASH_OR_UNDERSCORE = re.compile(r"[-_]")
 
@@ -126,6 +126,8 @@ class ModelDecider:
         if isinstance(result, HttpError):
             return None, {}, "error"
         assert isinstance(result, HttpResult)
+        if result.status in (401, 403):
+            return None, {}, "rejected"
         if result.status == 402:
             return None, {}, "out_of_credit"
         if not (200 <= result.status < 300):
@@ -135,7 +137,7 @@ class ModelDecider:
             data = json.loads(result.body)
             pick = data["answers"]["pick"]
             choice = pick["choice"]
-        except (json.JSONDecodeError, KeyError, TypeError):
+        except (json.JSONDecodeError, UnicodeDecodeError, KeyError, TypeError):
             return None, {}, "error"
         if not isinstance(choice, str):
             return None, {}, "error"

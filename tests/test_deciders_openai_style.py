@@ -180,3 +180,22 @@ def test_request_carries_at_most_1000_enum_values_and_keeps_keep() -> None:
     values = sent["response_format"]["json_schema"]["schema"]["properties"]["answer"]["enum"]
     assert len(values) == 1000
     assert "keep" in values
+
+
+def test_http_401_and_403_are_rejected() -> None:
+    for status in (401, 403):
+        decider = openai_style(
+            "https://example.test/v1/chat",
+            "gpt-x",
+            poster=lambda *_a, s=status: HttpResult(status=s, body=b"{}"),
+        )
+        assert decider.decide(request()) == DecideResult(answer="keep", reason="rejected")
+
+
+def test_non_utf8_reply_is_an_error() -> None:
+    decider = openai_style(
+        "https://example.test/v1/chat",
+        "gpt-x",
+        poster=lambda *_a: HttpResult(status=200, body=b"\xff\xfe\x00"),
+    )
+    assert decider.decide(request()) == DecideResult(answer="keep", reason="error")

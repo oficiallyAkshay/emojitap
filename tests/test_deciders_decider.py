@@ -216,3 +216,18 @@ def test_default_deadline_are_documented() -> None:
     decider = make_decider(api_key="test-key")
     assert decider.default_deadline_ms == 1000
     assert decider.name == "decider"
+
+
+def test_http_401_and_403_are_rejected() -> None:
+    for status in (401, 403):
+        decider = make_decider(
+            api_key="test-key", poster=lambda *_a, s=status: HttpResult(status=s, body=b"{}")
+        )
+        assert decider.decide(request()) == DecideResult(answer="keep", reason="rejected")
+
+
+def test_non_utf8_reply_is_an_error() -> None:
+    decider = make_decider(
+        api_key="test-key", poster=lambda *_a: HttpResult(status=200, body=b"\xff\xfe\x00")
+    )
+    assert decider.decide(request()) == DecideResult(answer="keep", reason="error")
