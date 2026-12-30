@@ -6,6 +6,8 @@ export class RateLimitError extends Error {
         this.retryAfterMs = retryAfterMs;
     }
 }
+// Never wait less than this when a 429 gives no usable Retry-After.
+export const MIN_WAIT_MS = 1000;
 function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -20,12 +22,13 @@ export async function withBudget(attempt, onExhausted, budgetMs) {
         catch (err) {
             if (!(err instanceof RateLimitError))
                 throw err;
-            if (err.retryAfterMs > budgetMs) {
+            const wait = Number.isFinite(err.retryAfterMs) && err.retryAfterMs > 0 ? err.retryAfterMs : MIN_WAIT_MS;
+            if (wait > budgetMs) {
                 onExhausted?.();
                 throw err;
             }
-            await sleep(err.retryAfterMs);
-            budgetMs -= err.retryAfterMs;
+            await sleep(wait);
+            budgetMs -= wait;
         }
     }
 }
