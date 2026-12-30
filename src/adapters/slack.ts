@@ -1,5 +1,5 @@
 // Slack adapter. Needs bot token scopes: reactions:write (add/remove), reactions:read (get, auth.test).
-import { RateLimitError, retryAfterMs, withBudget } from "./rate-limit.ts";
+import { applyWithResync, RateLimitError, retryAfterMs, withBudget } from "./rate-limit.ts";
 import type { Adapter, Fetch, Ops } from "./types.ts";
 
 export interface SlackTarget {
@@ -109,57 +109,46 @@ export function slack({ token, fetch: fetchFn = fetch }: SlackOptions): SlackAda
       return readRaw(target);
     },
 
-    async apply(ops, target, opts) {
+    apply(ops, target, opts) {
       const key = targetKey(target);
-      // A single deadline shared by every call in this apply(), not a fresh budget per
-      // call — otherwise N ops each waiting out one 429 costs up to N times the budget.
-      const deadline = Date.now() + (opts?.sendTimeoutMs ?? 60_000);
-
-      if (needsResync.has(key)) {
-        await readRaw(target, deadline - Date.now());
-        needsResync.delete(key);
-      }
-
-      let current = cache.get(key) ?? [];
-
-      // Any error here — a genuine API error or a 429 that outran the budget —
-      // can leave `current` reflecting only some of the ops. Mark the target
-      // for a resync read rather than caching a guess at its real state.
-      try {
-        for (const name of ops.add) {
-          const body = await send(
-            "reactions.add",
-            { channel: target.channel, timestamp: target.ts, name },
-            key,
-            deadline - Date.now(),
-          );
-          if (body.ok === false && body.error !== "already_reacted") {
-            throw new Error(`slack reactions.add failed: ${body.error}`);
+      return applyWithResync({
+        key,
+        needsResync,
+        sendTimeoutMs: opts?.sendTimeoutMs,
+        resync: (left) => readRaw(target, left()),
+        run: async (left) => {
+          let current = cache.get(key) ?? [];
+          for (const name of ops.add) {
+            const body = await send(
+              "reactions.add",
+              { channel: target.channel, timestamp: target.ts, name },
+              key,
+              left(),
+            );
+            if (body.ok === false && body.error !== "already_reacted") {
+              throw new Error(`slack reactions.add failed: ${body.error}`);
+            }
+            if (!current.includes(name)) current = [...current, name];
           }
-          if (!current.includes(name)) current = [...current, name];
-        }
 
-        for (const name of ops.remove) {
-          // The bot's actual stored name may carry a skin-tone suffix Slack applied
-          // on add; match against the generic name so removal still targets it.
-          const exact = current.find((n) => stripSkinTone(n) === stripSkinTone(name)) ?? name;
-          const body = await send(
-            "reactions.remove",
-            { channel: target.channel, timestamp: target.ts, name: exact },
-            key,
-            deadline - Date.now(),
-          );
-          if (body.ok === false && body.error !== "no_reaction") {
-            throw new Error(`slack reactions.remove failed: ${body.error}`);
+          for (const name of ops.remove) {
+            // The bot's actual stored name may carry a skin-tone suffix Slack applied
+            // on add; match against the generic name so removal still targets it.
+            const exact = current.find((n) => stripSkinTone(n) === stripSkinTone(name)) ?? name;
+            const body = await send(
+              "reactions.remove",
+              { channel: target.channel, timestamp: target.ts, name: exact },
+              key,
+              left(),
+            );
+            if (body.ok === false && body.error !== "no_reaction") {
+              throw new Error(`slack reactions.remove failed: ${body.error}`);
+            }
+            current = current.filter((n) => n !== exact);
           }
-          current = current.filter((n) => n !== exact);
-        }
-      } catch (err) {
-        needsResync.add(key);
-        throw err;
-      }
-
-      setCache(key, current);
+          setCache(key, current);
+        },
+      });
     },
   };
 }
