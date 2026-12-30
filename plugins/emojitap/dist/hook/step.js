@@ -31,7 +31,8 @@ export async function decidePick(decider, toolName, toolInput, hasPriorPick, dat
         return undefined;
     const step = toolName ? redactStep(toolName, toolInput) : { tool: "step", detail: "step", kind: "think" };
     const vocab = await loadVocabNames(dataDir);
-    const baseOptions = funOptions(TERMINAL_SURFACE, vocab);
+    const glyphMap = await loadGlyphs(dataDir);
+    const baseOptions = funOptions(TERMINAL_SURFACE, vocab, { glyphs: glyphMap });
     const options = hasPriorPick ? [...baseOptions, "keep"] : baseOptions;
     const result = await decider.decide({
         question: "Pick one emoji for this coding step.",
@@ -46,7 +47,8 @@ export async function decidePick(decider, toolName, toolInput, hasPriorPick, dat
             onFailure?.(reason);
         return undefined;
     }
-    const glyphMap = await loadGlyphs(dataDir);
+    if (!baseOptions.includes(result.answer))
+        return undefined;
     const glyph = glyphMap[result.answer];
     if (!glyph)
         return undefined;
