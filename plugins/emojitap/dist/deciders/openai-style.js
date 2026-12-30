@@ -1,6 +1,6 @@
 import { RUBRIC } from "./prompt.js";
 // OpenAI documents at most 1000 enum values in a strict JSON schema.
-export const OPENAI_MAX_ENUM_VALUES = 1000;
+const OPENAI_MAX_ENUM_VALUES = 1000;
 // The first values win, but a "keep" option is never cut off.
 function capOptions(options) {
     if (options.length <= OPENAI_MAX_ENUM_VALUES)
