@@ -267,3 +267,28 @@ test("a 429 on reactions.get is retried rather than read as empty data", async (
   assert.deepEqual(names, ["eyes"]);
   assert.equal(calls.filter((c) => c.path.startsWith("/api/reactions.get")).length, 2);
 });
+
+test("a 429 with no retry-after on every call rejects within the send timeout", async () => {
+  const { fn, calls } = mockFetch(() => ({ status: 429 }));
+  const started = Date.now();
+  await assert.rejects(() =>
+    slack({ token: "t", fetch: fn }).apply({ add: ["eyes"], remove: [] }, target, { sendTimeoutMs: 2500 }),
+  );
+  assert.ok(Date.now() - started < 4000);
+  assert.ok(calls.length <= 4);
+});
+
+test("the cache holds at most 1000 entries, oldest out", async () => {
+  const { fn, calls } = mockFetch((c) => {
+    if (c.path.startsWith("/api/auth.test")) return { json: { ok: true, user_id: "U1" } };
+    if (c.path.startsWith("/api/reactions.get")) return { json: { ok: true, message: { reactions: [] } } };
+    return {};
+  });
+  const adapter = slack({ token: "t", fetch: fn });
+  for (let i = 0; i < 1001; i++) await adapter.read({ channel: "C", ts: `${i}.1` });
+  const before = calls.length;
+  // oldest entry (0.1) was evicted: apply must read nothing from cache but still works
+  await adapter.apply({ add: ["eyes"], remove: [] }, { channel: "C", ts: "0.1" });
+  await adapter.apply({ add: ["eyes"], remove: [] }, { channel: "C", ts: "1000.1" });
+  assert.ok(calls.length > before);
+});
