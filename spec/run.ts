@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { FunOpsOptions, FunOptionsOptions, StatusOpsOptions } from "../src/core.ts";
-import { funOps, funOptions, react, statusOps } from "../src/core.ts";
+import { funOps, funOptions, parseSurface, react, statusOps } from "../src/core.ts";
 import { keywords } from "../src/deciders/keywords.ts";
 import type { Decider, State, Surface } from "../src/types.ts";
 
@@ -28,9 +28,9 @@ interface Case {
 
 function loadSurface(ref: unknown): Surface {
   if (typeof ref === "string") {
-    return JSON.parse(readFileSync(join(root, "data", "surfaces", `${ref}.json`), "utf8")) as Surface;
+    return parseSurface(JSON.parse(readFileSync(join(root, "data", "surfaces", `${ref}.json`), "utf8")));
   }
-  return ref as Surface;
+  return parseSurface(ref);
 }
 
 let deciderCalls = 0;

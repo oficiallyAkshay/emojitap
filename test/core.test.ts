@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
-import { funOps, funOptions, react, statusOps } from "../src/core.ts";
+import { funOps, funOptions, parseSurface, react, statusOps } from "../src/core.ts";
 import type { DecideRequest, DecideResult, Decider, State, Surface } from "../src/types.ts";
 
 // Two-slot surface: status and fun reactions live side by side. "blocked" is deliberately
@@ -369,5 +369,30 @@ describe("react", () => {
     });
     await react({}, [], { surface: twoSlot, mode: "fun", decider, vocab: ["rocket"] });
     assert.equal(seenContext, "");
+  });
+});
+
+describe("parseSurface", () => {
+  const good = JSON.parse(readFileSync(new URL("../data/surfaces/imessage.json", import.meta.url), "utf8"));
+  test("accepts every shipped surface", () => {
+    for (const n of ["slack", "github", "imessage", "telegram"]) {
+      const s = JSON.parse(readFileSync(new URL(`../data/surfaces/${n}.json`, import.meta.url), "utf8"));
+      assert.equal(parseSurface(s).name, n);
+    }
+  });
+  test("rejects malformed surfaces", () => {
+    const bad: unknown[] = [
+      null,
+      [],
+      { ...good, name: 3 },
+      { ...good, accepts: "some" },
+      { ...good, accepts: [1] },
+      { ...good, status: undefined },
+      { ...good, status: { ...good.status, done: 5 } },
+      { ...good, fun: "yes" },
+      { ...good, slots: 3 },
+      { ...good, glyphs: { a: 1 } },
+    ];
+    for (const b of bad) assert.throws(() => parseSurface(b), /invalid surface/);
   });
 });
