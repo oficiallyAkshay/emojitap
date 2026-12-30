@@ -112,7 +112,9 @@ async function ask(
     return null;
   }
   if (!res.ok) {
-    onFault?.(res.status === 402 ? "out_of_credit" : res.status === 401 || res.status === 403 ? "rejected" : "error");
+    onFault?.(
+      res.status === 402 ? "out_of_credit" : res.status === 401 || res.status === 403 ? "rejected" : "error",
+    );
     // As src/deciders/decider.ts: no credit or a refused key will not mend within a session.
     if (res.status === 402) onFailure?.("out_of_credit");
     else if (res.status === 401 || res.status === 403) onFailure?.("rejected");
