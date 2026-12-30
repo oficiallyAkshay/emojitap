@@ -45,3 +45,13 @@ test("decidePick keeps when the decider answers a status glyph", () =>
     const ok = await decidePick(stub("tada"), "Read", { file_path: "a.ts" }, false, dir);
     assert.equal(ok?.name, "tada");
   }));
+
+test("decidePick reads no vocabulary file when the keywords decider answers", () =>
+  withData(async (dir) => {
+    const { keywords, KINDS } = await import("../src/deciders/keywords.ts");
+    const glyphs = Object.fromEntries(Object.values(KINDS.glyphs).map((name) => [name, "x"]));
+    await writeFile(path.join(dir, "glyphs.json"), JSON.stringify({ glyphs }));
+    await rm(path.join(dir, "vocab.json"));
+    const pick = await decidePick(keywords({ keywords: {} }), "Read", { file_path: "a.ts" }, false, dir);
+    assert.equal(pick?.name, KINDS.glyphs.read);
+  }));

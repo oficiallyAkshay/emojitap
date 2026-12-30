@@ -1,5 +1,5 @@
 import { acceptAnswer, askDecider, funOptions } from "../core.js";
-import { keywords } from "../deciders/keywords.js";
+import { KINDS, keywords } from "../deciders/keywords.js";
 import { loadGlyphs, loadVocabNames } from "./data.js";
 import { isIgnoredTool, kindLabel, redactStep } from "./redact.js";
 export { pickKey } from "./redact.js";
@@ -23,9 +23,12 @@ export async function decidePick(decider, toolName, toolInput, hasPriorPick, dat
     if (toolName && isIgnoredTool(toolName))
         return undefined;
     const step = toolName ? redactStep(toolName, toolInput) : { tool: "step", detail: "step", kind: "think" };
-    const vocab = await loadVocabNames(dataDir);
     const glyphMap = await loadGlyphs(dataDir);
-    const baseOptions = funOptions(TERMINAL_SURFACE, vocab, { glyphs: glyphMap });
+    // The keywords decider only ever answers with a kind's own emoji, so it needs no 43 KB
+    // vocabulary file: offer it just those names (acceptAnswer still drops status twins).
+    const baseOptions = decider.name === "keywords"
+        ? [...new Set(Object.values(KINDS.glyphs))]
+        : funOptions(TERMINAL_SURFACE, await loadVocabNames(dataDir), { glyphs: glyphMap });
     const options = hasPriorPick ? [...baseOptions, "keep"] : baseOptions;
     // askDecider turns a throw into keep with reason "error", so a failing decider never reaches the hook.
     const context = `${step.tool} ${step.detail}`.trim();
