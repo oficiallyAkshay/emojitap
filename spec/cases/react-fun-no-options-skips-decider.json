@@ -1,0 +1,23 @@
+{
+  "name": "react-fun-no-options-skips-decider",
+  "fn": "react",
+  "args": {
+    "event": {
+      "text": "x"
+    },
+    "current": ["tada"],
+    "cfg": {
+      "surface": "imessage",
+      "mode": "fun",
+      "vocab": ["package"]
+    }
+  },
+  "decider": {
+    "answer": "package"
+  },
+  "expectCalls": 0,
+  "expect": {
+    "add": [],
+    "remove": []
+  }
+}
