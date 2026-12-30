@@ -138,9 +138,9 @@ jobs:
           } >> "${GITHUB_STEP_SUMMARY}"
 
   # The one context the branch ruleset requires for this workflow. It runs on
-  # every event and fails when either job did not succeed.
+  # every event and fails when either job, or the scanner, did not succeed.
   repo-checks:
-    needs: [workflow-checks, code-checks]
+    needs: [workflow-checks, code-checks, osv-scanner]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -148,7 +148,8 @@ jobs:
     steps:
       - name: gate
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          RESULTS: ${{ needs.workflow-checks.result }} ${{ needs.code-checks.result }}
+          OSV_RESULT: ${{ needs.osv-scanner.result }}
         run: |
           echo "results: ${RESULTS}"
           for result in ${RESULTS}; do
@@ -157,6 +158,11 @@ jobs:
               exit 1
             fi
           done
+          # The scanner runs on pull requests only: skipped is fine on a push.
+          if [ "${OSV_RESULT}" = "failure" ] || [ "${OSV_RESULT}" = "cancelled" ]; then
+            echo "osv-scanner did not succeed" >&2
+            exit 1
+          fi
 
   # Security holes: fails only on one this pull request adds. The scanner's own
   # reusable workflow scans the base branch and this branch and compares them.
