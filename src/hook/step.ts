@@ -48,7 +48,8 @@ export async function decidePick(
   if (toolName && isIgnoredTool(toolName)) return undefined;
   const step = toolName ? redactStep(toolName, toolInput) : { tool: "step", detail: "step", kind: "think" };
   const vocab = await loadVocabNames(dataDir);
-  const baseOptions = funOptions(TERMINAL_SURFACE, vocab);
+  const glyphMap = await loadGlyphs(dataDir);
+  const baseOptions = funOptions(TERMINAL_SURFACE, vocab, { glyphs: glyphMap });
   const options = hasPriorPick ? [...baseOptions, "keep"] : baseOptions;
 
   const result = await decider.decide({
@@ -64,7 +65,7 @@ export async function decidePick(
     return undefined;
   }
 
-  const glyphMap = await loadGlyphs(dataDir);
+  if (!baseOptions.includes(result.answer)) return undefined;
   const glyph = glyphMap[result.answer];
   if (!glyph) return undefined;
   return { name: result.answer, glyph, label: kindLabel(step) };

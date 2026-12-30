@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Literal, Protocol, TypedDict
+from typing import Literal, NotRequired, Protocol, TypedDict
 
 Mode = Literal["status", "fun"]
 
@@ -39,6 +39,7 @@ class Surface(TypedDict):
     status: dict[State, str | None]
     fun: bool
     slots: Slots
+    glyphs: NotRequired[dict[str, str]]
 
 
 @dataclass

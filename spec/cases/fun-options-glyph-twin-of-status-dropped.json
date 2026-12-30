@@ -1,0 +1,30 @@
+{
+  "name": "fun-options-glyph-twin-of-status-dropped",
+  "fn": "funOptions",
+  "args": {
+    "surface": {
+      "name": "fixture-glyph-twin",
+      "accepts": "any",
+      "status": {
+        "queued": "hourglass_flowing_sand",
+        "running": "gear",
+        "waiting_on_you": "raised_hand",
+        "waiting_on_others": "hourglass",
+        "blocked": null,
+        "stopped": "octagonal_sign",
+        "failed": "x",
+        "done": "checkered_flag"
+      },
+      "fun": true,
+      "slots": 2,
+      "glyphs": {
+        "raised_hand": "✋️",
+        "hand": "✋️",
+        "tada": "🎉"
+      }
+    },
+    "vocab": ["hand", "tada", "rocket"]
+  },
+  "decider": null,
+  "expect": ["tada", "rocket"]
+}

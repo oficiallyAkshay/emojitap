@@ -76,6 +76,8 @@ export function funOps(pick: string | null, current: string[], surface: Surface,
 export interface FunOptionsOptions {
   statusMap?: Partial<Record<State, string | null>>;
   exclude?: string[];
+  /** name -> glyph; merged over surface.glyphs. A name whose glyph equals a status glyph is dropped. */
+  glyphs?: Record<string, string>;
 }
 
 /**
@@ -90,7 +92,12 @@ export function funOptions(surface: Surface, vocab: string[], opts?: FunOptionsO
   const statusMap = mergeStatusMap(surface, opts?.statusMap);
   const statusEmoji = statusEmojiSet(statusMap);
   const exclude = new Set(opts?.exclude ?? []);
-  const pool = vocab.filter((name) => !statusEmoji.has(name) && !exclude.has(name));
+  const glyphs = { ...surface.glyphs, ...opts?.glyphs };
+  const statusGlyphs = new Set([...statusEmoji].map((name) => glyphs[name]).filter((g): g is string => !!g));
+  const pool = vocab.filter(
+    (name) =>
+      !statusEmoji.has(name) && !exclude.has(name) && !(glyphs[name] && statusGlyphs.has(glyphs[name])),
+  );
 
   if (surface.accepts === "any") return pool;
   const accepts = new Set(surface.accepts);
