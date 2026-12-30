@@ -270,6 +270,22 @@ test("the mod's model call aborts at the library's deadline when the server hang
   assert.ok(Date.now() - started < DEADLINE_MS + 1000, "returned at the deadline, not after");
 });
 
+test("a model call that never answers gives the keywords emoji at the deadline and names the cause", async () => {
+  const { DEADLINE_MS } = await import("../mods/emojitap/hooks/constants.ts");
+  const reasons: string[] = [];
+  const started = Date.now();
+  const glyph = await deciderGlyph(
+    () => new Promise(() => undefined),
+    "k",
+    "Bash sleep",
+    undefined,
+    (reason) => reasons.push(reason),
+  );
+  assert.equal(glyph, null, "null leaves the keywords emoji in place");
+  assert.deepEqual(reasons, ["timeout"]);
+  assert.ok(Date.now() - started < DEADLINE_MS + 1000);
+});
+
 test("the mod's rubric and option cap are the library's", async () => {
   const mod = await import("../mods/emojitap/hooks/constants.ts");
   const stale = "stale: node --experimental-strip-types mods/emojitap/scripts/gen-vocab.ts";
