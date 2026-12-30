@@ -49,7 +49,16 @@ def load_lookalikes() -> list[str]:
     return load_json("lookalikes.json")["names"]
 
 
-_STATES = ("queued", "running", "waiting_on_you", "waiting_on_others", "blocked", "stopped", "failed", "done")
+_STATES = (
+    "queued",
+    "running",
+    "waiting_on_you",
+    "waiting_on_others",
+    "blocked",
+    "stopped",
+    "failed",
+    "done",
+)
 
 
 def parse_surface(value: Any) -> Surface:
