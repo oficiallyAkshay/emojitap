@@ -2,8 +2,8 @@
 import { spawn } from "node:child_process";
 import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { VERSION } from "../index.ts";
 import type { Decider } from "../types.ts";
+import { VERSION } from "../version.ts";
 import { isOtherAgent, runAgentHook, runAgentStatusline, text } from "./agents.ts";
 import { loadGlyphs } from "./data.ts";
 import { isModelDecider, selectDecider, settingsProblem } from "./decider-select.ts";
