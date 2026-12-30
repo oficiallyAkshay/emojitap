@@ -14,7 +14,7 @@ guessing.
 ## `keywords`
 
 Matches a tool's `kind` (e.g. `shell:npm`) against a built-in table first: `read`, `edit`,
-`write`, `shell`, `test`, `search`, `web`, `git`, `think`, each mapped to one emoji. Then it
+`write`, `shell`, `search`, `list`, `test`, `web`, `git`, `package`, `think`, `delegate`, `plan`, each mapped to one emoji. Then it
 falls back to whole-word matches against the step's text. No network call, so its deadline is
 0 ms.
 
