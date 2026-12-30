@@ -10,6 +10,14 @@ export class RateLimitError extends Error {
 // Never wait less than this when a 429 gives no usable Retry-After.
 const MIN_WAIT_MS = 1000;
 
+// The wait a rate-limit reply asks for: Retry-After seconds when numeric and positive, else
+// MIN_WAIT_MS. `fallbackMs` (for example GitHub's reset time) is used when the header is unusable.
+export function retryAfterMs(headers: Headers, fallbackMs = 0): number {
+  const sec = Number(headers.get("retry-after"));
+  if (headers.get("retry-after") !== null && Number.isFinite(sec) && sec > 0) return sec * 1000;
+  return fallbackMs > 0 ? fallbackMs : MIN_WAIT_MS;
+}
+
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
