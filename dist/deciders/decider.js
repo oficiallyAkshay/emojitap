@@ -43,11 +43,14 @@ function describeGroups(groups) {
 // to the option limit.
 function shortlist(groups, pick, limit) {
     const ranked = Object.entries(pick.probabilities)
-        .filter(([group, p]) => p > 0 && group in groups)
+        .filter(([group, p]) => p > 0 && Object.hasOwn(groups, group))
         .sort((a, b) => b[1] - a[1])
         .map(([group]) => group);
     const order = ranked.length > 0 ? ranked : [pick.choice];
-    return order.flatMap((group) => groups[group]).slice(0, limit);
+    // keep is the model's way to say "none of these", so it stays whichever group is chosen.
+    const hasKeep = Object.values(groups).some((names) => names.includes("keep"));
+    const names = order.flatMap((group) => groups[group]).filter((name) => name !== "keep");
+    return hasKeep ? [...names.slice(0, limit - 1), "keep"] : names.slice(0, limit);
 }
 export function decider(config = {}) {
     const apiKey = config.apiKey;
@@ -113,7 +116,7 @@ export function decider(config = {}) {
             const groupPick = await callChoice(req.context, `${RUBRIC} Pick the category holding that emoji.`, describeGroups(groups), deadlineAt);
             if (!groupPick.ok)
                 return { answer: "keep", reason: groupPick.reason };
-            if (!(groupPick.choice in groups))
+            if (!Object.hasOwn(groups, groupPick.choice))
                 return { answer: "keep", reason: "invalid" };
             labels = shortlist(groups, groupPick, DECIDER_MAX_OPTIONS);
         }
