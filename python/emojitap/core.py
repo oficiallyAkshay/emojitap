@@ -180,6 +180,8 @@ def react(
     has_fun_pick = any(emoji not in status_emoji for emoji in current)
 
     options = fun_options(surface, vocab or [], status_map=status_map, exclude=exclude)
+    if not options:
+        return fun_ops(None, current, surface, slots=slots, status_map=status_map, exclude=exclude)
     if has_fun_pick:
         options = [*options, "keep"]
 

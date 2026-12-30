@@ -22,6 +22,7 @@ interface Case {
   fn: "statusOps" | "funOps" | "funOptions" | "react";
   args: Record<string, unknown>;
   decider: StubResult | "keywords" | null;
+  expectCalls?: number;
   expect: unknown;
 }
 
@@ -32,8 +33,18 @@ function loadSurface(ref: unknown): Surface {
   return ref as Surface;
 }
 
+let deciderCalls = 0;
+
 function stubDecider(result: StubResult): Decider {
-  return { name: "stub", limit: Number.POSITIVE_INFINITY, defaultDeadlineMs: 0, decide: async () => result };
+  return {
+    name: "stub",
+    limit: Number.POSITIVE_INFINITY,
+    defaultDeadlineMs: 0,
+    decide: async () => {
+      deciderCalls++;
+      return result;
+    },
+  };
 }
 
 // The real keywords decider, default kinds table, no text keywords: used by "decider":
@@ -91,8 +102,14 @@ async function main(): Promise<number> {
   let failed = 0;
   for (const file of files) {
     const c = JSON.parse(readFileSync(join(casesDir, file), "utf8")) as Case;
+    deciderCalls = 0;
     const actual = await run(c);
-    if (deepEqual(actual, c.expect)) {
+    if (c.expectCalls !== undefined && deciderCalls !== c.expectCalls) {
+      failed++;
+      console.log(`FAIL ${c.name}`);
+      console.log(`  expect decider calls: ${c.expectCalls}`);
+      console.log(`  actual decider calls: ${deciderCalls}`);
+    } else if (deepEqual(actual, c.expect)) {
       console.log(`ok   ${c.name}`);
     } else {
       failed++;

@@ -43,8 +43,10 @@ class _StubDecider:
         self.limit = math.inf
         self.default_deadline_ms = 0
         self._result = _Result(result)
+        self.calls = 0
 
     def decide(self, _req):
+        self.calls += 1
         return self._result
 
 
@@ -86,7 +88,10 @@ def run_case(c):
             cfg["decider"] = REAL_KEYWORDS_DECIDER
         elif c["decider"] is not None:
             cfg["decider"] = _StubDecider(c["decider"])
-        return react(TapEvent(**args["event"]), args["current"], **cfg)
+        result = react(TapEvent(**args["event"]), args["current"], **cfg)
+        if "expectCalls" in c:
+            return {"calls": cfg["decider"].calls}
+        return result
     raise ValueError(f"unknown fn: {fn}")
 
 
@@ -107,12 +112,13 @@ def main() -> int:
     for path in files:
         c = json.loads(path.read_text())
         actual = to_plain(run_case(c))
-        if actual == c["expect"]:
+        expect = {"calls": c["expectCalls"]} if "expectCalls" in c else c["expect"]
+        if actual == expect:
             print(f"ok   {c['name']}")
         else:
             failed += 1
             print(f"FAIL {c['name']}")
-            print(f"  expect: {json.dumps(c['expect'])}")
+            print(f"  expect: {json.dumps(expect)}")
             print(f"  actual: {json.dumps(actual)}")
     print(f"{len(files) - failed}/{len(files)} passed")
     return failed
