@@ -1,21 +1,38 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { decider } from "../deciders/decider.js";
 import { keywords } from "../deciders/keywords.js";
 import { openaiStyle } from "../deciders/openai-style.js";
 import { loadSubgroups } from "./data.js";
-import { cacheDir } from "./session-state.js";
-/** Writes one line to stderr the first time a value is seen, remembered in the cache folder. */
-async function noticeOnce(name, line) {
-    const file = path.join(cacheDir(), `notice-${name.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 60)}`);
-    try {
-        await mkdir(cacheDir(), { recursive: true, mode: 0o700 });
-        await writeFile(file, "", { flag: "wx", mode: 0o600 });
+/**
+ * What is wrong with the decider settings, or undefined when they are fine: an unknown
+ * EMOJITAP_DECIDER name, or a missing key (decider) or URL or model (openai-style).
+ * The hook shows it once per session as a system message.
+ */
+export function settingsProblem() {
+    const name = process.env.EMOJITAP_DECIDER;
+    const use = "using the default emoji for this session";
+    switch (name) {
+        case "decider":
+            return process.env.EMOJITAP_DECIDER_API_KEY
+                ? undefined
+                : { message: `emojitap: EMOJITAP_DECIDER_API_KEY is missing, so the model decider is off; ${use}` };
+        case "openai-style": {
+            const missing = [
+                process.env.EMOJITAP_DECIDER_URL ? "" : "EMOJITAP_DECIDER_URL",
+                process.env.EMOJITAP_DECIDER_MODEL ? "" : "EMOJITAP_DECIDER_MODEL",
+            ].filter(Boolean);
+            return missing.length
+                ? { message: `emojitap: ${missing.join(" and ")} missing, so the model decider is off; ${use}` }
+                : undefined;
+        }
+        case undefined:
+        case "":
+        case "keywords":
+            return undefined;
+        default:
+            return {
+                message: `emojitap: EMOJITAP_DECIDER="${name}" is not a known decider (keywords, decider, openai-style); using keywords`,
+            };
     }
-    catch {
-        return; // already shown (or no cache folder): stay quiet
-    }
-    process.stderr.write(`${line}\n`);
 }
 /**
  * EMOJITAP_DECIDER selects which decider factory to build; everything else each one
@@ -42,7 +59,6 @@ export async function selectDecider() {
         case "keywords":
             return keywords({ keywords: {} });
         default:
-            await noticeOnce(`decider-${process.env.EMOJITAP_DECIDER}`, `emojitap: EMOJITAP_DECIDER="${process.env.EMOJITAP_DECIDER}" is not a known decider (keywords, decider, openai-style); using keywords`);
             return keywords({ keywords: {} });
     }
 }
