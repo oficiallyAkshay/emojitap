@@ -279,7 +279,9 @@ test("a 429 with no retry-after on every call rejects within the send timeout", 
   const { fn, calls } = mockFetch(() => ({ status: 429 }));
   const started = Date.now();
   await assert.rejects(() =>
-    github({ token: "t", fetch: fn }).apply({ add: ["eyes"], remove: [] }, issueTarget, { sendTimeoutMs: 2500 }),
+    github({ token: "t", fetch: fn }).apply({ add: ["eyes"], remove: [] }, issueTarget, {
+      sendTimeoutMs: 2500,
+    }),
   );
   assert.ok(Date.now() - started < 4000);
   assert.ok(calls.length <= 4);
