@@ -144,6 +144,7 @@ export async function runHook(
   agent: string,
   raw: string,
   dataDir?: string,
+  spawnPick: typeof spawn = spawn,
 ): Promise<{ code: number; output: string }> {
   if (!isAgent(agent)) {
     return { code: 1, output: "" };
@@ -204,7 +205,21 @@ export async function runHook(
   // before) or passing through whatever hooks.json's async PreToolUse `pick` command (a
   // model decider) has already written to the session file by then. Any other state
   // (queued/waiting/blocked/stopped/failed/done) keeps its own status display.
-  if (eventName === "PreToolUse" && sessionId) startModelPick(raw, process.env.EMOJITAP_DECIDER);
+  if (eventName === "PreToolUse" && sessionId && isModelDecider(process.env.EMOJITAP_DECIDER)) {
+    // A cached pick or a recorded failure is all the pick process would find: skip the spawn.
+    const key = pickKey(toolName, toolInput);
+    const cached = (await readSessionState(sessionId)).deciderFailed
+      ? undefined
+      : await readCachedPick(sessionId, key);
+    if (cached) {
+      if (agentId === undefined) {
+        const call = text(input.tool_use_id) ?? "";
+        await updateSessionState(sessionId, (s) => enqueuePick(s, { call, pick: cached }), { create: false });
+      }
+    } else if (!(await readSessionState(sessionId)).deciderFailed) {
+      startModelPick(raw, process.env.EMOJITAP_DECIDER, spawnPick);
+    }
+  }
   const isStepStart = eventName === "UserPromptSubmit" || eventName === "PreToolUse";
   const isStepEnd = eventName === "PostToolUse";
   const stateDisplay = isStepStart || isStepEnd ? undefined : await statusDisplay(state, dataDir);

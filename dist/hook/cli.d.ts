@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { spawn } from "node:child_process";
 export declare function handleMessageDisplay(sessionId: string, input: Record<string, unknown>): Promise<Record<string, unknown>>;
-export declare function runHook(agent: string, raw: string, dataDir?: string): Promise<{
+export declare function runHook(agent: string, raw: string, dataDir?: string, spawnPick?: typeof spawn): Promise<{
     code: number;
     output: string;
 }>;
