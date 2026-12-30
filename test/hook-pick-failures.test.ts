@@ -323,3 +323,24 @@ test("a non-object tool_input is treated as no input", async () => {
   );
   assert.ok(JSON.parse(output).terminalSequence);
 });
+
+test("a failing decider writes one stderr line naming the failure kind", async () => {
+  const slow = {
+    name: "slow",
+    limit: Infinity,
+    defaultDeadlineMs: 0,
+    decide: async () => ({ answer: "keep", reason: "timeout" }),
+  };
+  const lines: string[] = [];
+  const original = process.stderr.write;
+  process.stderr.write = ((chunk: string | Uint8Array) => {
+    lines.push(String(chunk));
+    return true;
+  }) as typeof process.stderr.write;
+  try {
+    await decidePick(slow as never, "Read", {}, false, dataDir);
+  } finally {
+    process.stderr.write = original;
+  }
+  assert.deepEqual(lines, ["emojitap: decider slow failed (timeout)\n"]);
+});
