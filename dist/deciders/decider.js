@@ -75,6 +75,7 @@ export function decider(config = {}) {
                     questions: { pick: { type: "choice", instructions, criteria } },
                     model,
                 }),
+                redirect: "manual", // a redirect would carry the body to another host
                 signal: AbortSignal.timeout(remainingMs),
             });
         }
@@ -87,6 +88,8 @@ export function decider(config = {}) {
             return { ok: false, reason: "out_of_credit" };
         if (res.status === 401 || res.status === 403)
             return { ok: false, reason: "rejected" };
+        if (res.status >= 300 && res.status < 400)
+            return { ok: false, reason: "error" };
         if (!res.ok)
             return { ok: false, reason: "error" };
         try {
