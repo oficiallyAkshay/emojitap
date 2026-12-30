@@ -120,7 +120,7 @@ export interface ReactConfig {
 
 const FUN_QUESTION = "Which reaction fits this step?";
 
-async function askDecider(
+export async function askDecider(
   decider: Decider,
   options: string[],
   context: string,
@@ -132,6 +132,25 @@ async function askDecider(
   } catch {
     return { answer: "keep", reason: "error" };
   }
+}
+
+/**
+ * The rule every fun answer passes (contract rule 3): the answer must be one of the options
+ * and never a status emoji, by name or by glyph. Returns the answer, or null for keep.
+ */
+export function acceptAnswer(
+  result: DecideResult,
+  options: string[],
+  surface: Surface,
+  glyphs: Record<string, string> = {},
+): string | null {
+  if (result.answer === "keep" || !options.includes(result.answer)) return null;
+  const statusEmoji = statusEmojiSet(mergeStatusMap(surface));
+  if (statusEmoji.has(result.answer)) return null;
+  const all = { ...surface.glyphs, ...glyphs };
+  const glyph = all[result.answer];
+  if (glyph && [...statusEmoji].some((name) => all[name] === glyph)) return null;
+  return result.answer;
 }
 
 /**
@@ -162,6 +181,6 @@ export async function react(event: TapEvent, current: string[], cfg: ReactConfig
   const deadlineMs = cfg.deadlineMs ?? cfg.decider.defaultDeadlineMs;
   const result = await askDecider(cfg.decider, options, event.text ?? "", deadlineMs, event.kind);
 
-  const pick = result.answer !== "keep" && options.includes(result.answer) ? result.answer : null;
+  const pick = acceptAnswer(result, options, cfg.surface);
   return funOps(pick, current, cfg.surface, funOpsOpts);
 }

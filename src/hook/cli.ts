@@ -22,7 +22,7 @@ import {
   updateSessionState,
 } from "./session-state.ts";
 import { statusDisplay } from "./status.ts";
-import { decidePick, failureNotice, type PermanentFailure, pickKey, placeholderDecider } from "./step.ts";
+import { decidePick, failureNotice, type FailureReason, type PermanentFailure, pickKey, placeholderDecider } from "./step.ts";
 
 /** True once any pick has ever been decided this session, shown or still pending. */
 function hasAnyPick(state: { pendingPick?: Pick; lastPick?: Pick }): boolean {
@@ -352,15 +352,26 @@ async function decideOnce(
     const cached = await readCachedPick(sessionId, key);
     if (cached) return cached;
     const prior = await readSessionState(sessionId);
-    let failure: PermanentFailure | undefined;
+    let failure: FailureReason | undefined;
     const pick = await decidePick(decider, toolName, toolInput, hasAnyPick(prior), dataDir, (r) => {
       failure = r;
     });
     if (failure) {
-      const reason: PermanentFailure = failure;
-      await updateSessionState(sessionId, (state) => withFailure(state, reason, failureNotice(reason)), {
-        create: false,
-      });
+      const reason: FailureReason = failure;
+      const permanent = reason === "out_of_credit" || reason === "rejected";
+      const fallback = await statusDisplay("queued", dataDir);
+      await updateSessionState(
+        sessionId,
+        (state) => {
+          const next = permanent ? withFailure(state, reason, failureNotice(reason)) : state;
+          // The reason shows on the status line, so a decider that keeps failing is not silent.
+          const shown = state.status ?? fallback;
+          if (!shown) return next;
+          const label = `${shown.label.replace(/ \(decider [a-z_]+\)$/, "")} (decider ${reason})`;
+          return { ...next, status: { glyph: shown.glyph, label } };
+        },
+        { create: false },
+      );
     }
     if (pick) await cachePick(sessionId, key, pick);
     return pick;
