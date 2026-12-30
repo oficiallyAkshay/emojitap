@@ -1,4 +1,4 @@
-export declare const VERSION = "0.1.0";
+export { VERSION } from "./version.ts";
 export type { Adapter, CallbackFn, GithubOptions, GithubTarget, SlackOptions, SlackTarget, } from "./adapters/index.ts";
 export { callback, github, slack, toReplace } from "./adapters/index.ts";
 export * from "./core.ts";

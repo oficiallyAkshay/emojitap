@@ -1,5 +1,5 @@
 // Public entry point.
-export const VERSION = "0.1.0";
+export { VERSION } from "./version.ts";
 export type {
   Adapter,
   CallbackFn,
