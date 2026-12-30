@@ -19,6 +19,8 @@ shared files change only together with the owner of the file.
 | `test/**`, `tests/**` | the owner of the module under test (`test/<module>.test.ts`, `tests/test_<module>.py`) | Node and Python tests |
 | `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `NOTICE`, `docs/**`, `assets/**`, `site/**` | **docs** | docs, logo and project site |
 
+Inside `src/hook/**`, `src/hook/session-state.ts` owns hook state: the per-session files that the hook and the pick hook read and write. Other hook files go through it.
+
 `dist/**` (and its copy in `plugins/emojitap/`) is built by `npm run build` and committed; CI fails if it differs from a fresh build.
 
 ## 2. Runtime rules
