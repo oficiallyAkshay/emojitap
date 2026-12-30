@@ -33,7 +33,8 @@ Reads a `PreToolUse`-shaped payload (`tool_name`, `tool_input`, `session_id`) an
 decider selected by `EMOJITAP_DECIDER` (see [deciders](deciders.md)) for one emoji.
 
 - Under a model decider (`decider` or `openai-style`), it stores the emoji name in the session
-  file for the next reply prefix, when a session file already exists. It writes no stdout unless
+  file for the next reply prefix, when a session file already exists and the call is the main
+  agent's (a subagent's pick is only cached). It writes no stdout unless
   you pass `--print`, which also prints the pick as one line of JSON (the Claude Code mod's call).
 - Under the default `keywords` decider, it stores nothing and prints nothing, even with
   `--print`: the hook already set that pick synchronously.
