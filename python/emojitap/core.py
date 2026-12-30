@@ -94,6 +94,7 @@ def fun_options(
     *,
     status_map: dict[State, str | None] | None = None,
     exclude: list[str] | None = None,
+    glyphs: dict[str, str] | None = None,
 ) -> list[str]:
     """The vocabulary a decider may choose from: never a status emoji, never on the caller's
     exclude list (look-alikes included — the caller folds the look-alike list into exclude
@@ -107,7 +108,15 @@ def fun_options(
     merged_map = _merge_status_map(surface, status_map)
     status_emoji = _status_emoji_set(merged_map)
     excluded = set(exclude or [])
-    pool = [name for name in vocab if name not in status_emoji and name not in excluded]
+    glyph_map = {**(surface.get("glyphs") or {}), **(glyphs or {})}
+    status_glyphs = {glyph_map[n] for n in status_emoji if glyph_map.get(n)}
+    pool = [
+        name
+        for name in vocab
+        if name not in status_emoji
+        and name not in excluded
+        and not (glyph_map.get(name) and glyph_map[name] in status_glyphs)
+    ]
 
     accepts = surface["accepts"]
     if accepts == "any":
