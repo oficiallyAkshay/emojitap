@@ -1,5 +1,6 @@
 // GitHub adapter for issues, pull requests (both are "issues" to this API) and their comments.
 import { readFileSync } from "node:fs";
+import { parseSurface } from "../core.ts";
 import { applyWithResync, RateLimitError, retryAfterMs, withBudget } from "./rate-limit.ts";
 import type { Adapter, Fetch, Ops } from "./types.ts";
 
@@ -13,13 +14,17 @@ export interface GithubOptions {
 }
 
 // GitHub's reaction content values, read from data/surfaces/github.json (the one place they
-// are written). That folder sits two levels above this file, at the package root, in dist/
-// and in the plugin alike.
-export const GITHUB_REACTION_CONTENTS: string[] = (
-  JSON.parse(readFileSync(new URL("../../data/surfaces/github.json", import.meta.url), "utf8")) as {
-    accepts: string[];
-  }
-).accepts;
+// are written) through parseSurface, so a malformed file fails here with a named fault. That
+// folder sits two levels above this file, at the package root, in dist/ and in the plugin alike.
+export function loadGithubContents(
+  url: URL = new URL("../../data/surfaces/github.json", import.meta.url),
+): string[] {
+  const { accepts } = parseSurface(JSON.parse(readFileSync(url, "utf8")));
+  if (accepts === "any") throw new TypeError("invalid surface: github must list its reaction contents");
+  return accepts;
+}
+
+export const GITHUB_REACTION_CONTENTS: string[] = loadGithubContents();
 
 interface GithubApplyOptions {
   // Upper bound on how long apply() waits out 429 Retry-After headers before giving up.
@@ -122,12 +127,10 @@ export function github({ token, login, fetch: fetchFn = fetch }: GithubOptions):
 
   async function listReactions(
     target: GithubTarget,
-    content?: string,
     budgetMs = 60_000,
     key: string | null = null,
   ): Promise<Reaction[]> {
     const query = new URLSearchParams({ per_page: String(PER_PAGE) });
-    if (content) query.set("content", content);
     let url: string | null = `${BASE_URL}${reactionsPath(target)}?${query}`;
     const all: Reaction[] = [];
     while (url) {
@@ -162,7 +165,7 @@ export function github({ token, login, fetch: fetchFn = fetch }: GithubOptions):
         // A failed apply may have left some ops done: read what landed so those adds are skipped.
         resync: async (left) => {
           const login = await resolveLogin();
-          return (await listReactions(target, undefined, left(), key))
+          return (await listReactions(target, left(), key))
             .filter((r) => r.user.login === login)
             .map((r) => r.content);
         },
@@ -184,17 +187,18 @@ export function github({ token, login, fetch: fetchFn = fetch }: GithubOptions):
 
           if (ops.remove.length > 0) {
             const login = await resolveLogin();
-            for (const content of ops.remove) {
-              const reactions = await listReactions(target, content, left(), key);
-              for (const r of reactions.filter((reaction) => reaction.user.login === login)) {
-                const res = await send(
-                  `${BASE_URL}${path}/${r.id}`,
-                  { method: "DELETE", headers: headers() },
-                  left(),
-                  key,
-                );
-                if (!res.ok) throw new Error(`github remove reaction failed: ${res.status}`);
-              }
+            const gone = new Set(ops.remove);
+            const mine = (await listReactions(target, left(), key)).filter(
+              (r) => r.user.login === login && gone.has(r.content),
+            );
+            for (const r of mine) {
+              const res = await send(
+                `${BASE_URL}${path}/${r.id}`,
+                { method: "DELETE", headers: headers() },
+                left(),
+                key,
+              );
+              if (!res.ok) throw new Error(`github remove reaction failed: ${res.status}`);
             }
           }
         },
