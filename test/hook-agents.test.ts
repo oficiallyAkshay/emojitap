@@ -180,3 +180,11 @@ test("amp and opencode: a session-end event deletes the session file and the age
     assert.deepEqual(await readdirNames(), [], agent);
   }
 });
+
+test("an opencode event with no session id still updates the latest step and writes no session file", async () => {
+  await runHook("opencode", JSON.stringify({ event: "prompt", sessionID: "o" }));
+  await runHook("opencode", JSON.stringify({ event: "session.execution.succeeded" }));
+  assert.equal((await readdirNames()).length, 2, "one session file and one latest file");
+  const line = await runStatusline("{}", undefined, "opencode");
+  assert.match(line.output, / done$/);
+});

@@ -131,14 +131,17 @@ export async function runAgentHook(
     await clearSessionState(event.sessionId);
     // A plugin agent's latest-step file is the only status its plugin can fall back to, so it ends with the session.
     if (adapter.neutral === null) await clearSessionState(latestKey(agent));
-  } else if (event.sessionId && state) {
+  } else if (state) {
     const next = await display(state, event, dataDir);
-    // An ignored tool or a missing glyph keeps whatever the session already shows.
-    const saved = await updateSessionState(event.sessionId, (prior) => ({
-      ...prior,
-      status: next ?? prior.status,
-    }));
-    shown = saved.status;
+    if (event.sessionId) {
+      // An ignored tool or a missing glyph keeps whatever the session already shows.
+      const saved = await updateSessionState(event.sessionId, (prior) => ({
+        ...prior,
+        status: next ?? prior.status,
+      }));
+      shown = saved.status;
+    }
+    // An event with no session id still moves the latest step, but writes no session file.
     if (next) await updateSessionState(latestKey(agent), (prior) => ({ ...prior, status: next }));
   }
 
