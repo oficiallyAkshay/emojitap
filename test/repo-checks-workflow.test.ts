@@ -33,8 +33,12 @@ describe("repo-checks workflow", () => {
     assert.match(file, /^ {2}code-checks:\n/m);
     assert.match(
       file,
-      /^ {2}repo-checks:\n {4}needs: \[workflow-checks, code-checks\]\n {4}if: \$\{\{ always\(\) \}\}/m,
+      /^ {2}repo-checks:\n {4}needs: \[workflow-checks, code-checks, osv-scanner\]\n {4}if: \$\{\{ always\(\) \}\}/m,
     );
+  });
+  test("fails the gate when the scanner fails", () => {
+    assert.match(file, /OSV_RESULT: \$\{\{ needs\.osv-scanner\.result \}\}/);
+    assert.match(file, /"\$\{OSV_RESULT\}" = "failure"/);
   });
   test("still runs every tool step", () => {
     for (const tool of [
