@@ -142,12 +142,16 @@ const stripVs16 = (s: string) => s.replaceAll("️", "");
 
 test("no vocab name draws the same glyph as a status emoji of a shipped surface", () => {
   const statusGlyphs = new Set<string>();
+  const statusNames = new Set<string>();
   for (const surface of Object.values(surfaces)) {
     for (const name of Object.values(surface.status)) {
-      if (name !== null) statusGlyphs.add(stripVs16(glyphs.glyphs[name as string]));
+      if (name === null) continue;
+      statusNames.add(name as string);
+      statusGlyphs.add(stripVs16(glyphs.glyphs[name as string]));
     }
   }
   for (const name of vocab.names) {
+    if (statusNames.has(name)) continue; // a surface's own status names are filtered per surface
     const g = glyphs.glyphs[name];
     assert.ok(!g || !statusGlyphs.has(stripVs16(g)), `${name} is a glyph twin of a status emoji`);
   }

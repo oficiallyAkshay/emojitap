@@ -10,6 +10,7 @@
   "rows": [
     [
       "shushing_face",
+      "thinking_face",
       "100",
       "boom",
       "speech_balloon",
@@ -46,6 +47,7 @@
       "heart_hands",
       "open_hands",
       "palms_up_together",
+      "handshake",
       "pray",
       "writing_hand",
       "nail_care",
@@ -63,6 +65,7 @@
       "lungs",
       "tooth",
       "bone",
+      "eyes",
       "eye",
       "lips",
       "baby",
@@ -157,6 +160,7 @@
       "person_in_motorized_wheelchair_facing_right",
       "person_in_manual_wheelchair",
       "person_in_manual_wheelchair_facing_right",
+      "runner",
       "person_running_facing_right",
       "woman_running_facing_right",
       "man_running_facing_right",
@@ -652,6 +656,7 @@
       "mountain_cableway",
       "aerial_tramway",
       "satellite",
+      "rocket",
       "flying_saucer",
       "bellhop_bell",
       "luggage",
@@ -723,6 +728,7 @@
       "umbrella_on_ground",
       "zap",
       "snowflake",
+      "snowman",
       "snowman_without_snow",
       "comet",
       "fire",
@@ -735,6 +741,7 @@
       "firecracker",
       "sparkles",
       "balloon",
+      "tada",
       "confetti_ball",
       "tanabata_tree",
       "bamboo",
@@ -1118,6 +1125,7 @@
   ],
   "names": [
     "shushing_face",
+    "thinking_face",
     "100",
     "boom",
     "speech_balloon",
@@ -1154,6 +1162,7 @@
     "heart_hands",
     "open_hands",
     "palms_up_together",
+    "handshake",
     "pray",
     "writing_hand",
     "nail_care",
@@ -1171,6 +1180,7 @@
     "lungs",
     "tooth",
     "bone",
+    "eyes",
     "eye",
     "lips",
     "baby",
@@ -1265,6 +1275,7 @@
     "person_in_motorized_wheelchair_facing_right",
     "person_in_manual_wheelchair",
     "person_in_manual_wheelchair_facing_right",
+    "runner",
     "person_running_facing_right",
     "woman_running_facing_right",
     "man_running_facing_right",
@@ -1760,6 +1771,7 @@
     "mountain_cableway",
     "aerial_tramway",
     "satellite",
+    "rocket",
     "flying_saucer",
     "bellhop_bell",
     "luggage",
@@ -1831,6 +1843,7 @@
     "umbrella_on_ground",
     "zap",
     "snowflake",
+    "snowman",
     "snowman_without_snow",
     "comet",
     "fire",
@@ -1843,6 +1856,7 @@
     "firecracker",
     "sparkles",
     "balloon",
+    "tada",
     "confetti_ball",
     "tanabata_tree",
     "bamboo",
@@ -2225,9 +2239,9 @@
   ],
   "counts": {
     "rows": [
-      1105
+      1112
     ],
-    "total": 1105
+    "total": 1112
   },
   "removed_maintainer_picks": [
     "arrow_double_down",
@@ -2247,7 +2261,6 @@
     "mobile_phone_off",
     "pensive",
     "repeat_one",
-    "thinking_face",
     "triumph"
   ]
 }
