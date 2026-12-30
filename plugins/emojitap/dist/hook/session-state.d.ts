@@ -77,4 +77,9 @@ export declare function clearSessionState(sessionId: string): Promise<void>;
 export declare function updateSessionState(sessionId: string, update: (state: SessionState) => SessionState | Promise<SessionState>, { create }?: {
     create?: boolean;
 }): Promise<SessionState>;
+/**
+ * Deletes session files and swarm folders whose last change is over 7 days old. Hosts
+ * with no session end (Amp, OpenCode) and killed sessions never clear their own.
+ */
+export declare function pruneStaleSessions(now?: number): Promise<void>;
 export {};

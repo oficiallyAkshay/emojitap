@@ -340,3 +340,30 @@ export async function updateSessionState(sessionId, update, { create = true } = 
         return next;
     });
 }
+const STALE_SESSION_MS = 7 * 24 * 60 * 60 * 1000;
+/**
+ * Deletes session files and swarm folders whose last change is over 7 days old. Hosts
+ * with no session end (Amp, OpenCode) and killed sessions never clear their own.
+ */
+export async function pruneStaleSessions(now = Date.now()) {
+    const dir = cacheDir();
+    let names;
+    try {
+        names = await readdir(dir);
+    }
+    catch {
+        return;
+    }
+    for (const name of names) {
+        if (!/^[0-9a-f]{64}\.(json|swarm)$/.test(name))
+            continue;
+        const file = path.join(dir, name);
+        try {
+            if (now - (await lstat(file)).mtimeMs > STALE_SESSION_MS)
+                await rm(file, { recursive: true, force: true });
+        }
+        catch {
+            // gone already, or unreadable: leave it
+        }
+    }
+}

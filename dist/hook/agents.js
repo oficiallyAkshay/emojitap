@@ -1,5 +1,5 @@
 import { eventState } from "./events.js";
-import { clearSessionState, readSessionState, updateSessionState } from "./session-state.js";
+import { clearSessionState, pruneStaleSessions, readSessionState, updateSessionState, } from "./session-state.js";
 import { statusDisplay } from "./status.js";
 import { decidePick, placeholderDecider } from "./step.js";
 const text = (value) => (typeof value === "string" ? value : undefined);
@@ -68,6 +68,8 @@ export async function runAgentHook(agent, input, dataDir) {
     const event = adapter.read(input);
     const state = event.event === undefined ? undefined : eventState(agent, event.event);
     let shown;
+    if (event.event && /^session[._]?start$/i.test(event.event))
+        await pruneStaleSessions().catch(() => undefined);
     if (event.sessionId && event.event === adapter.sessionEnd) {
         await clearSessionState(event.sessionId);
     }
