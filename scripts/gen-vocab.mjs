@@ -2,8 +2,8 @@
 /**
  * scripts/gen-vocab.mjs — regenerates everything under data/.
  *
- * Fetches emojibase-data (npm, CDN) and the Telegram Bot API docs at run
- * time. Nothing here is a runtime dependency — the committed JSON under
+ * Reads emojibase and emojibase-data from the pinned devDependencies and
+ * fetches the Telegram Bot API docs at run time. Nothing here is a runtime dependency — the committed JSON under
  * data/ is what ships.
  *
  * data/maintainer-picks.json (picked-outcome counts from the maintainer's own
@@ -21,8 +21,10 @@
  * Usage: node scripts/gen-vocab.mjs
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { LATEST_EMOJI_VERSION } from "emojibase";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = join(ROOT, "data");
@@ -34,22 +36,14 @@ const log = (msg) => process.stdout.write(`[${now()}] ${msg}\n`);
 // Fetch helpers
 // ---------------------------------------------------------------------------
 
-async function fetchJson(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`GET ${url} -> ${res.status}`);
-  return res.json();
-}
-
 async function fetchText(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`GET ${url} -> ${res.status}`);
   return res.text();
 }
 
-async function latestVersion(pkg) {
-  const meta = await fetchJson(`https://registry.npmjs.org/${pkg}/latest`);
-  return meta.version;
-}
+const require = createRequire(import.meta.url);
+const readJson = (specifier) => JSON.parse(readFileSync(require.resolve(specifier), "utf8"));
 
 const stripVs16 = (s) => s.replaceAll("️", "");
 
@@ -366,21 +360,14 @@ function passesSubgroupFilter(name, group, subgroupSlug) {
 async function main() {
   const fetchDate = now();
 
-  log("resolving emojibase-data version");
-  const emojibaseVersion = await latestVersion("emojibase-data");
+  const emojibaseVersion = readJson("emojibase-data/package.json").version;
   const cdnBase = `https://cdn.jsdelivr.net/npm/emojibase-data@${emojibaseVersion}`;
-  const [entries, iamcal, groupsMeta] = await Promise.all([
-    fetchJson(`${cdnBase}/en/data.json`),
-    fetchJson(`${cdnBase}/en/shortcodes/iamcal.json`),
-    fetchJson(`${cdnBase}/meta/groups.json`),
-  ]);
-  log(`fetched emojibase-data@${emojibaseVersion} (${entries.length} top-level entries)`);
+  const entries = readJson("emojibase-data/en/data.json");
+  const iamcal = readJson("emojibase-data/en/shortcodes/iamcal.json");
+  const groupsMeta = readJson("emojibase-data/meta/groups.json");
+  log(`read emojibase-data@${emojibaseVersion} (${entries.length} top-level entries)`);
 
-  const emojiLib = await fetchText("https://cdn.jsdelivr.net/npm/emojibase@latest/lib/index.js");
-  const latestEmojiVersion = Number.parseFloat(
-    emojiLib.match(/LATEST_EMOJI_VERSION = '([\d.]+)'/)?.[1] ?? "0",
-  );
-  if (!latestEmojiVersion) throw new Error("could not read LATEST_EMOJI_VERSION from the emojibase package");
+  const latestEmojiVersion = Number.parseFloat(LATEST_EMOJI_VERSION);
   log(`emojibase marks version ${latestEmojiVersion} as the newest broadly-supported emoji version`);
 
   const { hexMap, emojiMap, nameOf } = buildEmojibaseIndex(entries, iamcal);
