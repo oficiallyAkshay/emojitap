@@ -77,7 +77,7 @@ def _extract_answer(content: str) -> str:
     """
     try:
         parsed = json.loads(content)
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, UnicodeDecodeError):
         return content
     if isinstance(parsed, dict) and isinstance(parsed.get("answer"), str):
         return parsed["answer"]
@@ -126,13 +126,15 @@ class OpenAiStyleDecider:
         if isinstance(result, HttpError):
             return DecideResult(answer="keep", reason="error")
         assert isinstance(result, HttpResult)
+        if result.status in (401, 403):
+            return DecideResult(answer="keep", reason="rejected")
         if not (200 <= result.status < 300):
             return DecideResult(answer="keep", reason="error")
 
         try:
             data = json.loads(result.body)
             content = data["choices"][0]["message"]["content"]
-        except (json.JSONDecodeError, KeyError, IndexError, TypeError):
+        except (json.JSONDecodeError, UnicodeDecodeError, KeyError, IndexError, TypeError):
             return DecideResult(answer="keep", reason="error")
         if not isinstance(content, str):
             return DecideResult(answer="keep", reason="error")
