@@ -171,6 +171,11 @@ describe("funOptions", () => {
     assert.deepEqual(options.sort(), ["rocket", "tada"]);
   });
 
+  test("refuses a surface whose accepts is a typo such as 'all'", () => {
+    const bad = { ...twoSlot, accepts: "all" } as unknown as Surface;
+    assert.throws(() => funOptions(bad, vocab), /invalid surface: accepts/);
+  });
+
   test('never offers a status emoji even when accepts is "any"', () => {
     const options = funOptions(twoSlot, vocab);
     assert.ok(!options.includes("running"));
