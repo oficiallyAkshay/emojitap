@@ -86,3 +86,22 @@ test("one rejected amp.$ call does not stop later status updates", async () => {
   await settle();
   assert.deepEqual(shown, ["🏃 running"]);
 });
+
+test("the Amp plugin keeps a 200 KiB tool input small enough to run the step command", async () => {
+  const { handlers, commands, shown, settle } = fakeAmp("📖 reading");
+  const big = "x".repeat(200 * 1024);
+  handlers.get("tool.result")?.({
+    tool: "shell_command",
+    input: { command: `npm test ${big}`, path: `${big}/a.ts`, pattern: big, content: big },
+    status: "done",
+    thread: { id: "T-4" },
+  });
+  await settle();
+  assert.ok(commands[0].length < 4096, `command was ${commands[0].length} characters`);
+  const sent = JSON.parse(commands[0].replace(/^EMOJITAP_EVENT=/, "").replace(/ emojitap hook amp$/, ""));
+  assert.match(sent.input.command, /^npm test /);
+  assert.match(sent.input.path, /\.ts$/);
+  assert.equal(typeof sent.input.pattern, "string");
+  assert.equal(sent.input.content, undefined);
+  assert.deepEqual(shown, ["📖 reading"]);
+});

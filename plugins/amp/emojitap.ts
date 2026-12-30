@@ -6,6 +6,21 @@ import type { PluginAPI } from "@ampcode/plugin";
 
 export const description = "Shows the current step's emoji in the status line (emojitap).";
 
+// Linux refuses an environment string over 128 KiB ("Argument list too long"), so only what
+// the hook's redaction reads goes over: the leading part of a command, the end of a path
+// (its extension) and, for a pattern or glob, just that one is present.
+const trimInput = (input: unknown) => {
+  if (typeof input !== "object" || input === null) return {};
+  const from = input as Record<string, unknown>;
+  const out: Record<string, string> = {};
+  for (const key of ["command", "file_path", "filePath", "path"]) {
+    const value = from[key];
+    if (typeof value === "string") out[key] = key === "command" ? value.slice(0, 1024) : value.slice(-256);
+  }
+  for (const key of ["pattern", "glob"]) if (typeof from[key] === "string") out[key] = "x";
+  return out;
+};
+
 export default function (amp: PluginAPI) {
   // Hidden until its first update, per the API docs.
   const item = amp.createStatusItem();
@@ -36,7 +51,7 @@ export default function (amp: PluginAPI) {
   amp.on("session.start", (e) => show({ event: "session.start", thread: e.thread }));
   amp.on("agent.start", (e) => show({ event: "agent.start", thread: e.thread }));
   amp.on("tool.result", (e) =>
-    show({ event: "tool.result", status: e.status, tool: e.tool, input: e.input, thread: e.thread }),
+    show({ event: "tool.result", status: e.status, tool: e.tool, input: trimInput(e.input), thread: e.thread }),
   );
   amp.on("agent.end", (e) => show({ event: "agent.end", status: e.status, thread: e.thread }));
 }
