@@ -9,6 +9,17 @@ export interface OpenAiStyleConfig {
   fetchImpl?: typeof fetch;
 }
 
+// OpenAI documents at most 1000 enum values in a strict JSON schema.
+const OPENAI_MAX_ENUM_VALUES = 1000;
+
+// The first values win, but a "keep" option is never cut off.
+function capOptions(options: string[]): string[] {
+  if (options.length <= OPENAI_MAX_ENUM_VALUES) return options;
+  const head = options.slice(0, OPENAI_MAX_ENUM_VALUES);
+  if (options.includes("keep") && !head.includes("keep")) head[head.length - 1] = "keep";
+  return head;
+}
+
 function buildBody(model: string, question: string, options: string[], context: string) {
   return {
     model,
@@ -77,6 +88,7 @@ export function openaiStyle(config: OpenAiStyleConfig): Decider {
   const glyphs = config.glyphs ?? {};
 
   async function decide(req: DecideRequest): Promise<DecideResult> {
+    const options = capOptions(req.options);
     const headers: Record<string, string> = { "content-type": "application/json" };
     if (config.key) headers.authorization = `Bearer ${config.key}`;
 
@@ -85,7 +97,7 @@ export function openaiStyle(config: OpenAiStyleConfig): Decider {
       res = await fetchImpl(config.url, {
         method: "POST",
         headers,
-        body: JSON.stringify(buildBody(config.model, req.question, req.options, req.context)),
+        body: JSON.stringify(buildBody(config.model, req.question, options, req.context)),
         redirect: "manual", // a redirect would carry the body to another host
         signal: AbortSignal.timeout(req.deadlineMs),
       });
@@ -110,13 +122,13 @@ export function openaiStyle(config: OpenAiStyleConfig): Decider {
     if (typeof content !== "string") return { answer: "keep", reason: "error" };
 
     const normalized = normalizeAnswer(extractAnswer(content), glyphs);
-    if (!req.options.includes(normalized)) return { answer: "keep", reason: "invalid" };
+    if (!options.includes(normalized)) return { answer: "keep", reason: "invalid" };
     if (normalized === "keep") return { answer: "keep", reason: "chosen" };
     return { answer: normalized };
   }
 
-  // No documented enum-size cap for OpenAI-compatible structured outputs.
+  // The request carries at most OPENAI_MAX_ENUM_VALUES options.
   // TypeSafe's SDK defaults a single request to 10000ms; borrowed here since
   // we never call a live OpenAI-compatible endpoint to measure our own p95.
-  return { name: "openai-style", limit: Number.POSITIVE_INFINITY, defaultDeadlineMs: 10_000, decide };
+  return { name: "openai-style", limit: OPENAI_MAX_ENUM_VALUES, defaultDeadlineMs: 10_000, decide };
 }
