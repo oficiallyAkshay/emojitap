@@ -1,5 +1,5 @@
 // Slack adapter. Needs bot token scopes: reactions:write (add/remove), reactions:read (get, auth.test).
-import { RateLimitError, withBudget } from "./rate-limit.js";
+import { RateLimitError, retryAfterMs, withBudget } from "./rate-limit.js";
 const BASE_URL = "https://slack.com/api";
 function stripSkinTone(name) {
     return name.replace(/::skin-tone-\d+$/, "");
@@ -18,8 +18,7 @@ export function slack({ token, fetch: fetchFn = fetch }) {
     const targetKey = (t) => `${t.channel}:${t.ts}`;
     async function parseOrRateLimit(res) {
         if (res.status === 429) {
-            const retryAfterSec = Number(res.headers.get("retry-after") ?? "0");
-            throw new RateLimitError("slack", retryAfterSec * 1000);
+            throw new RateLimitError("slack", retryAfterMs(res.headers));
         }
         return (await res.json());
     }
