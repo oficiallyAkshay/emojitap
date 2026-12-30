@@ -1,10 +1,11 @@
 name: repo-checks
 
 # Every check that reads the repository without running its test suite, on
-# every pull request (no path filter). One job, one step for each tool, and the
-# step name is the tool's name. Each step runs even when an earlier one failed,
-# so one run shows every fault. The job fails when a blocking step fails; a
-# step marked "warns only" never fails the job.
+# every pull request (no path filter). Two jobs run side by side, one step for
+# each tool, and the step name is the tool's name; a gate job named
+# repo-checks needs both and is the one context the ruleset requires. Each step
+# runs even when an earlier one failed, so one run shows every fault. A job
+# fails when a blocking step fails; a step marked "warns only" never fails it.
 on:
   pull_request:
   push:
@@ -17,7 +18,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  repo-checks:
+  workflow-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # A read-only token and no secret.
@@ -34,9 +35,6 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: pyproject.toml
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "22"
       - run: python -m pip install uv
       # actionlint is built from Go source on first use; the cache is keyed on
       # the config, so a version bump rebuilds it once.
@@ -45,7 +43,6 @@ jobs:
           path: ~/.cache/pre-commit
           key: repo-checks-pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
       - run: uv sync
-      - run: npm ci
 
       # Security of the workflow files. Blocks. The version is the one the
       # pre-commit config pins, so CI and the local hook cannot drift.
@@ -86,6 +83,23 @@ jobs:
             --no-progress --max-retries 2 --accept '200..=299,429'
             --exclude-path node_modules './**/*.md' './**/*.html'
 
+  code-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # A read-only token and no secret.
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The leak guard reads the commits of the pull request or the push.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: npm ci
+
       # Copies in the code. Warns only. The tool cannot tell a new copy from an
       # old one, so the summary lists them all.
       - name: jscpd
@@ -122,6 +136,27 @@ jobs:
             npx agnix . || true
             echo '```'
           } >> "${GITHUB_STEP_SUMMARY}"
+
+  # The one context the branch ruleset requires for this workflow. It runs on
+  # every event and fails when either job did not succeed.
+  repo-checks:
+    needs: [workflow-checks, code-checks]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: gate
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: ${RESULTS}"
+          for result in ${RESULTS}; do
+            if [ "${result}" != "success" ]; then
+              echo "a required job did not succeed" >&2
+              exit 1
+            fi
+          done
 
   # Security holes: fails only on one this pull request adds. The scanner's own
   # reusable workflow scans the base branch and this branch and compares them.

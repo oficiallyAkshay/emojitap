@@ -28,4 +28,14 @@ describe("repo-checks workflow", () => {
       /osv-scanner:\n {4}if: \$\{\{ github\.event_name == 'pull_request' \}\}\n[\s\S]*?uses: google\/osv-scanner-action\/\.github\/workflows\/osv-scanner-reusable-pr\.yml@[0-9a-f]{40}/,
     );
   });
+  test("splits the tools into two parallel jobs behind a gate named repo-checks", () => {
+    assert.match(file, /^ {2}workflow-checks:\n/m);
+    assert.match(file, /^ {2}code-checks:\n/m);
+    assert.match(file, /^ {2}repo-checks:\n {4}needs: \[workflow-checks, code-checks\]\n {4}if: \$\{\{ always\(\) \}\}/m);
+  });
+  test("still runs every tool step", () => {
+    for (const tool of ["zizmor", "actionlint", "spillproof", "lychee", "lychee-outside", "jscpd", "knip", "publint", "agnix"]) {
+      assert.match(file, new RegExp(`- name: ${tool}\\n`), tool);
+    }
+  });
 });
