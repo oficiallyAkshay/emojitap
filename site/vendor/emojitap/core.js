@@ -61,7 +61,9 @@ export function funOptions(surface, vocab, opts) {
     const statusMap = mergeStatusMap(surface, opts?.statusMap);
     const statusEmoji = statusEmojiSet(statusMap);
     const exclude = new Set(opts?.exclude ?? []);
-    const pool = vocab.filter((name) => !statusEmoji.has(name) && !exclude.has(name));
+    const glyphs = { ...surface.glyphs, ...opts?.glyphs };
+    const statusGlyphs = new Set([...statusEmoji].map((name) => glyphs[name]).filter((g) => !!g));
+    const pool = vocab.filter((name) => !statusEmoji.has(name) && !exclude.has(name) && !(glyphs[name] && statusGlyphs.has(glyphs[name])));
     if (surface.accepts === "any")
         return pool;
     const accepts = new Set(surface.accepts);

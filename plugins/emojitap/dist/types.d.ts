@@ -19,6 +19,8 @@ export interface Surface {
     fun: boolean;
     /** default slots for this surface */
     slots: 1 | 2;
+    /** optional name -> glyph map, so aliases that share a status emoji's glyph are not offered as fun picks */
+    glyphs?: Record<string, string>;
 }
 /** apply add first, then remove */
 export interface Ops {

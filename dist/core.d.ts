@@ -27,6 +27,8 @@ export declare function funOps(pick: string | null, current: string[], surface: 
 export interface FunOptionsOptions {
     statusMap?: Partial<Record<State, string | null>>;
     exclude?: string[];
+    /** name -> glyph; merged over surface.glyphs. A name whose glyph equals a status glyph is dropped. */
+    glyphs?: Record<string, string>;
 }
 /**
  * The vocabulary a decider may choose from: never a status emoji, never on the caller's exclude
