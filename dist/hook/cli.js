@@ -41,6 +41,12 @@ async function display(status, sessionId, dataDir) {
 async function titleOutput(status, sessionId, dataDir) {
     return JSON.stringify(status ? { terminalSequence: `\u001b]0;${await display(status, sessionId, dataDir)}\u0007` } : {});
 }
+/** The tool's input when it is an object; anything else is no input. */
+function toolInputOf(value) {
+    return value && typeof value === "object" && !Array.isArray(value)
+        ? value
+        : undefined;
+}
 function emptyInput(raw) {
     try {
         const input = JSON.parse(raw);
@@ -145,7 +151,7 @@ export async function runHook(agent, raw, dataDir) {
         return { code: 0, output: JSON.stringify({}) };
     }
     const toolName = typeof input.tool_name === "string" ? input.tool_name : undefined;
-    const toolInput = input.tool_input;
+    const toolInput = toolInputOf(input.tool_input);
     // A Claude Code "running" event (UserPromptSubmit before the first tool, PreToolUse,
     // PostToolUse) shows the current step's fun pick instead of a generic status label
     // (owner ruling 2026-10-11): a step-start event writes an immediate kind-based
@@ -267,7 +273,7 @@ export async function runPick(raw, dataDir, print = false) {
     if ((await readSessionState(sessionId)).deciderFailed)
         return { code: 0, output: "" };
     const toolName = text(input.tool_name);
-    const toolInput = input.tool_input;
+    const toolInput = toolInputOf(input.tool_input);
     const key = pickKey(toolName, toolInput);
     const pick = (await readCachedPick(sessionId, key)) ??
         (await decideOnce(sessionId, key, decider, toolName, toolInput, dataDir));
