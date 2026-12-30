@@ -43,7 +43,6 @@ ALL_STATES: list[State] = [
 class FakeDecider:
     answer_fn: Callable[[DecideRequest], DecideResult]
     name: str = "fixture"
-    limit: float = float("inf")
     default_deadline_ms: float = 5000
     seen: list[DecideRequest] = field(default_factory=list)
 

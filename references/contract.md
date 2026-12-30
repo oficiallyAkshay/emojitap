@@ -65,7 +65,6 @@ type DecideResult =
 
 interface Decider {
   name: string;
-  limit: number;              // max options per call (Infinity if none)
   defaultDeadlineMs: number;
   decide(req: DecideRequest): Promise<DecideResult>;
 }

@@ -40,7 +40,6 @@ const ALL_STATES: State[] = [
 function fakeDecider(decide: (req: DecideRequest) => Promise<DecideResult> | DecideResult): Decider {
   return {
     name: "fixture",
-    limit: Infinity,
     defaultDeadlineMs: 5000,
     decide: async (req) => decide(req),
   };

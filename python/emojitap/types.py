@@ -73,8 +73,6 @@ class DecideResult:
 
 class Decider(Protocol):
     name: str
-    limit: float
-    """Max options per call (float("inf") if none)."""
     default_deadline_ms: float
 
     def decide(self, req: DecideRequest) -> DecideResult: ...

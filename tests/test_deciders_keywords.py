@@ -73,9 +73,8 @@ def test_an_option_with_no_configured_keywords_is_skipped_not_an_error() -> None
     assert result == DecideResult(answer="rocket")
 
 
-def test_limit_is_unbounded_and_deadline_needs_no_budget() -> None:
+def test_deadline_needs_no_budget() -> None:
     decider = keywords({})
-    assert decider.limit == float("inf")
     assert decider.default_deadline_ms == 0
     assert decider.name == "keywords"
 

@@ -130,5 +130,5 @@ export function openaiStyle(config: OpenAiStyleConfig): Decider {
   // The request carries at most OPENAI_MAX_ENUM_VALUES options.
   // TypeSafe's SDK defaults a single request to 10000ms; borrowed here since
   // we never call a live OpenAI-compatible endpoint to measure our own p95.
-  return { name: "openai-style", limit: OPENAI_MAX_ENUM_VALUES, defaultDeadlineMs: 10_000, decide };
+  return { name: "openai-style", defaultDeadlineMs: 10_000, decide };
 }

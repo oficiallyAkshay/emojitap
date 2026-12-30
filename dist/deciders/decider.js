@@ -133,5 +133,5 @@ export function decider(config = {}) {
     // criteria map (standing in for the real ~200-emoji vocabulary), latencies
     // [149, 124, 143, 180, 204]ms. The slowest of the 5, 204ms, rounded up to
     // the next second gives the default below.
-    return { name: "decider", limit: DECIDER_MAX_OPTIONS, defaultDeadlineMs: 1000, decide };
+    return { name: "decider", defaultDeadlineMs: 1000, decide };
 }

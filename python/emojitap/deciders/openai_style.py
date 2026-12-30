@@ -103,7 +103,6 @@ class OpenAiStyleDecider:
     poster: Poster = post_json_with_deadline
 
     name: str = "openai-style"
-    limit: float = OPENAI_MAX_ENUM_VALUES
     # The request carries at most OPENAI_MAX_ENUM_VALUES options. TypeSafe's SDK
     # defaults a single request to 10000ms; borrowed here since we never call a live
     # OpenAI-compatible endpoint to measure our own p95.

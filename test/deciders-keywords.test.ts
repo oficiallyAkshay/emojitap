@@ -144,9 +144,8 @@ test("a custom kinds table overrides the default", async () => {
   assert.deepEqual(result, { answer: "eyes" });
 });
 
-test("limit is unbounded and the deadline needs no budget", () => {
+test("the deadline needs no budget", () => {
   const decider = keywords({ keywords: {} });
-  assert.equal(decider.limit, Number.POSITIVE_INFINITY);
   assert.equal(decider.defaultDeadlineMs, 0);
   assert.equal(decider.name, "keywords");
 });
