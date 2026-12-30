@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { constants } from "node:fs";
-import { link, lstat, mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
+import { lstat, mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 /** emojitap's cache folder; the OpenCode plugin watches it too. */
@@ -157,64 +157,91 @@ function isStale(claim, writtenAtMs, fallbackHoldMs) {
         return true;
     return Date.now() >= (Number.isFinite(expiresAtMs) ? expiresAtMs : writtenAtMs + fallbackHoldMs);
 }
-/**
- * Removes the lock at `file` only if it is still the file with inode `ino`: a lock
- * another process took in the meantime is put back, never deleted.
- */
-async function removeIfSame(file, ino) {
-    const aside = `${file}.${crypto.randomUUID()}.stale`;
-    try {
-        await rename(file, aside);
-    }
-    catch (err) {
-        if (err.code === "ENOENT")
-            return;
-        throw err;
-    }
-    if ((await stat(aside)).ino !== ino)
-        await link(aside, file).catch(() => undefined);
-    await rm(aside, { force: true });
-}
-/** Removes the lock if it is stale; true when the lock is gone, whoever removed it. */
-async function removeIfStale(file, fallbackHoldMs) {
+const GUARD_STALE_MS = 1000;
+// Every change to an existing lock (a takeover of a stale one, or a release) runs under
+// a short guard file made with O_EXCL, so one process at a time decides on it: a lock
+// is never taken away from a holder who is live, and a takeover has exactly one winner.
+// A guard older than a hold belongs to a process that died and is removed.
+async function withGuard(file, guardStaleMs, work) {
+    const guard = `${file}.guard`;
     let handle;
     try {
-        handle = await open(file, constants.O_RDONLY | constants.O_NOFOLLOW);
+        handle = await open(guard, "wx", 0o600);
     }
     catch (err) {
-        if (err.code === "ENOENT")
-            return true;
-        throw err;
+        if (err.code !== "EEXIST")
+            throw err;
+        const mtimeMs = await stat(guard).then((s) => s.mtimeMs, () => undefined);
+        if (mtimeMs !== undefined && Date.now() - mtimeMs > guardStaleMs)
+            await rm(guard, { force: true });
+        return undefined;
     }
     try {
-        const { ino, mtimeMs } = await handle.stat();
-        if (!isStale(await handle.readFile("utf8"), mtimeMs, fallbackHoldMs))
-            return false;
-        await removeIfSame(file, ino);
-        return true;
+        return await work();
     }
     finally {
         await handle.close();
+        await rm(guard, { force: true });
     }
 }
-async function tryLock(file, holdMs) {
+/** Creates the lock; undefined when another process holds it. */
+async function createLock(file, holdMs) {
     let handle;
     try {
         handle = await open(file, "wx", 0o600);
     }
     catch (err) {
-        if (err.code !== "EEXIST")
-            throw err;
-        return (await removeIfStale(file, holdMs)) ? tryLock(file, holdMs) : undefined;
+        if (err.code === "EEXIST")
+            return undefined;
+        throw err;
     }
     try {
         await handle.writeFile(`${process.pid} ${Date.now() + holdMs}`);
         const { ino } = await handle.stat();
-        return () => removeIfSame(file, ino);
+        return async () => {
+            // Removes the lock only if it is still this file: one taken over since is left alone.
+            while ((await withGuard(file, GUARD_STALE_MS, () => removeIfSame(file, ino))) === undefined) {
+                await new Promise((resolve) => setTimeout(resolve, 5));
+            }
+        };
     }
     finally {
         await handle.close();
     }
+}
+async function removeIfSame(file, ino) {
+    if ((await stat(file).catch(() => undefined))?.ino === ino)
+        await rm(file, { force: true });
+    return true;
+}
+/** Takes over the lock if it is stale: undefined when it is live or another taker won. */
+async function takeOverIfStale(file, holdMs, take = true) {
+    return withGuard(file, GUARD_STALE_MS, async () => {
+        let claim;
+        let mtimeMs;
+        try {
+            const handle = await open(file, constants.O_RDONLY | constants.O_NOFOLLOW);
+            try {
+                mtimeMs = (await handle.stat()).mtimeMs;
+                claim = await handle.readFile("utf8");
+            }
+            finally {
+                await handle.close();
+            }
+        }
+        catch (err) {
+            if (err.code !== "ENOENT")
+                throw err;
+            return take ? createLock(file, holdMs) : undefined;
+        }
+        if (!isStale(claim, mtimeMs, holdMs))
+            return undefined;
+        await rm(file, { force: true });
+        return take ? createLock(file, holdMs) : undefined;
+    });
+}
+async function tryLock(file, holdMs) {
+    return (await createLock(file, holdMs)) ?? takeOverIfStale(file, holdMs);
 }
 /** Takes the lock, waiting at most one hold for a live holder; undefined if it never frees. */
 async function acquireLock(file, holdMs) {
@@ -341,7 +368,7 @@ export async function clearSessionState(sessionId) {
         const prefix = `${sessionFileStem(sessionId)}.`;
         for (const name of await readdir(dir)) {
             if (name.startsWith(prefix) && name.endsWith(".lock")) {
-                await removeIfStale(path.join(dir, name), Number.POSITIVE_INFINITY);
+                await takeOverIfStale(path.join(dir, name), Number.POSITIVE_INFINITY, false);
             }
         }
     });
