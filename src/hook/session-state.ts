@@ -297,6 +297,26 @@ export async function markAgent(sessionId: string, agentId: string, mark: "start
   });
 }
 
+/**
+ * Forgets every start and stop mark (cached picks stay). A start whose SubagentStop never
+ * arrived would otherwise count as running for the rest of the session.
+ */
+export async function clearAgentMarks(sessionId: string): Promise<void> {
+  const dir = swarmDirPath(cacheDir(), sessionId);
+  let names: string[];
+  try {
+    names = await readdir(dir);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return;
+    throw err;
+  }
+  await Promise.all(
+    names
+      .filter((name) => name.endsWith(".start") || name.endsWith(".stop"))
+      .map((name) => rm(path.join(dir, name), { force: true })),
+  );
+}
+
 /** How many of the session's subagents have started and not stopped. */
 export async function runningAgents(sessionId: string): Promise<number> {
   let names: string[];

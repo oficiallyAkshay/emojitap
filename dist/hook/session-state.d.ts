@@ -52,6 +52,11 @@ export declare function acquirePickLock(sessionId: string, step: string, holdMs:
  * mark, and a stop that lands before its start still counts.
  */
 export declare function markAgent(sessionId: string, agentId: string, mark: "start" | "stop"): Promise<void>;
+/**
+ * Forgets every start and stop mark (cached picks stay). A start whose SubagentStop never
+ * arrived would otherwise count as running for the rest of the session.
+ */
+export declare function clearAgentMarks(sessionId: string): Promise<void>;
 /** How many of the session's subagents have started and not stopped. */
 export declare function runningAgents(sessionId: string): Promise<number>;
 /** The pick cached for a step this session (pickKey in step.ts), or undefined. */
