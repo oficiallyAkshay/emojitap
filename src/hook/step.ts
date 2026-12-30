@@ -8,14 +8,24 @@ import { TERMINAL_SURFACE } from "./status.ts";
 
 /**
  * The key a model pick is reused under for the session: the step's kind and redacted
- * detail ("read ts"), so 40 agents reading .ts files cost one model call.
+ * detail with the tool's own name ("read Read ts"), so two MCP tools never share a pick, so 40 agents reading .ts files cost one model call.
  */
 export function pickKey(
   toolName: string | undefined,
   toolInput: Record<string, unknown> | undefined,
 ): string {
-  const step = toolName ? redactStep(toolName, toolInput) : { kind: "think", detail: "step" };
-  return `${step.kind} ${step.detail}`;
+  const step = toolName ? redactStep(toolName, toolInput) : { tool: "step", kind: "think", detail: "step" };
+  return `${step.kind} ${step.tool} ${step.detail}`;
+}
+
+/** A reason a model decider will keep failing for the rest of the session: no credit, or a refused key. */
+export type PermanentFailure = "out_of_credit" | "rejected";
+
+/** The one line a user sees when the chosen model decider fails for good. */
+export function failureNotice(reason: PermanentFailure): string {
+  return reason === "out_of_credit"
+    ? "emojitap: the model decider is out of credit; using the default emoji for the rest of this session"
+    : "emojitap: the model decider's key was refused; using the default emoji for the rest of this session";
 }
 
 /**
@@ -30,6 +40,7 @@ export async function decidePick(
   toolInput: Record<string, unknown> | undefined,
   hasPriorPick: boolean,
   dataDir?: string,
+  onFailure?: (reason: PermanentFailure) => void,
 ): Promise<Pick | undefined> {
   // A tool that only loads other tools (ToolSearch) is never the step a reply is about;
   // deciding and queuing a pick for it would jump the queue ahead of the real tool's pick
@@ -47,7 +58,11 @@ export async function decidePick(
     kind: step.kind,
     deadlineMs: decider.defaultDeadlineMs,
   });
-  if (result.answer === "keep") return undefined;
+  if (result.answer === "keep") {
+    const reason = "reason" in result ? result.reason : undefined;
+    if (reason === "out_of_credit" || reason === "rejected") onFailure?.(reason);
+    return undefined;
+  }
 
   const glyphMap = await loadGlyphs(dataDir);
   const glyph = glyphMap[result.answer];

@@ -33,6 +33,8 @@ export interface SessionState {
   call?: string;
   /** The last main-agent call whose model pick was queued, so a second pick for that call queues nothing. */
   queuedCall?: string;
+  /** Set once the model decider failed for good (no credit, key refused): no later step asks it again. */
+  deciderFailed?: string;
 }
 
 /** emojitap's cache folder; the OpenCode plugin watches it too. */
@@ -116,6 +118,8 @@ function checkedState(raw: Record<string, unknown>): SessionState {
   if (isText(raw.lastPrefixedMessageId)) state.lastPrefixedMessageId = raw.lastPrefixedMessageId;
   if (isText(raw.call)) state.call = raw.call;
   if (isText(raw.queuedCall)) state.queuedCall = raw.queuedCall;
+  if (raw.deciderFailed === "out_of_credit" || raw.deciderFailed === "rejected")
+    state.deciderFailed = raw.deciderFailed;
   return state;
 }
 

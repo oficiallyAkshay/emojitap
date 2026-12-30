@@ -29,6 +29,8 @@ export interface SessionState {
     call?: string;
     /** The last main-agent call whose model pick was queued, so a second pick for that call queues nothing. */
     queuedCall?: string;
+    /** Set once the model decider failed for good (no credit, key refused): no later step asks it again. */
+    deciderFailed?: string;
 }
 /** emojitap's cache folder; the OpenCode plugin watches it too. */
 export declare function cacheDir(): string;

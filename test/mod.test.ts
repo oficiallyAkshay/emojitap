@@ -93,7 +93,7 @@ test("the mod redacts tool names and shell commands exactly as the library does"
   for (const [tool, input] of [...CALLS, ...odd, ...oddTools]) {
     const { tool: name, detail, kind } = redactStep(tool, input);
     assert.equal(stepText(tool, input), `${name} ${detail}`, `${tool} ${JSON.stringify(input)}`);
-    assert.equal(pickKey(tool, input), `${stepFor(tool, input)?.kind ?? "think"} ${detail}`);
+    assert.equal(pickKey(tool, input), `${stepFor(tool, input)?.kind ?? "think"} ${name} ${detail}`);
     assert.equal(isDelegation(tool), isIgnoredTool(tool) ? false : kind === "delegate");
   }
   assert.equal(stepText("Bash", { command: 'VAR="a b" npm test' }), "Bash npm");
