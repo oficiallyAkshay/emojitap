@@ -13,6 +13,7 @@ export interface GithubOptions {
     login?: string;
     fetch?: Fetch;
 }
+export declare function loadGithubContents(url?: URL): string[];
 export declare const GITHUB_REACTION_CONTENTS: string[];
 interface GithubApplyOptions {
     sendTimeoutMs?: number;

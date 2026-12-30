@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
-import { GITHUB_REACTION_CONTENTS, github } from "../src/adapters/github.ts";
+import { pathToFileURL } from "node:url";
+import { GITHUB_REACTION_CONTENTS, github, loadGithubContents } from "../src/adapters/github.ts";
 
 type Call = { method: string; path: string; body: unknown; headers: Record<string, string> };
 
@@ -46,24 +49,40 @@ test("add on a comment target POSTs to the comment reactions endpoint", async ()
   assert.equal(calls[0].path, "/repos/o/r/issues/comments/99/reactions");
 });
 
-test("remove lists reactions filtered by content, then deletes the bot's own by id", async () => {
+test("remove lists once whatever the number of emoji, then deletes only the bot's own listed ones", async () => {
   const { fn, calls } = mockFetch((call) => {
     if (call.method === "GET") {
       return {
         json: [
           { id: 11, content: "rocket", user: { login: "bot" } },
           { id: 12, content: "rocket", user: { login: "someone-else" } },
+          { id: 13, content: "eyes", user: { login: "bot" } },
+          { id: 14, content: "heart", user: { login: "bot" } },
         ],
       };
     }
     return { json: {} };
   });
-  await github({ token: "t", login: "bot", fetch: fn }).apply({ add: [], remove: ["rocket"] }, issueTarget);
-  const list = calls.find((c) => c.method === "GET");
-  assert.equal(list?.path, "/repos/o/r/issues/7/reactions?per_page=100&content=rocket");
+  await github({ token: "t", login: "bot", fetch: fn }).apply(
+    { add: [], remove: ["rocket", "eyes"] },
+    issueTarget,
+  );
+  const lists = calls.filter((c) => c.method === "GET");
+  assert.equal(lists.length, 1);
+  assert.equal(lists[0].path, "/repos/o/r/issues/7/reactions?per_page=100");
   const deletes = calls.filter((c) => c.method === "DELETE");
-  assert.equal(deletes.length, 1);
-  assert.equal(deletes[0].path, "/repos/o/r/issues/7/reactions/11");
+  assert.deepEqual(
+    deletes.map((d) => d.path),
+    ["/repos/o/r/issues/7/reactions/11", "/repos/o/r/issues/7/reactions/13"],
+  );
+});
+
+test("the github surface file goes through parseSurface", () => {
+  const dir = mkdtempSync(join(tmpdir(), "gh-surface-"));
+  const bad = join(dir, "github.json");
+  writeFileSync(bad, JSON.stringify({ name: "github", accepts: ["eyes"] }));
+  assert.throws(() => loadGithubContents(pathToFileURL(bad)), /invalid surface/);
+  assert.deepEqual(loadGithubContents(), GITHUB_REACTION_CONTENTS);
 });
 
 test("read returns only the bot's own reaction contents, foreign ones left alone", async () => {
