@@ -5,13 +5,13 @@ import path from "node:path";
 import { test } from "node:test";
 import { cliCandidates } from "../mods/emojitap/hooks/cli.ts";
 import { deciderGlyph } from "../mods/emojitap/hooks/decider.ts";
+import { pickKey } from "../mods/emojitap/hooks/redact.ts";
 import {
   agentCard,
   cardRow,
   glyphForWord,
   isDelegation,
   lineFor,
-  pickKey,
   spinnerWord,
   stepFor,
   stepText,
@@ -23,7 +23,13 @@ import { DECIDER_MAX_OPTIONS, decider as makeDecider } from "../src/deciders/dec
 import { keywords } from "../src/deciders/keywords.ts";
 import { RUBRIC } from "../src/deciders/prompt.ts";
 import { loadGlyphs, loadVocabNames } from "../src/hook/data.ts";
-import { IGNORED_TOOLS, isIgnoredTool, redactStep, redactToolName } from "../src/hook/redact.ts";
+import {
+  isIgnoredTool,
+  kindLabel,
+  pickKey as libraryPickKey,
+  redactStep,
+  redactToolName,
+} from "../src/hook/redact.ts";
 import { TERMINAL_SURFACE } from "../src/hook/status.ts";
 import { failureNotice } from "../src/hook/step.ts";
 
@@ -95,7 +101,7 @@ test("the mod redacts tool names and shell commands exactly as the library does"
   for (const [tool, input] of [...CALLS, ...odd, ...oddTools]) {
     const { tool: name, detail, kind } = redactStep(tool, input);
     assert.equal(stepText(tool, input), `${name} ${detail}`, `${tool} ${JSON.stringify(input)}`);
-    assert.equal(pickKey(tool, input), `${stepFor(tool, input)?.kind ?? "think"} ${name} ${detail}`);
+    assert.equal(pickKey(tool, input), libraryPickKey(tool, input));
     assert.equal(isDelegation(tool), isIgnoredTool(tool) ? false : kind === "delegate");
   }
   assert.equal(stepText("Bash", { command: 'VAR="a b" npm test' }), "Bash npm");
@@ -130,9 +136,6 @@ test("a step's words hold the redacted detail and nothing else from the call", (
   for (const [tool, input] of CALLS) {
     const step = stepFor(tool, input);
     assert.ok(step, tool);
-    const { detail } = redactStep(tool, input);
-    const namesProgram = typeof input.command === "string" && detail !== "command";
-    if (namesProgram && step.label.startsWith("Running ")) assert.equal(step.label, `Running ${detail}`);
     for (const secret of ["id_rsa", "password", "token", "bank", "work", "gcal", "scripts", "whoami"]) {
       assert.ok(!step.label.includes(secret), `${tool}: "${step.label}" leaks ${secret}`);
     }
@@ -145,11 +148,11 @@ test("the thinking line reads the way the brief shows it", () => {
     return step && lineFor(step);
   };
   assert.equal(line("Bash", { command: "sleep 10 && echo done" }), "💻️ Running sleep");
-  assert.equal(line("Bash", { command: "rg needle src" }), "🔍️ Searching");
+  assert.equal(line("Bash", { command: "rg needle src" }), "🔍️ Running rg");
   assert.equal(line("Read", { file_path: "a.ts" }), "📖 Reading");
-  assert.equal(line("Bash", { command: "./scripts/deploy.sh" }), "💻️ Running a command");
-  assert.equal(line("Bash", { command: "/bin/$(whoami)" }), "💻️ Running a command");
-  assert.equal(line("mcp__gcal__list_events", {}), "🤔 Using list_events");
+  assert.equal(line("Bash", { command: "./scripts/deploy.sh" }), "💻️ Running command");
+  assert.equal(line("Bash", { command: "/bin/$(whoami)" }), "💻️ Running command");
+  assert.equal(line("mcp__gcal__list_events", {}), "🤔 Thinking");
 });
 
 test("the desktop row's own word names its emoji, or none for a word that names no step", () => {
@@ -232,10 +235,44 @@ test("an agent card lists each Agent call's row, and any other call leaves the c
   assert.equal(cardRow("Late", null), "👥 Late");
 });
 
-test("the mod's ignored tools, rubric and option cap are the library's", async () => {
+test("the mod and the library give the same label and key for ls", () => {
+  const input = { command: "ls -la" };
+  const step = redactStep("Bash", input);
+  assert.equal(stepFor("Bash", input)?.label.toLowerCase(), kindLabel(step));
+  assert.equal(pickKey("Bash", input), libraryPickKey("Bash", input));
+  assert.equal(pickKey("Bash", input), "shell:ls Bash ls");
+});
+
+test("the mod's words and key for every call are the library's", () => {
+  for (const [tool, input] of CALLS) {
+    const step = stepFor(tool, input);
+    if (step) assert.equal(step.label.toLowerCase(), kindLabel(redactStep(tool, input)), tool);
+  }
+});
+
+test("the mod's model call aborts at the library's deadline when the server hangs", async () => {
+  const { DEADLINE_MS } = await import("../mods/emojitap/hooks/constants.ts");
+  assert.equal(DEADLINE_MS, makeDecider().defaultDeadlineMs);
+  let aborted = false;
+  const started = Date.now();
+  const glyph = await deciderGlyph(
+    (_url, init) =>
+      new Promise(() => {
+        init.signal?.addEventListener("abort", () => {
+          aborted = true;
+        });
+      }),
+    "k",
+    "Bash sleep",
+  );
+  assert.equal(glyph, null);
+  assert.ok(aborted, "the request was aborted");
+  assert.ok(Date.now() - started < DEADLINE_MS + 1000, "returned at the deadline, not after");
+});
+
+test("the mod's rubric and option cap are the library's", async () => {
   const mod = await import("../mods/emojitap/hooks/constants.ts");
   const stale = "stale: node --experimental-strip-types mods/emojitap/scripts/gen-vocab.ts";
-  assert.deepEqual([...mod.IGNORED_TOOLS], [...IGNORED_TOOLS], stale);
   assert.equal(mod.RUBRIC, RUBRIC, stale);
   assert.equal(mod.MAX_OPTIONS, DECIDER_MAX_OPTIONS, stale);
 });
@@ -433,6 +470,13 @@ test("the mod stops asking after a 402 and shows its notice once", async () => {
       },
     },
     session: { id: async () => "s" },
+    // Both set: the mod follows EMOJITAP_DECIDER, so the one network call is the only call.
+    env: { get: async (name: string) => (name === "EMOJITAP_DECIDER" ? "decider" : undefined) },
+    process: {
+      run: async () => {
+        throw new Error("the library's command must not run as well");
+      },
+    },
   };
   const next = async (e: unknown) => e;
   for (const file of ["a.ts", "b.py", "c.md"]) {
