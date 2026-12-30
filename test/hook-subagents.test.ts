@@ -34,6 +34,8 @@ let cacheRoot: string;
 const saved = {
   cache: process.env.XDG_CACHE_HOME,
   decider: process.env.EMOJITAP_DECIDER,
+  url: process.env.EMOJITAP_DECIDER_URL,
+  model: process.env.EMOJITAP_DECIDER_MODEL,
   fetch: globalThis.fetch,
 };
 
@@ -43,12 +45,16 @@ beforeEach(async () => {
   await writeFile(path.join(dataDir, "vocab.json"), JSON.stringify({ names: Object.keys(GLYPHS) }));
   cacheRoot = await mkdtemp(path.join(os.tmpdir(), "emojitap-cache-"));
   process.env.XDG_CACHE_HOME = cacheRoot;
+  process.env.EMOJITAP_DECIDER_URL = "http://localhost:9/v1";
+  process.env.EMOJITAP_DECIDER_MODEL = "stub";
 });
 
 afterEach(async () => {
   for (const [name, value] of [
     ["XDG_CACHE_HOME", saved.cache],
     ["EMOJITAP_DECIDER", saved.decider],
+    ["EMOJITAP_DECIDER_URL", saved.url],
+    ["EMOJITAP_DECIDER_MODEL", saved.model],
   ] as const) {
     if (value === undefined) delete process.env[name];
     else process.env[name] = value;
