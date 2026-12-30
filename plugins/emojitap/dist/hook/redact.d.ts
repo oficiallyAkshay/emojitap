@@ -2,6 +2,7 @@
 export declare function redactToolName(toolName: string): string;
 export declare function redactShellCommand(command: string): string;
 export declare function redactFileExtension(filePath: string): string;
+export declare const IGNORED_TOOLS: ReadonlySet<string>;
 /** True for a tool call that never represents a step shown to the user (see IGNORED_TOOLS). */
 export declare function isIgnoredTool(toolName: string): boolean;
 export interface RedactedStep {

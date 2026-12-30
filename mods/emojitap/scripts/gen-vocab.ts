@@ -4,11 +4,11 @@
 //   node --experimental-strip-types mods/emojitap/scripts/gen-vocab.ts
 import { readFile, writeFile } from "node:fs/promises";
 import { funOptions } from "../../../src/core.ts";
-import { loadGlyphs, loadVocabNames } from "../../../src/hook/data.ts";
-import { TERMINAL_SURFACE } from "../../../src/hook/status.ts";
 import { DECIDER_MAX_OPTIONS } from "../../../src/deciders/decider.ts";
 import { RUBRIC } from "../../../src/deciders/prompt.ts";
+import { loadGlyphs, loadVocabNames } from "../../../src/hook/data.ts";
 import { IGNORED_TOOLS } from "../../../src/hook/redact.ts";
+import { TERMINAL_SURFACE } from "../../../src/hook/status.ts";
 import { failureNotice } from "../../../src/hook/step.ts";
 
 const glyphs = await loadGlyphs();
