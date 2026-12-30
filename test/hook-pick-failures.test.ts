@@ -7,12 +7,13 @@ import { runHook, runPick, runStatusline } from "../src/hook/cli.ts";
 import { selectDecider } from "../src/hook/decider-select.ts";
 import { writeSessionState } from "../src/hook/session-state.ts";
 import { pickKey } from "../src/hook/step.ts";
+import { useTempCache } from "./temp-cache.ts";
 
 const GLYPHS = { book: "📖", mag: "🔍", thinking_face: "🤔" };
 let dataDir: string;
 let cacheRoot: string;
+let tempCache: Awaited<ReturnType<typeof useTempCache>>;
 const saved = {
-  cache: process.env.XDG_CACHE_HOME,
   decider: process.env.EMOJITAP_DECIDER,
   url: process.env.EMOJITAP_DECIDER_URL,
   key: process.env.EMOJITAP_DECIDER_API_KEY,
@@ -26,8 +27,8 @@ beforeEach(async () => {
   dataDir = await mkdtemp(path.join(os.tmpdir(), "emojitap-data-"));
   await writeFile(path.join(dataDir, "glyphs.json"), JSON.stringify({ glyphs: GLYPHS }));
   await writeFile(path.join(dataDir, "vocab.json"), JSON.stringify({ names: Object.keys(GLYPHS) }));
-  cacheRoot = await mkdtemp(path.join(os.tmpdir(), "emojitap-cache-"));
-  process.env.XDG_CACHE_HOME = cacheRoot;
+  tempCache = await useTempCache();
+  cacheRoot = tempCache.root;
   process.env.EMOJITAP_DECIDER_URL = "http://localhost:9/v1";
   process.env.EMOJITAP_DECIDER_MODEL = "m";
   process.env.EMOJITAP_DECIDER_API_KEY = "k";
@@ -42,7 +43,6 @@ afterEach(async () => {
   process.stderr.write = saved.stderr;
   globalThis.fetch = saved.fetch;
   for (const [name, value] of [
-    ["XDG_CACHE_HOME", saved.cache],
     ["EMOJITAP_DECIDER", saved.decider],
     ["EMOJITAP_DECIDER_URL", saved.url],
     ["EMOJITAP_DECIDER_API_KEY", saved.key],
@@ -52,7 +52,7 @@ afterEach(async () => {
     else process.env[name] = value;
   }
   await rm(dataDir, { recursive: true, force: true });
-  await rm(cacheRoot, { recursive: true, force: true });
+  await tempCache.restore();
 });
 
 const pickInput = (id: string, tool: string) =>
