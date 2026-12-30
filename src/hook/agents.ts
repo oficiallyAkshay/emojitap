@@ -33,7 +33,7 @@ interface Adapter {
 
 type Payload = Record<string, unknown>;
 
-const text = (value: unknown): string | undefined => (typeof value === "string" ? value : undefined);
+export const text = (value: unknown): string | undefined => (typeof value === "string" ? value : undefined);
 const record = (value: unknown): Payload | undefined =>
   value && typeof value === "object" ? (value as Payload) : undefined;
 /** "stop" + "completed" → "stop:completed": an outcome the agent reports as a field, not an event name. */
