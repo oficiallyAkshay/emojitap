@@ -151,7 +151,7 @@ def test_poster_receives_the_deadline_in_seconds() -> None:
 
 def test_limit_and_default_deadline_are_documented() -> None:
     decider = openai_style("https://example.test/v1/chat", "gpt-x")
-    assert decider.limit == float("inf")
+    assert decider.limit == 1000
     assert decider.default_deadline_ms == 10_000
     assert decider.name == "openai-style"
 
@@ -166,3 +166,19 @@ def test_rejects_plain_http_to_a_remote_host() -> None:
 def test_allows_plain_http_to_localhost() -> None:
     for url in ("http://localhost:11434/v1/chat", "http://127.0.0.1/v1", "http://[::1]:8080/v1"):
         assert openai_style(url, "gpt-x").url == url
+
+
+def test_request_carries_at_most_1000_enum_values_and_keeps_keep() -> None:
+    options = [f"name{i}" for i in range(1100)] + ["keep"]
+    sent: dict = {}
+
+    def poster(_url, body, _headers, _timeout):
+        sent.update(body)
+        return HttpResult(status=200, body=completion_body(json.dumps({"answer": "name0"})))
+
+    decider = openai_style("https://example.test/v1/chat", "gpt-x", poster=poster)
+    assert decider.limit <= 1000
+    assert decider.decide(request(options=options)) == DecideResult(answer="name0")
+    values = sent["response_format"]["json_schema"]["schema"]["properties"]["answer"]["enum"]
+    assert len(values) == 1000
+    assert "keep" in values
