@@ -56,7 +56,12 @@ export async function decidePick(
   const answer = acceptAnswer(result, baseOptions, TERMINAL_SURFACE, glyphMap);
   if (answer === null) {
     // A decider's own failure is reported; an answer off the list, with no reason, is a plain keep.
-    if ("reason" in result && result.reason !== "chosen") onFailure?.(result.reason);
+    if ("reason" in result && result.reason !== "chosen") {
+      // A permanent failure already shows its own system message; the transient kinds had no trace.
+      if (result.reason !== "out_of_credit" && result.reason !== "rejected")
+        process.stderr.write(`emojitap: decider ${decider.name} failed (${result.reason})\n`);
+      onFailure?.(result.reason);
+    }
     return undefined;
   }
   const glyph = glyphMap[answer];
