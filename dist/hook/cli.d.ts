@@ -1,9 +1,15 @@
 #!/usr/bin/env node
+import { spawn } from "node:child_process";
 export declare function handleMessageDisplay(sessionId: string, input: Record<string, unknown>): Promise<Record<string, unknown>>;
 export declare function runHook(agent: string, raw: string, dataDir?: string): Promise<{
     code: number;
     output: string;
 }>;
+/**
+ * Starts `emojitap pick` for a step, detached, only when a model decider is configured:
+ * under the default keywords decider no pick process starts at all.
+ */
+export declare function startModelPick(raw: string, decider: string | undefined, spawnPick?: typeof spawn): boolean;
 /**
  * Decides a model pick for one step and writes it to the session file. With `print`
  * (`emojitap pick --print`, the Claude Code mod's call) it also prints the pick as one
