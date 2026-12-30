@@ -10,7 +10,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const { glyphs, programs, tools } = JSON.parse(readFileSync(join(ROOT, "data", "kinds.json"), "utf8"));
+const { glyphs, programs, tools, decider } = JSON.parse(
+  readFileSync(join(ROOT, "data", "kinds.json"), "utf8"),
+);
 
 export function render() {
   const table = (name, map) =>
@@ -27,6 +29,9 @@ ${table("glyphs", glyphs)}
 ${table("programs", programs)}
 ${table("tools", tools)}
 };
+
+export const DECIDER_RUBRIC =\n  ${JSON.stringify(decider.rubric)};
+export const DECIDER_MAX_OPTIONS = ${decider.maxOptions};
 `;
 }
 

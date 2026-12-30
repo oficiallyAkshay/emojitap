@@ -1,5 +1,5 @@
 {
-  "about": "Coding-agent step kinds. glyphs: kind -> Slack shortcode (data/glyphs.json holds each one). programs: a shell program's basename -> kind. tools: an agent's tool name -> kind; src/hook/redact.ts matches it case-insensitively and an unlisted tool is 'think'. Read by src/deciders/keywords.ts, src/hook/redact.ts and python/emojitap/deciders/keywords.py; mods/emojitap/hooks/kinds.ts is generated from it.",
+  "about": "Coding-agent step kinds. glyphs: kind -> Slack shortcode (data/glyphs.json holds each one). programs: a shell program's basename -> kind. tools: an agent's tool name -> kind; src/hook/redact.ts matches it case-insensitively and an unlisted tool is 'think'. Read by src/deciders/keywords.ts, src/hook/redact.ts and python/emojitap/deciders/keywords.py; mods/emojitap/hooks/kinds.ts is generated from it. decider: the rubric text and the per-question option limit of the model-backed deciders; read by src/deciders/prompt.ts and decider.ts (through the generated kinds.ts), python/emojitap/deciders/prompt.py and decider.py; mods/emojitap/hooks/constants.ts is generated from it.",
   "glyphs": {
     "read": "book",
     "edit": "pencil2",
@@ -67,5 +67,9 @@
     "finder": "search",
     "web_search": "web",
     "read_web_page": "web"
+  },
+  "decider": {
+    "rubric": "Pick the emoji a glance reads as what this step does: the thing being acted on, or the action itself. Show a device (computer, phone, keyboard) or a writing hand only when the step is about that device or about writing. Never an emotion. Reply with the exact name.",
+    "maxOptions": 255
   }
 }

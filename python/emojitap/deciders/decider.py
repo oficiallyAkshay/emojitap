@@ -20,13 +20,13 @@ from typing import Literal
 
 from ..types import DecideRequest, DecideResult
 from ._http import HttpError, HttpResult, HttpTimeout, Poster, post_json_with_deadline
+from ..data import load_json
 from .prompt import RUBRIC
 
 DEFAULT_BASE_URL = "https://api.typesafe.ai"
 
-# The vendor's choice-question docs ("2 to 255 options") give 255 as the per-question option
-# ceiling, not an arbitrary cap invented here.
-DECIDER_MAX_OPTIONS = 255
+# The per-question option limit, shared through data/kinds.json.
+DECIDER_MAX_OPTIONS: int = load_json("kinds.json")["decider"]["maxOptions"]
 
 CallFailure = Literal["timeout", "error", "out_of_credit"]
 
