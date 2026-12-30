@@ -293,9 +293,17 @@ async function decideOnce(sessionId, key, decider, toolName, toolInput, dataDir)
         });
         if (failure) {
             const reason = failure;
-            await updateSessionState(sessionId, (state) => withFailure(state, reason, failureNotice(reason)), {
-                create: false,
-            });
+            const permanent = reason === "out_of_credit" || reason === "rejected";
+            const fallback = await statusDisplay("queued", dataDir);
+            await updateSessionState(sessionId, (state) => {
+                const next = permanent ? withFailure(state, reason, failureNotice(reason)) : state;
+                // The reason shows on the status line, so a decider that keeps failing is not silent.
+                const shown = state.status ?? fallback;
+                if (!shown)
+                    return next;
+                const label = `${shown.label.replace(/ \(decider [a-z_]+\)$/, "")} (decider ${reason})`;
+                return { ...next, status: { glyph: shown.glyph, label } };
+            }, { create: false });
         }
         if (pick)
             await cachePick(sessionId, key, pick);
