@@ -1,3 +1,4 @@
+import { DECIDER_MAX_OPTIONS } from "./kinds.js";
 import { RUBRIC } from "./prompt.js";
 // Request/response shape confirmed two ways: against the live API on
 // 2026-10-10 (see test/fixtures/decider/single-choice-*.json, captured from that
@@ -7,12 +8,9 @@ import { RUBRIC } from "./prompt.js";
 // `{state, questions: {pick: {type:"choice", instructions, criteria}}, model}`,
 // response `{model, answers: {pick: {type, choice, confidence, probabilities}}, usage}`.
 const DEFAULT_BASE_URL = "https://api.typesafe.ai";
-// @typesafe-ai/sdk v0.6.0 types a choice question's criteria (ChoiceCriteria) as
-// an open string-keyed map with no documented size limit, and TypeSafe has not
-// published a per-question option cap either. 255 is a self-imposed batch size
-// for the two-step subgroup fallback below — the full range of a single
-// unsigned byte — not a vendor-confirmed ceiling.
-export const DECIDER_MAX_OPTIONS = 255;
+// The per-question option limit comes from data/kinds.json (a self-imposed batch size for the
+// two-step subgroup fallback below, not a vendor-confirmed ceiling).
+export { DECIDER_MAX_OPTIONS };
 // Keeps only the finite numbers of a response's probability map; anything else
 // is treated as no ranking at all.
 function numericEntries(value) {
