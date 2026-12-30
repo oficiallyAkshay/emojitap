@@ -4,7 +4,14 @@
 // `current` is assumed to already be the bot's own reactions (the adapter filters out any
 // reaction a human left); core never distinguishes a human's emoji from its own.
 const SURFACE_STATES = [
-    "queued", "running", "waiting_on_you", "waiting_on_others", "blocked", "stopped", "failed", "done",
+    "queued",
+    "running",
+    "waiting_on_you",
+    "waiting_on_others",
+    "blocked",
+    "stopped",
+    "failed",
+    "done",
 ];
 const isStringArray = (v) => Array.isArray(v) && v.every((x) => typeof x === "string");
 /** Checks a parsed Surface file and returns it typed; throws a TypeError naming the first fault. */
@@ -33,7 +40,10 @@ export function parseSurface(value) {
         fail("slots must be 1 or 2");
     if (v.glyphs !== undefined) {
         const g = v.glyphs;
-        if (typeof g !== "object" || g === null || Array.isArray(g) || !Object.values(g).every((x) => typeof x === "string")) {
+        if (typeof g !== "object" ||
+            g === null ||
+            Array.isArray(g) ||
+            !Object.values(g).every((x) => typeof x === "string")) {
             fail("glyphs must map names to strings");
         }
     }
