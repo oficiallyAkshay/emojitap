@@ -11,7 +11,6 @@ export const OPTIONS: readonly (readonly [name: string, glyph: string, subgroup:
   ["wave", "👋", "hand-fingers-open"],
   ["raised_back_of_hand", "🤚", "hand-fingers-open"],
   ["raised_hand_with_fingers_splayed", "🖐️", "hand-fingers-open"],
-  ["hand", "✋️", "hand-fingers-open"],
   ["spock-hand", "🖖", "hand-fingers-open"],
   ["rightwards_hand", "🫱", "hand-fingers-open"],
   ["leftwards_hand", "🫲", "hand-fingers-open"],
