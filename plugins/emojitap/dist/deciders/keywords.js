@@ -53,5 +53,5 @@ export function keywords(config) {
         }
         return { answer: "keep", reason: "chosen" };
     }
-    return { name: "keywords", limit: Number.POSITIVE_INFINITY, defaultDeadlineMs: 0, decide };
+    return { name: "keywords", defaultDeadlineMs: 0, decide };
 }

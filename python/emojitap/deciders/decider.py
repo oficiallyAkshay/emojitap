@@ -95,7 +95,6 @@ class ModelDecider:
     poster: Poster = post_json_with_deadline
 
     name: str = "decider"
-    limit: float = DECIDER_MAX_OPTIONS
     default_deadline_ms: float = 1000
 
     def _call_choice(

@@ -49,7 +49,6 @@ class KeywordsDecider:
     kinds: dict[str, str] = field(default_factory=lambda: dict(DEFAULT_KINDS))
 
     name: str = "keywords"
-    limit: float = float("inf")
     default_deadline_ms: float = 0
 
     def decide(self, req: DecideRequest) -> DecideResult:

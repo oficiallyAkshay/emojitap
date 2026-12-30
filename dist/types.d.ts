@@ -45,8 +45,6 @@ export type DecideResult = {
 };
 export interface Decider {
     name: string;
-    /** max options per call (Infinity if none) */
-    limit: number;
     defaultDeadlineMs: number;
     decide(req: DecideRequest): Promise<DecideResult>;
 }
