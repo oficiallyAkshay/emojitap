@@ -35,6 +35,8 @@ export interface SessionState {
   queuedCall?: string;
   /** Set once the model decider failed for good (no credit, key refused): no later step asks it again. */
   deciderFailed?: string;
+  /** The notice for that failure, kept until the next sync hook event shows it as a systemMessage. */
+  notice?: string;
 }
 
 /** emojitap's cache folder; the OpenCode plugin watches it too. */
@@ -118,8 +120,9 @@ function checkedState(raw: Record<string, unknown>): SessionState {
   if (isText(raw.lastPrefixedMessageId)) state.lastPrefixedMessageId = raw.lastPrefixedMessageId;
   if (isText(raw.call)) state.call = raw.call;
   if (isText(raw.queuedCall)) state.queuedCall = raw.queuedCall;
-  if (raw.deciderFailed === "out_of_credit" || raw.deciderFailed === "rejected")
+  if (raw.deciderFailed === "out_of_credit" || raw.deciderFailed === "rejected" || raw.deciderFailed === "settings")
     state.deciderFailed = raw.deciderFailed;
+  if (isText(raw.notice)) state.notice = raw.notice;
   return state;
 }
 

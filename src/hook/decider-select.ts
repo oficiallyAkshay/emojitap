@@ -1,22 +1,45 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { decider } from "../deciders/decider.ts";
 import { keywords } from "../deciders/keywords.ts";
 import { openaiStyle } from "../deciders/openai-style.ts";
 import type { Decider } from "../types.ts";
 import { loadSubgroups } from "./data.ts";
-import { cacheDir } from "./session-state.ts";
 
-/** Writes one line to stderr the first time a value is seen, remembered in the cache folder. */
-async function noticeOnce(name: string, line: string): Promise<void> {
-  const file = path.join(cacheDir(), `notice-${name.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 60)}`);
-  try {
-    await mkdir(cacheDir(), { recursive: true, mode: 0o700 });
-    await writeFile(file, "", { flag: "wx", mode: 0o600 });
-  } catch {
-    return; // already shown (or no cache folder): stay quiet
+/** A setting that keeps the chosen decider from working for the whole session. */
+export interface SettingsProblem {
+  message: string;
+}
+
+/**
+ * What is wrong with the decider settings, or undefined when they are fine: an unknown
+ * EMOJITAP_DECIDER name, or a missing key (decider) or URL or model (openai-style).
+ * The hook shows it once per session as a system message.
+ */
+export function settingsProblem(): SettingsProblem | undefined {
+  const name = process.env.EMOJITAP_DECIDER;
+  const use = "using the default emoji for this session";
+  switch (name) {
+    case "decider":
+      return process.env.EMOJITAP_DECIDER_API_KEY
+        ? undefined
+        : { message: `emojitap: EMOJITAP_DECIDER_API_KEY is missing, so the model decider is off; ${use}` };
+    case "openai-style": {
+      const missing = [
+        process.env.EMOJITAP_DECIDER_URL ? "" : "EMOJITAP_DECIDER_URL",
+        process.env.EMOJITAP_DECIDER_MODEL ? "" : "EMOJITAP_DECIDER_MODEL",
+      ].filter(Boolean);
+      return missing.length
+        ? { message: `emojitap: ${missing.join(" and ")} missing, so the model decider is off; ${use}` }
+        : undefined;
+    }
+    case undefined:
+    case "":
+    case "keywords":
+      return undefined;
+    default:
+      return {
+        message: `emojitap: EMOJITAP_DECIDER="${name}" is not a known decider (keywords, decider, openai-style); using keywords`,
+      };
   }
-  process.stderr.write(`${line}\n`);
 }
 
 /**
@@ -44,10 +67,6 @@ export async function selectDecider(): Promise<Decider> {
     case "keywords":
       return keywords({ keywords: {} });
     default:
-      await noticeOnce(
-        `decider-${process.env.EMOJITAP_DECIDER}`,
-        `emojitap: EMOJITAP_DECIDER="${process.env.EMOJITAP_DECIDER}" is not a known decider (keywords, decider, openai-style); using keywords`,
-      );
       return keywords({ keywords: {} });
   }
 }
