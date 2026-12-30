@@ -289,8 +289,8 @@ test("a 429 with no retry-after on every call rejects within the send timeout", 
 });
 
 test("GITHUB_REACTION_CONTENTS matches accepts in data/surfaces/github.json", () => {
-  const data = JSON.parse(
-    readFileSync(new URL("../data/surfaces/github.json", import.meta.url), "utf8"),
-  ) as { accepts: string[] };
+  const data = JSON.parse(readFileSync(new URL("../data/surfaces/github.json", import.meta.url), "utf8")) as {
+    accepts: string[];
+  };
   assert.deepEqual([...GITHUB_REACTION_CONTENTS].sort(), [...data.accepts].sort());
 });
