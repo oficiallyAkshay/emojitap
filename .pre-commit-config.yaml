@@ -51,3 +51,23 @@ repos:
         language: system
         types_or: [ts, tsx, javascript, json]
         stages: [pre-push]
+
+  # CI also runs knip (unused code) and check-dist (the shipped output matches
+  # a fresh build) in the node job. Both fail often as fix-up rounds, so they
+  # run here on push too. CI keeps both checks. Needs `npm ci` once.
+  - repo: local
+    hooks:
+      - id: knip
+        name: knip
+        entry: npm run --silent knip
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+      - id: check-dist
+        name: check-dist
+        entry: npm run --silent check-dist
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
