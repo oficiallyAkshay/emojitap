@@ -81,7 +81,10 @@ async function run(c: Case): Promise<unknown> {
       const cfg = c.args.cfg as Record<string, unknown>;
       const surface = loadSurface(cfg.surface);
       const liveCfg = { ...cfg, surface };
-      if (c.decider === "keywords") liveCfg.decider = realKeywordsDecider;
+      if (c.decider === "keywords") {
+        const table = c.args.keywords as Record<string, string[]> | undefined;
+        liveCfg.decider = table ? keywords({ keywords: table }) : realKeywordsDecider;
+      }
       else if (c.decider !== null) liveCfg.decider = stubDecider(c.decider);
       return react(
         c.args.event as Parameters<typeof react>[0],
