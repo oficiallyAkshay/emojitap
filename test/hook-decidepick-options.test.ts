@@ -22,7 +22,6 @@ async function withData<T>(fn: (dir: string) => Promise<T>): Promise<T> {
 function stub(answer: string, seen?: string[][]): Decider {
   return {
     name: "stub",
-    limit: Number.POSITIVE_INFINITY,
     defaultDeadlineMs: 0,
     decide: async (req) => {
       seen?.push(req.options);

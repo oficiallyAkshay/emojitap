@@ -149,9 +149,8 @@ def test_poster_receives_the_deadline_in_seconds() -> None:
     assert seen == [2.5]
 
 
-def test_limit_and_default_deadline_are_documented() -> None:
+def test_default_deadline_are_documented() -> None:
     decider = openai_style("https://example.test/v1/chat", "gpt-x")
-    assert decider.limit == 1000
     assert decider.default_deadline_ms == 10_000
     assert decider.name == "openai-style"
 
@@ -177,7 +176,6 @@ def test_request_carries_at_most_1000_enum_values_and_keeps_keep() -> None:
         return HttpResult(status=200, body=completion_body(json.dumps({"answer": "name0"})))
 
     decider = openai_style("https://example.test/v1/chat", "gpt-x", poster=poster)
-    assert decider.limit <= 1000
     assert decider.decide(request(options=options)) == DecideResult(answer="name0")
     values = sent["response_format"]["json_schema"]["schema"]["properties"]["answer"]["enum"]
     assert len(values) == 1000

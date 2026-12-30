@@ -212,8 +212,7 @@ def test_missing_api_key_is_an_error_without_calling_the_poster() -> None:
     assert decider.decide(request()) == DecideResult(answer="keep", reason="error")
 
 
-def test_limit_and_default_deadline_are_documented() -> None:
+def test_default_deadline_are_documented() -> None:
     decider = make_decider(api_key="test-key")
-    assert decider.limit == 255
     assert decider.default_deadline_ms == 1000
     assert decider.name == "decider"

@@ -310,7 +310,7 @@ test("a 404 shows one notice and the decider is asked once", async () => {
 });
 
 test("an answer outside the options gives no pick and no failure", async () => {
-  const off = { name: "off", limit: Infinity, defaultDeadlineMs: 0, decide: async () => ({ answer: "zzz" }) };
+  const off = { name: "off", defaultDeadlineMs: 0, decide: async () => ({ answer: "zzz" }) };
   const failures: string[] = [];
   const pick = await decidePick(off, "Read", {}, false, dataDir, (r) => failures.push(r));
   assert.equal(pick, undefined);

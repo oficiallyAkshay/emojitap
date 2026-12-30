@@ -230,9 +230,8 @@ test("missing an API key is an error without calling fetch", async () => {
   assert.deepEqual(result, { answer: "keep", reason: "error" });
 });
 
-test("limit and default deadline are documented", () => {
+test("default deadline are documented", () => {
   const decider = makeDecider({ apiKey: "test-key" });
-  assert.equal(decider.limit, 255);
   assert.equal(decider.defaultDeadlineMs, 1000);
   assert.equal(decider.name, "decider");
 });
