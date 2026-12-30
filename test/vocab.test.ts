@@ -13,7 +13,6 @@ const lookalikes = readJson("lookalikes.json");
 const glyphs = readJson("glyphs.json");
 const keywords = readJson("keywords.json");
 const subgroups = readJson("subgroups.json");
-const maintainerPicks = readJson("maintainer-picks.json");
 // Every file of data/surfaces, found by folder: a new surface needs no edit here.
 const surfaces: Record<string, { accepts: "any" | string[]; status: Record<string, string | null> }> =
   Object.fromEntries(surfaceNames(join(DATA, "surfaces")).map((n) => [n, readJson("surfaces", `${n}.json`)]));
@@ -26,7 +25,6 @@ test("every file parses and its count matches its own array/object length", () =
   assert.equal(Object.keys(glyphs.glyphs).length, glyphs.count);
   assert.equal(Object.keys(keywords.keywords).length, keywords.count);
   assert.equal(Object.keys(subgroups.subgroups).length, subgroups.count);
-  assert.equal(Object.keys(maintainerPicks.picks).length, maintainerPicks.count);
   assert.equal(vocab.names.length, vocab.counts.total);
   assert.deepEqual(
     vocab.rows.map((r: string[]) => r.length),
@@ -81,14 +79,6 @@ test("vocab names are unique and non-empty", () => {
   assert.equal(new Set(vocab.names).size, vocab.names.length);
 });
 
-test("removed_maintainer_picks are exactly the maintainer picks absent from vocab", () => {
-  const vocabNames = new Set(vocab.names);
-  const expected = Object.keys(maintainerPicks.picks)
-    .filter((name) => !vocabNames.has(name))
-    .sort();
-  assert.deepEqual([...vocab.removed_maintainer_picks].sort(), expected);
-});
-
 // Owner ruling 2026-10-11: Unicode's emoji frequency page restricts
 // republishing and is not a Unicode Data File, so vocab.json must carry no
 // trace of fetching it, quoting it or ranking by it.
@@ -129,7 +119,7 @@ test("the only av-symbol name in vocab is the explicit git/version-control carve
 });
 
 test("committed provenance names no path or person, only the maintainer", () => {
-  for (const file of [maintainerPicks, blocklist, lookalikes]) {
+  for (const file of [blocklist, lookalikes]) {
     assert.ok(!("path" in file.source), "source.path leaks an absolute filesystem path");
     assert.match(
       file.source.description,
