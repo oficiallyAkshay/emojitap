@@ -90,7 +90,7 @@ const TOOL_KIND_BY_LOWERCASE = new Map(Object.entries(KINDS.tools).map(([name, k
 // any other unrecognized tool, its "think" kind would queue a pick ahead of the real
 // tool's, and the next reply would show ToolSearch's glyph instead of the step it was
 // actually about — observed live as a WebFetch/WebSearch step prefixed with 🤔.
-const IGNORED_TOOLS = new Set(["ToolSearch"]);
+export const IGNORED_TOOLS = new Set(["ToolSearch"]);
 /** True for a tool call that never represents a step shown to the user (see IGNORED_TOOLS). */
 export function isIgnoredTool(toolName) {
     return IGNORED_TOOLS.has(redactToolName(toolName));

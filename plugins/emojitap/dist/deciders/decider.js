@@ -12,7 +12,7 @@ const DEFAULT_BASE_URL = "https://api.typesafe.ai";
 // published a per-question option cap either. 255 is a self-imposed batch size
 // for the two-step subgroup fallback below — the full range of a single
 // unsigned byte — not a vendor-confirmed ceiling.
-const DECIDER_MAX_OPTIONS = 255;
+export const DECIDER_MAX_OPTIONS = 255;
 // Keeps only the finite numbers of a response's probability map; anything else
 // is treated as no ranking at all.
 function numericEntries(value) {
