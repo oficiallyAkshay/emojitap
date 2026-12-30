@@ -23,9 +23,8 @@ export function stepText(tool: string, input: Record<string, unknown>): string {
 export function stepFor(tool: string, input: Record<string, unknown>): Step | null {
   if (isIgnoredTool(tool)) return null;
   const step = redactStep(tool, input);
-  const kind = step.kind.startsWith("shell:")
-    ? (PROGRAM_KINDS[step.detail] ?? "shell")
-    : (step.kind as Kind); // step.kind already follows the library's case-insensitive tool lookup
+  // step.kind already follows the library's case-insensitive tool lookup.
+  const kind = step.kind.startsWith("shell:") ? (PROGRAM_KINDS[step.detail] ?? "shell") : (step.kind as Kind);
   // The words are the hook's own (kindLabel), so the thinking line and the title never disagree.
   const words = kindLabel(step);
   return { glyph: KIND_GLYPHS[kind], label: words[0].toUpperCase() + words.slice(1), kind };
