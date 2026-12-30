@@ -35,9 +35,9 @@ export async function decidePick(decider, toolName, toolInput, hasPriorPick, dat
     const result = await askDecider(decider, options, context, decider.defaultDeadlineMs, step.kind);
     const answer = acceptAnswer(result, baseOptions, TERMINAL_SURFACE, glyphMap);
     if (answer === null) {
-        const reason = "reason" in result ? result.reason : "invalid";
-        if (reason !== "chosen")
-            onFailure?.(reason);
+        // A decider's own failure is reported; an answer off the list, with no reason, is a plain keep.
+        if ("reason" in result && result.reason !== "chosen")
+            onFailure?.(result.reason);
         return undefined;
     }
     const glyph = glyphMap[answer];
