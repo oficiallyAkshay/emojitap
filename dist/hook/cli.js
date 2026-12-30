@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { VERSION } from "../index.js";
 import { isOtherAgent, runAgentHook, runAgentStatusline, text } from "./agents.js";
 import { loadGlyphs } from "./data.js";
-import { selectDecider, settingsProblem } from "./decider-select.js";
+import { isModelDecider, selectDecider, settingsProblem } from "./decider-select.js";
 import { eventState, isAgent } from "./events.js";
 import { acquirePickLock, cachePick, clearAgentMarks, clearSessionState, dequeuePick, enqueuePick, markAgent, pruneStaleSessions, readCachedPick, readSessionState, runningAgents, STATE_LOCK_HOLD_MS, startCall, updateSessionState, } from "./session-state.js";
 import { statusDisplay } from "./status.js";
@@ -185,7 +185,7 @@ export async function runHook(agent, raw, dataDir) {
     // failed `ls` with no prefix at all instead of the folder glyph). No race against
     // the async `pick` command (plugins/emojitap/hooks/hooks.json's PreToolUse entry),
     // which handles only a slower, network-backed decider
-    // (EMOJITAP_DECIDER=decider|openai-style) and always no-ops for the zero-deadline
+    // (a model decider) and always no-ops for the zero-deadline
     // default this fast path handles, regardless of which event fires it.
     const decider = eventName === "PostToolUse" || eventName === "PostToolUseFailure" ? await selectDecider() : undefined;
     const seedsPick = decider !== undefined && decider.defaultDeadlineMs === 0;
@@ -247,7 +247,7 @@ export async function runHook(agent, raw, dataDir) {
  * under the default keywords decider no pick process starts at all.
  */
 export function startModelPick(raw, decider, spawnPick = spawn) {
-    if (decider !== "decider" && decider !== "openai-style")
+    if (!isModelDecider(decider))
         return false;
     try {
         const child = spawnPick(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), "pick"], {
