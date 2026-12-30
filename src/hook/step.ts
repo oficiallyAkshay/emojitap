@@ -1,4 +1,4 @@
-import { funOptions } from "../core.ts";
+import { acceptAnswer, askDecider, funOptions } from "../core.ts";
 import { keywords } from "../deciders/keywords.ts";
 import type { Decider } from "../types.ts";
 import { loadGlyphs, loadVocabNames } from "./data.ts";
@@ -11,6 +11,9 @@ import { TERMINAL_SURFACE } from "./status.ts";
 
 /** A reason a model decider will keep failing for the rest of the session: no credit, or a refused key. */
 export type PermanentFailure = "out_of_credit" | "rejected";
+
+/** Why a decider gave no pick: a failure, never a deliberate keep or an off-list answer. */
+export type FailureReason = PermanentFailure | "error" | "timeout" | "invalid";
 
 /** The one line a user sees when the chosen model decider fails for good. */
 export function failureNotice(reason: PermanentFailure): string {
@@ -31,7 +34,7 @@ export async function decidePick(
   toolInput: Record<string, unknown> | undefined,
   hasPriorPick: boolean,
   dataDir?: string,
-  onFailure?: (reason: PermanentFailure) => void,
+  onFailure?: (reason: FailureReason) => void,
 ): Promise<Pick | undefined> {
   // A tool that only loads other tools (ToolSearch) is never the step a reply is about;
   // deciding and queuing a pick for it would jump the queue ahead of the real tool's pick
@@ -43,23 +46,18 @@ export async function decidePick(
   const baseOptions = funOptions(TERMINAL_SURFACE, vocab, { glyphs: glyphMap });
   const options = hasPriorPick ? [...baseOptions, "keep"] : baseOptions;
 
-  const result = await decider.decide({
-    question: "Pick one emoji for this coding step.",
-    options,
-    context: `${step.tool} ${step.detail}`.trim(),
-    kind: step.kind,
-    deadlineMs: decider.defaultDeadlineMs,
-  });
-  if (result.answer === "keep") {
-    const reason = "reason" in result ? result.reason : undefined;
-    if (reason === "out_of_credit" || reason === "rejected") onFailure?.(reason);
+  // askDecider turns a throw into keep with reason "error", so a failing decider never reaches the hook.
+  const context = `${step.tool} ${step.detail}`.trim();
+  const result = await askDecider(decider, options, context, decider.defaultDeadlineMs, step.kind);
+  const answer = acceptAnswer(result, baseOptions, TERMINAL_SURFACE, glyphMap);
+  if (answer === null) {
+    const reason = result.answer === "keep" ? result.reason : "invalid";
+    if (reason !== "chosen") onFailure?.(reason);
     return undefined;
   }
-
-  if (!baseOptions.includes(result.answer)) return undefined;
-  const glyph = glyphMap[result.answer];
+  const glyph = glyphMap[answer];
   if (!glyph) return undefined;
-  return { name: result.answer, glyph, label: kindLabel(step) };
+  return { name: answer, glyph, label: kindLabel(step) };
 }
 
 // Computes the kind-based placeholder a step-start event shows immediately, before any
