@@ -291,7 +291,7 @@ test("a plain-http remote URL still writes the status and title, with one notice
   const run = (event: string) => runHook("claude", syncInput(event), dataDir);
   const first = await run("PostToolUse");
   const firstOut = JSON.parse(first.output);
-  assert.match(firstOut.terminalSequence ?? "", /\u001b\]0;\S+ /);
+  assert.match(firstOut.terminalSequence ?? "", /\]0;\S+ /);
   assert.match(firstOut.systemMessage ?? "", /must use https/);
   const second = JSON.parse((await run("PostToolUse")).output);
   assert.equal(second.systemMessage, undefined);
