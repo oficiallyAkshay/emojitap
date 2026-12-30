@@ -30,7 +30,7 @@
     "provenance": true
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && node scripts/build-plugin.mjs && node scripts/build-site.mjs",
+    "build": "rm -rf dist && tsc -p tsconfig.json && node scripts/build-plugin.mjs && node scripts/build-site.mjs",
     "lint": "biome check .",
     "test": "node --test --experimental-strip-types 'test/**/*.test.ts'",
     "coverage": "node --test --experimental-strip-types --experimental-test-coverage --test-coverage-lines=70 --test-coverage-branches=70 --test-coverage-functions=70 --test-coverage-exclude='test/**' 'test/**/*.test.ts'",
