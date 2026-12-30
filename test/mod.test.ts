@@ -512,3 +512,9 @@ test("the mod stops asking after a 402 and shows its notice once", async () => {
   const { FAILURE_NOTICES } = await import("../mods/emojitap/hooks/notice.ts");
   assert.equal(words.filter((w) => w === FAILURE_NOTICES.out_of_credit).length, 1);
 });
+
+test("the mod reads a tool's kind with the library's case rule, and keys MCP tools apart", () => {
+  assert.equal(stepFor("READ", { file_path: "a.ts" })?.kind, "read");
+  assert.equal(isDelegation("task"), true);
+  assert.notEqual(pickKey("mcp__a__list_events", {}), pickKey("mcp__b__create_event", {}));
+});
