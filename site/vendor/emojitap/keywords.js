@@ -19,7 +19,12 @@ function escapeRegExp(word) {
     return word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 function containsWholeWord(text, phrase) {
-    const pattern = new RegExp(`\\b${escapeRegExp(phrase.toLowerCase())}\\b`);
+    const word = phrase.toLowerCase();
+    // \b only holds between a word character and a non-word one, so it can never match
+    // next to a symbol ("a+", "on!"): ask for it only on the sides that are word characters.
+    const start = /^\w/.test(word) ? "\\b" : "";
+    const end = /\w$/.test(word) ? "\\b" : "";
+    const pattern = new RegExp(`${start}${escapeRegExp(word)}${end}`);
     return pattern.test(text);
 }
 // A kind lookup matches the full string first ("shell:npm"), then the part
