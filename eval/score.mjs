@@ -107,7 +107,7 @@ export function buildReport({ seed, frozen, vsBaseline, vsKeywords, picks, switc
 
 Question: are emojitap's fun picks on the decider at least as good as the baseline picker's picks?
 
-Frozen inputs (sha256, see eval/frozen.json): set.json \`${frozen.sha256.set}\`, decider prompt \`${frozen.sha256.prompt}\`, vocab.json \`${frozen.sha256.vocab}\`. Set seed: ${seed} (eval/make-set.mjs). Earlier runs: eval/REPORT-run*.md.
+Frozen inputs (sha256, see eval/frozen.json): set.json \`${frozen.sha256.set}\`, decider prompt \`${frozen.sha256.prompt}\`, vocab.json \`${frozen.sha256.vocab}\`. Set seed: ${seed} (eval/make-set.mjs).
 
 ## Results
 

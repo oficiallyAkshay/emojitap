@@ -20,16 +20,9 @@ Install the plugin from this repository's marketplace:
 ```
 
 This wires every hook event to `emojitap hook claude`, plus an async `emojitap pick` on
-`PreToolUse` for a per-step emoji. The hook list is in `docs/guides/claude-code.md`.
+`PreToolUse` for a per-step emoji.
 
-To also show the current state in your terminal's status line, add to your own
-`settings.json`:
-
-```json
-{
-  "statusLine": { "type": "command", "command": "emojitap statusline" }
-}
-```
+The hook list and the status line setting are in `docs/guides/claude-code.md`.
 
 ## Other coding agents
 
