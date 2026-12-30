@@ -10,8 +10,8 @@
 //   kind, so these tables are the whole of its pick there.
 
 import type { Step } from "../types";
-import { KIND_GLYPHS, type Kind, PROGRAM_KINDS, TOOL_KINDS } from "./kinds.ts";
-import { isIgnoredTool, kindLabel, redactStep, redactToolName } from "./redact.ts";
+import { KIND_GLYPHS, type Kind, PROGRAM_KINDS } from "./kinds.ts";
+import { isIgnoredTool, kindLabel, redactStep } from "./redact.ts";
 
 /** What a model decider reads of a call, the hook's own text for it: "Bash sleep", "Read ts". */
 export function stepText(tool: string, input: Record<string, unknown>): string {
@@ -25,7 +25,7 @@ export function stepFor(tool: string, input: Record<string, unknown>): Step | nu
   const step = redactStep(tool, input);
   const kind = step.kind.startsWith("shell:")
     ? (PROGRAM_KINDS[step.detail] ?? "shell")
-    : (TOOL_KINDS[step.tool] ?? "think");
+    : (step.kind as Kind); // step.kind already follows the library's case-insensitive tool lookup
   // The words are the hook's own (kindLabel), so the thinking line and the title never disagree.
   const words = kindLabel(step);
   return { glyph: KIND_GLYPHS[kind], label: words[0].toUpperCase() + words.slice(1), kind };
@@ -71,7 +71,7 @@ const DELEGATE_GLYPH = KIND_GLYPHS.delegate;
 
 /** True for a call that starts an agent (Agent, Task). */
 export function isDelegation(tool: string): boolean {
-  return TOOL_KINDS[redactToolName(tool)] === "delegate";
+  return redactStep(tool, {}).kind === "delegate";
 }
 
 /**
