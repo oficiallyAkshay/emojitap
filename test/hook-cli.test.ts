@@ -358,9 +358,18 @@ test("runPick with print prints nothing when there is no model pick to show", as
 });
 
 test("`emojitap pick --print` prints the model's pick from the command line", async () => {
-  const server = createServer((_req, res) =>
-    res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ answer: "test_tube" }) } }] })),
-  );
+  // The real vocabulary is longer than one request can offer, so the stand-in answers with
+  // the first option it is offered rather than a fixed one.
+  let answered = "";
+  const server = createServer((req, res) => {
+    let raw = "";
+    req.on("data", (chunk) => (raw += chunk));
+    req.on("end", () => {
+      const offered: string[] = JSON.parse(raw).response_format.json_schema.schema.properties.answer.enum;
+      answered = offered.find((name) => name !== "keep") ?? "";
+      res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ answer: answered }) } }] }));
+    });
+  });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address() as AddressInfo;
   try {
@@ -382,7 +391,11 @@ test("`emojitap pick --print` prints the model's pick from the command line", as
         JSON.stringify({ session_id: "cli-print", tool_name: "Bash", tool_input: { command: "pytest" } }),
       );
     });
-    assert.deepEqual(JSON.parse(stdout), { name: "test_tube", glyph: "🧪", label: "running pytest" });
+    const printed = JSON.parse(stdout);
+    assert.ok(answered);
+    assert.equal(printed.name, answered);
+    assert.equal(printed.label, "running pytest");
+    assert.ok(printed.glyph);
   } finally {
     server.close();
   }

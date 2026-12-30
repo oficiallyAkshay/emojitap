@@ -6,5 +6,4 @@ export interface OpenAiStyleConfig {
     glyphs?: Record<string, string>;
     fetchImpl?: typeof fetch;
 }
-export declare const OPENAI_MAX_ENUM_VALUES = 1000;
 export declare function openaiStyle(config: OpenAiStyleConfig): Decider;
