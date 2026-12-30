@@ -100,5 +100,5 @@ Rules the core enforces:
 
 ## 5. Environment variables (coding-agent hooks)
 
-`EMOJITAP_DECIDER` = `keywords` (default) | `decider` | `openai-style`; `EMOJITAP_DECIDER_API_KEY`; `EMOJITAP_DECIDER_URL`,
-`EMOJITAP_DECIDER_KEY`, `EMOJITAP_DECIDER_MODEL`. A common key such as `OPENAI_API_KEY` alone never turns a model on.
+`EMOJITAP_DECIDER` = `keywords` (default) | `decider` | `openai-style`. The variables each one
+needs are listed once, in `docs/reference/cli.md`. A common key such as `OPENAI_API_KEY` alone never turns a model on.
