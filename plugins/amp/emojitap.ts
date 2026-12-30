@@ -26,6 +26,10 @@ export default function (amp: PluginAPI) {
       .catch(() => {});
   };
 
+  // No session.end: Amp's plugin API (PluginEventMap: session.start, tool.call, tool.result,
+  // agent.start, agent.end, changes.prompt) documents no event for a thread ending, so this
+  // plugin cannot send one. Its session files are cleared by emojitap's age sweep (files
+  // over 7 days old, removed on the next write), not by the host.
   // tool.call is not used: its handler must return an action, and the docs do not say
   // whether `allow` skips Amp's own permission prompt. These handlers return nothing,
   // which tool.result and agent.end accept as "no change".
