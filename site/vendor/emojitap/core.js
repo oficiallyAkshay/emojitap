@@ -102,6 +102,8 @@ export function funOps(pick, current, surface, opts) {
  * A surface with fun=false offers nothing — its whole usable set belongs to status.
  */
 export function funOptions(surface, vocab, opts) {
+    if (surface.accepts !== "any" && !isStringArray(surface.accepts))
+        throw new TypeError('invalid surface: accepts must be "any" or a list of names');
     if (!surface.fun)
         return [];
     const statusMap = mergeStatusMap(surface, opts?.statusMap);
