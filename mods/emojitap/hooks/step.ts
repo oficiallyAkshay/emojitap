@@ -10,6 +10,7 @@
 //   kind, so these tables are the whole of its pick there.
 
 import type { Step } from "../types";
+import { IGNORED_TOOLS } from "./constants.ts";
 import { KIND_GLYPHS, type Kind, PROGRAM_KINDS, TOOL_KINDS } from "./kinds.ts";
 import { redactDetail, redactShellCommand, redactToolName } from "./redact.ts";
 
@@ -30,9 +31,6 @@ const LABELS: Record<Kind, string | null> = {
   plan: "Planning",
 };
 
-// ToolSearch only loads another tool; the step is the tool it loads, so the line keeps
-// showing the step before it.
-const IGNORED_TOOLS = new Set(["ToolSearch"]);
 /**
  * The key a model pick is reused under for the session: the step's kind and redacted
  * detail ("read ts"), so 40 agents reading .ts files cost one pick, as the hook's own
