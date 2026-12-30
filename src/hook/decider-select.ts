@@ -4,6 +4,14 @@ import { openaiStyle } from "../deciders/openai-style.ts";
 import type { Decider } from "../types.ts";
 import { loadSubgroups } from "./data.ts";
 
+/** Every EMOJITAP_DECIDER name; the model deciders are the ones after "keywords". */
+export const DECIDER_NAMES = ["keywords", "decider", "openai-style"] as const;
+
+/** True for a decider that calls a model, so a pick process is worth starting. */
+export function isModelDecider(name: string | undefined): boolean {
+  return name !== undefined && DECIDER_NAMES.indexOf(name as (typeof DECIDER_NAMES)[number]) > 0;
+}
+
 /** A setting that keeps the chosen decider from working for the whole session. */
 export interface SettingsProblem {
   message: string;
@@ -44,7 +52,7 @@ export function settingsProblem(): SettingsProblem | undefined {
       return undefined;
     default:
       return {
-        message: `emojitap: EMOJITAP_DECIDER="${name}" is not a known decider (keywords, decider, openai-style); using keywords`,
+        message: `emojitap: EMOJITAP_DECIDER="${name}" is not a known decider (${DECIDER_NAMES.join(", ")}); using keywords`,
       };
   }
 }
@@ -86,10 +94,6 @@ export async function selectDecider(): Promise<Decider> {
       } catch {
         return keywords({ keywords: {} });
       }
-    case undefined:
-    case "":
-    case "keywords":
-      return keywords({ keywords: {} });
     default:
       return keywords({ keywords: {} });
   }

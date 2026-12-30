@@ -6,7 +6,7 @@ import { VERSION } from "../index.ts";
 import type { Decider } from "../types.ts";
 import { isOtherAgent, runAgentHook, runAgentStatusline, text } from "./agents.ts";
 import { loadGlyphs } from "./data.ts";
-import { selectDecider, settingsProblem } from "./decider-select.ts";
+import { isModelDecider, selectDecider, settingsProblem } from "./decider-select.ts";
 import { eventState, isAgent } from "./events.ts";
 import {
   acquirePickLock,
@@ -224,7 +224,7 @@ export async function runHook(
   // failed `ls` with no prefix at all instead of the folder glyph). No race against
   // the async `pick` command (plugins/emojitap/hooks/hooks.json's PreToolUse entry),
   // which handles only a slower, network-backed decider
-  // (EMOJITAP_DECIDER=decider|openai-style) and always no-ops for the zero-deadline
+  // (a model decider) and always no-ops for the zero-deadline
   // default this fast path handles, regardless of which event fires it.
   const decider =
     eventName === "PostToolUse" || eventName === "PostToolUseFailure" ? await selectDecider() : undefined;
@@ -304,7 +304,7 @@ export function startModelPick(
   decider: string | undefined,
   spawnPick: typeof spawn = spawn,
 ): boolean {
-  if (decider !== "decider" && decider !== "openai-style") return false;
+  if (!isModelDecider(decider)) return false;
   try {
     const child = spawnPick(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), "pick"], {
       detached: true,
