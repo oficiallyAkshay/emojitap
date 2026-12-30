@@ -325,7 +325,13 @@ describe("react", () => {
       return { answer: "keep", reason: "chosen" };
     });
     await react({ text: "x" }, [], { surface: twoSlot, mode: "fun", decider, vocab: ["rocket"] });
-    await react({ text: "x" }, [], { surface: twoSlot, mode: "fun", decider, vocab: ["rocket"], deadlineMs: 42 });
+    await react({ text: "x" }, [], {
+      surface: twoSlot,
+      mode: "fun",
+      decider,
+      vocab: ["rocket"],
+      deadlineMs: 42,
+    });
     assert.deepEqual(seen, [decider.defaultDeadlineMs, 42]);
   });
 
