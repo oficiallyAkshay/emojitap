@@ -62,7 +62,7 @@ The decider variables are listed once, in the [CLI reference](docs/reference/cli
   secret, a fine-grained token scoped to this repository, with Contents write and
   Administration read.
 - `repo-health.yml`: a weekly (Monday) OpenSSF Scorecard audit of this repository, also runnable by hand
-  from the Actions tab. The JSON report is kept for 90 days as the `scorecard` run artifact.
+  from the Actions tab. A check below its pass mark appears as a code scanning alert, and the SARIF report is kept for 90 days as the `scorecard` run artifact.
 
 ## Badge recipes
 

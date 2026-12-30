@@ -14,4 +14,10 @@ describe("repo-health workflow", () => {
     assert.ok(uses.length > 0);
     for (const u of uses) assert.match(u, /@[0-9a-f]{40}$/);
   });
+  test("reports failing checks as code scanning alerts", () => {
+    assert.match(file, /results_format: sarif/);
+    assert.match(file, /security-events: write/);
+    assert.match(file, /github\/codeql-action\/upload-sarif@/);
+    assert.match(file, /sarif_file: scorecard\.sarif/);
+  });
 });
