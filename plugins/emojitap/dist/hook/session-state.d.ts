@@ -5,16 +5,11 @@ export interface Pick {
 }
 export interface SessionState {
     /**
-     * Picks decided but not yet shown on a message, oldest first (appended on each
-     * step's PostToolUse, so the order is true completion order). A message shows only
-     * the LAST entry — the most recently completed tool — and clears the rest: a step's
-     * PostToolUse hook can decide and queue its pick before an earlier step's message has
-     * actually been displayed (confirmed live, 2026-10-11: MessageDisplay for one step's
-     * text can be dispatched after PostToolUse for the step that follows it already ran),
-     * and a reply that follows several tools must show the one that finished most
-     * recently, not the one queued first (see runHook's PostToolUse comment in cli.ts).
+     * The newest pick decided but not yet shown on a message. A late pick for a step the
+     * main agent has moved past never replaces it. A reply shows it, or lastPick when
+     * there is none, and clears it.
      */
-    pickQueue?: Pick[];
+    pendingPick?: Pick;
     /** The last pick actually shown, reused when a message has no new pick queued (no
      * tool completed since the last message was shown). */
     lastPick?: Pick;

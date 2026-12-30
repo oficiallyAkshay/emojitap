@@ -66,8 +66,8 @@ const isText = (value) => typeof value === "string";
 /** Keeps only the fields of a parsed state file that have the right shape; a bad field is dropped. */
 function checkedState(raw) {
     const state = {};
-    if (Array.isArray(raw.pickQueue))
-        state.pickQueue = raw.pickQueue.filter(isPick);
+    if (isPick(raw.pendingPick))
+        state.pendingPick = raw.pendingPick;
     if (isPick(raw.lastPick))
         state.lastPick = raw.lastPick;
     const status = raw.status;
