@@ -54,6 +54,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      - name: Refuse unless the run is on a release tag
+        run: |
+          case "$GITHUB_REF" in
+            refs/tags/v*) ;;
+            *) echo "refused: $GITHUB_REF is not a release tag (refs/tags/v*)"; exit 1 ;;
+          esac
       - name: Refuse unless the dispatched commit is this commit
         env:
           DISPATCHED: ${{ inputs.commit }}
