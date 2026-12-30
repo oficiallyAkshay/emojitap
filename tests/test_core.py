@@ -340,3 +340,9 @@ def test_python_port_status_ops_match_the_node_package() -> None:
     assert status_ops("done", ["running"], TWO_SLOT) == Ops(
         add=["white_check_mark"], remove=["running"]
     )
+
+
+def test_fun_options_refuses_a_mistyped_accepts() -> None:
+    bad = {**TWO_SLOT, "accepts": "all"}
+    with pytest.raises(ValueError, match="invalid surface: accepts"):
+        fun_options(bad, ["tada"])  # type: ignore[arg-type]

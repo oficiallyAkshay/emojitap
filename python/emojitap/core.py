@@ -102,6 +102,9 @@ def fun_options(
     the surface accepts. A surface with fun=False offers nothing — its whole usable set belongs
     to status.
     """
+    accepts = surface["accepts"]
+    if accepts != "any" and not (isinstance(accepts, list) and all(isinstance(x, str) for x in accepts)):
+        raise ValueError('invalid surface: accepts must be "any" or a list of names')
     if not surface["fun"]:
         return []
 
@@ -118,7 +121,6 @@ def fun_options(
         and not (glyph_map.get(name) and glyph_map[name] in status_glyphs)
     ]
 
-    accepts = surface["accepts"]
     if accepts == "any":
         return pool
     accepts_set = set(accepts)
