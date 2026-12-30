@@ -157,7 +157,7 @@ test("SessionEnd forgets every agent and every cached pick of the session", asyn
   await runPick(pickFor(1, READ), dataDir);
   await hook({ hook_event_name: "SessionEnd" });
   assert.equal(await runningAgents("s"), 0);
-  assert.equal(await readCachedPick("s", "read ts"), undefined);
+  assert.equal(await readCachedPick("s", "read Read ts"), undefined);
 });
 
 test("a subagent that needs you still shows on the title", async () => {
@@ -228,7 +228,7 @@ test("a subagent's model pick is cached but never shown as the main step", async
   const state = await readSessionState("s");
   assert.equal(state.status?.label, "searching");
   assert.deepEqual(state.pickQueue ?? [], []);
-  assert.equal((await readCachedPick("s", "read ts"))?.glyph, "📖");
+  assert.equal((await readCachedPick("s", "read Read ts"))?.glyph, "📖");
 });
 
 test("a main pick that lands after the main agent moved on is queued but not shown", async () => {

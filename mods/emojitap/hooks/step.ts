@@ -39,7 +39,7 @@ const IGNORED_TOOLS = new Set(["ToolSearch"]);
  * picks are keyed (src/hook/step.ts).
  */
 export function pickKey(tool: string, input: Record<string, unknown>): string {
-  return `${stepFor(tool, input)?.kind ?? "think"} ${redactDetail(input)}`;
+  return `${stepFor(tool, input)?.kind ?? "think"} ${redactToolName(tool)} ${redactDetail(input)}`;
 }
 
 /** What a model decider reads of a call, the hook's own text for it: "Bash sleep", "Read ts". */
