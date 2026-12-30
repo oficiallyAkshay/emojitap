@@ -80,10 +80,12 @@ def _shortlist(
         reverse=True,
     )
     order = ranked or [choice]
+    # keep is the model's way to say "none of these", so it stays whichever group is chosen.
+    has_keep = any("keep" in names for names in groups.values())
     result: list[str] = []
     for group in order:
-        result.extend(groups.get(group, []))
-    return result[:limit]
+        result.extend(name for name in groups.get(group, []) if name != "keep")
+    return [*result[: limit - 1], "keep"] if has_keep else result[:limit]
 
 
 @dataclass

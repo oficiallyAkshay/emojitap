@@ -122,6 +122,39 @@ test("a subgroup choice that was not offered is invalid", async () => {
   assert.equal(bodies.length, 1);
 });
 
+test("a subgroup choice named after an Object prototype property is invalid", async () => {
+  const groupResponse = structuredClone(fixture("subgroup-step-response.json"));
+  groupResponse.answers.pick.choice = "constructor";
+  const { result, bodies } = await twoStep(groupResponse);
+  assert.deepEqual(result, { answer: "keep", reason: "invalid" });
+  assert.equal(bodies.length, 1);
+});
+
+test("keep stays in the second step whichever subgroup is chosen", async () => {
+  const { subgroups, options } = threeGroups();
+  const bodies: Body[] = [];
+  const decider = makeDecider({
+    apiKey: "test-key",
+    subgroups,
+    fetchImpl: async (_url, init) => {
+      bodies.push(JSON.parse((init as RequestInit).body as string));
+      return jsonResponse(
+        bodies.length === 1
+          ? {
+              answers: {
+                pick: { type: "choice", choice: "travel-places", probabilities: { "travel-places": 1 } },
+              },
+            }
+          : fixture("narrowed-step-response.json"),
+      );
+    },
+  });
+  await decider.decide(request({ options: [...options, "keep"] }));
+  const labels = Object.keys(bodies[1].questions.pick.criteria);
+  assert.ok(labels.includes("keep"));
+  assert.ok(labels.length <= 255);
+});
+
 test("the model explicitly choosing the offered keep option is chosen, not a bare answer", async () => {
   const decider = makeDecider({
     apiKey: "test-key",
