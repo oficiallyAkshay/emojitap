@@ -3,7 +3,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
-import { runPick } from "../src/hook/cli.ts";
+import { runHook, runPick } from "../src/hook/cli.ts";
 import { selectDecider } from "../src/hook/decider-select.ts";
 import { writeSessionState } from "../src/hook/session-state.ts";
 import { pickKey } from "../src/hook/step.ts";
@@ -15,6 +15,8 @@ const saved = {
   cache: process.env.XDG_CACHE_HOME,
   decider: process.env.EMOJITAP_DECIDER,
   url: process.env.EMOJITAP_DECIDER_URL,
+  key: process.env.EMOJITAP_DECIDER_API_KEY,
+  model: process.env.EMOJITAP_DECIDER_MODEL,
   fetch: globalThis.fetch,
   stderr: process.stderr.write,
 };
@@ -27,6 +29,8 @@ beforeEach(async () => {
   cacheRoot = await mkdtemp(path.join(os.tmpdir(), "emojitap-cache-"));
   process.env.XDG_CACHE_HOME = cacheRoot;
   process.env.EMOJITAP_DECIDER_URL = "http://localhost:9/v1";
+  process.env.EMOJITAP_DECIDER_MODEL = "m";
+  process.env.EMOJITAP_DECIDER_API_KEY = "k";
   notices = [];
   process.stderr.write = ((chunk: string) => {
     notices.push(String(chunk));
@@ -41,6 +45,8 @@ afterEach(async () => {
     ["XDG_CACHE_HOME", saved.cache],
     ["EMOJITAP_DECIDER", saved.decider],
     ["EMOJITAP_DECIDER_URL", saved.url],
+    ["EMOJITAP_DECIDER_API_KEY", saved.key],
+    ["EMOJITAP_DECIDER_MODEL", saved.model],
   ] as const) {
     if (value === undefined) delete process.env[name];
     else process.env[name] = value;
@@ -79,29 +85,70 @@ test("two MCP tools each ask the model once", async () => {
   assert.equal(model.asked, 2);
 });
 
-test("a 402 gives one notice and no retry on the next step", async () => {
+const syncInput = (event: string) =>
+  JSON.stringify({ session_id: "s", hook_event_name: event, tool_name: "Read", tool_input: {} });
+
+async function messages(...events: string[]): Promise<(string | undefined)[]> {
+  const out: (string | undefined)[] = [];
+  for (const event of events) {
+    const { output } = await runHook("claude", syncInput(event), dataDir);
+    out.push(JSON.parse(output).systemMessage);
+  }
+  return out;
+}
+
+test("a 402 shows one system message on the next sync event and no retry", async () => {
   await startSession();
   const model = stub(402);
   await runPick(pickInput("1", "Read"), dataDir);
   await runPick(pickInput("2", "Edit"), dataDir);
-  await runPick(pickInput("3", "Grep"), dataDir);
   assert.equal(model.asked, 1);
-  assert.equal(notices.filter((n) => n.includes("out of credit")).length, 1);
+  const [first, second] = await messages("PostToolUse", "PostToolUse");
+  assert.match(first ?? "", /out of credit/);
+  assert.equal(second, undefined);
+  assert.equal(notices.length, 0);
 });
 
-test("a refused key gives one notice and no retry", async () => {
+test("a refused key shows one system message", async () => {
   await startSession();
-  const model = stub(401);
+  stub(401);
+  await runPick(pickInput("1", "Read"), dataDir);
+  const [first, second] = await messages("UserPromptSubmit", "PostToolUse");
+  assert.match(first ?? "", /key was refused/);
+  assert.equal(second, undefined);
+});
+
+test("an unknown EMOJITAP_DECIDER shows one system message naming it and the known deciders", async () => {
+  await startSession();
+  process.env.EMOJITAP_DECIDER = "opnai-style";
+  const [first, second] = await messages("PostToolUse", "PostToolUse");
+  assert.match(first ?? "", /opnai-style/);
+  assert.match(first ?? "", /keywords, decider, openai-style/);
+  assert.equal(second, undefined);
+  assert.equal((await selectDecider()).name, "keywords");
+});
+
+test("a missing key shows one system message and the decider is not called", async () => {
+  await startSession();
+  process.env.EMOJITAP_DECIDER = "decider";
+  delete process.env.EMOJITAP_DECIDER_API_KEY;
+  let asked = 0;
+  globalThis.fetch = (async () => {
+    asked++;
+    return new Response("{}");
+  }) as typeof fetch;
   await runPick(pickInput("1", "Read"), dataDir);
   await runPick(pickInput("2", "Edit"), dataDir);
-  assert.equal(model.asked, 1);
-  assert.equal(notices.filter((n) => n.includes("key was refused")).length, 1);
+  const [first, second] = await messages("PostToolUse", "PostToolUse");
+  assert.match(first ?? "", /EMOJITAP_DECIDER_API_KEY is missing/);
+  assert.equal(second, undefined);
+  assert.equal(asked, 0);
 });
 
-test("an unknown EMOJITAP_DECIDER gives one notice and falls back to keywords", async () => {
-  process.env.EMOJITAP_DECIDER = "opnai-style";
-  const picked = await selectDecider();
-  await selectDecider();
-  assert.equal(picked.name, "keywords");
-  assert.equal(notices.filter((n) => n.includes("opnai-style")).length, 1);
+test("a missing URL for openai-style shows one system message", async () => {
+  await startSession();
+  process.env.EMOJITAP_DECIDER = "openai-style";
+  delete process.env.EMOJITAP_DECIDER_URL;
+  const [first] = await messages("PostToolUse");
+  assert.match(first ?? "", /EMOJITAP_DECIDER_URL/);
 });
