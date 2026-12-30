@@ -65,7 +65,10 @@ const fmtMs = ms => ms < .1 ? '<0.1 ms' : ms < 10 ? ms.toFixed(1) + ' ms' : ms <
 const usd = v => '$' + (v < 1 ? v.toFixed(4) : v.toFixed(2));
 function matchedWord(name, text) {
   const low = (text || '').toLowerCase();
-  return (D.keywords[name] || []).find(w => new RegExp('\\b' + w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(low)) || '';
+  return (D.keywords[name] || []).find(w => {
+    const x = w.toLowerCase();
+    return new RegExp((/^\w/.test(x) ? '\\b' : '') + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (/\w$/.test(x) ? '\\b' : '')).test(low);
+  }) || '';
 }
 
 

@@ -176,3 +176,32 @@ test("keywords-decider: picks from the step text with no network call", async ()
     globalThis.fetch = realFetch;
   }
 });
+
+for (const [name, word] of [
+  ["100", "a+"],
+  ["hand_with_index_finger_and_thumb_crossed", "<3"],
+  ["heart_hands", "<3"],
+  ["on", "on!"],
+  ["sparkles", "*"],
+]) {
+  test(`the symbol keyword "${word}" matches for ${name}`, async () => {
+    const decider = keywords({ keywords: { [name]: [word] } });
+    const result = await decider.decide(request({ options: [name], context: `got an ${word} today` }));
+    assert.deepEqual(result, { answer: name });
+  });
+}
+
+test("a word keyword still needs its word boundaries", async () => {
+  const decider = keywords({ keywords: { on: ["on!"], rocket: ["ship"] } });
+  const result = await decider.decide(request({ options: ["on", "rocket"], context: "a shipment arrived" }));
+  assert.deepEqual(result, { answer: "keep", reason: "chosen" });
+});
+
+test("site.js builds its keyword pattern with boundaries that fit the symbols", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync("site/site.js", "utf8");
+  const body = src.slice(src.indexOf("function matchedWord"), src.indexOf("function matchedWord") + 600);
+  const fn = new Function(`const D = { keywords: { k: ["a+", "<3", "on!", "*", "ship"] } }; ${body.slice(0, body.indexOf("\n}\n") + 3)} return matchedWord;`)();
+  for (const w of ["a+", "<3", "on!", "*"]) assert.equal(fn("k", `x ${w} y`), w);
+  assert.equal(fn("k", "a shipment"), "");
+});

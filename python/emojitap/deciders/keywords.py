@@ -25,7 +25,12 @@ DEFAULT_KINDS: dict[str, str] = {
 
 
 def _contains_whole_word(text: str, phrase: str) -> bool:
-    return re.search(rf"\b{re.escape(phrase.lower())}\b", text) is not None
+    word = phrase.lower()
+    # \b only holds next to a word character, so a keyword that starts or ends with a
+    # symbol ("a+", "on!") gets it only on the sides that are word characters.
+    start = r"\b" if re.match(r"\w", word) else ""
+    end = r"\b" if re.search(r"\w$", word) else ""
+    return re.search(f"{start}{re.escape(word)}{end}", text) is not None
 
 
 def _lookup_kind(kinds: dict[str, str], kind: str) -> str | None:
