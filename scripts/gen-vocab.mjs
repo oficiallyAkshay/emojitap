@@ -241,6 +241,18 @@ const TELEGRAM_STATUS = {
   failed: "broken_heart",
   done: "tada",
 };
+// The coding-agent terminal title, status line and reply prefix (src/hook/status.ts reads
+// data/surfaces/terminal.json): names are ordinary iamcal shortcodes.
+const TERMINAL_STATUS = {
+  queued: "hourglass_flowing_sand",
+  running: "gear",
+  waiting_on_you: "raised_hand",
+  waiting_on_others: "hourglass",
+  blocked: "construction",
+  stopped: "octagonal_sign",
+  failed: "x",
+  done: "checkered_flag",
+};
 const GITHUB_STATUS = {
   queued: null,
   running: "eyes",
@@ -450,6 +462,7 @@ async function main() {
   // look-alikes, so no fun pick offers a status emoji twice.
   // A surface's own status names stay: the status filter already keeps them out of
   // that surface's picks, and they stay offerable where they are not a status.
+  // The terminal surface accepts any name, so it is not one of the reaction sets whose twins are kept out.
   const statusNames = new Set(
     [SLACK_STATUS, GITHUB_STATUS, IMESSAGE_STATUS, TELEGRAM_STATUS]
       .flatMap((t) => Object.values(t))
@@ -685,27 +698,34 @@ async function main() {
   };
   writeFileSync(join(DATA, "surfaces", "telegram.json"), `${JSON.stringify(telegramSurface, null, 2)}\n`);
 
+  const terminalSurface = {
+    name: "terminal",
+    source: {
+      description:
+        "A coding agent's terminal title, status line and reply prefix; accepts any iamcal shortcode",
+      fetched: fetchDate,
+    },
+    accepts: "any",
+    status: TERMINAL_STATUS,
+    fun: true,
+    slots: 2,
+  };
+  writeFileSync(join(DATA, "surfaces", "terminal.json"), `${JSON.stringify(terminalSurface, null, 2)}\n`);
+
   // glyphs.json: name -> character, for every name used anywhere ------------
 
   const glyphs = {};
-  // Names that reach a glyph lookup only through a hook: the coding-agent terminal surface
-  // (src/hook/status.ts), which is mirrored here, and every glyph of data/kinds.json, read
-  // from the file so a new kind is never missed.
+  // Names that reach a glyph lookup only through a hook: every glyph of data/kinds.json, read
+  // from the file so a new kind is never missed. The terminal surface joins the status names below.
   const kindsFile = JSON.parse(readFileSync(join(DATA, "kinds.json"), "utf8"));
-  const hookOnlyNames = [
-    "hourglass_flowing_sand",
-    "gear",
-    "raised_hand",
-    "hourglass",
-    "construction",
-    "octagonal_sign",
-    "x",
-    "checkered_flag",
-    ...Object.values(kindsFile.glyphs),
-  ];
-  const allSurfaceStatusNames = [slackSurface, githubSurface, imessageSurface, telegramSurface].flatMap((s) =>
-    Object.values(s.status).filter((v) => v != null),
-  );
+  const hookOnlyNames = Object.values(kindsFile.glyphs);
+  const allSurfaceStatusNames = [
+    slackSurface,
+    githubSurface,
+    imessageSurface,
+    telegramSurface,
+    terminalSurface,
+  ].flatMap((s) => Object.values(s.status).filter((v) => v != null));
   const allVocabRelatedNames = new Set([
     ...names,
     ...BLOCKLIST,
@@ -738,7 +758,7 @@ async function main() {
   );
 
   log("wrote data/vocab.json, blocklist.json, lookalikes.json");
-  log("wrote data/surfaces/{slack,github,imessage,telegram}.json");
+  log("wrote data/surfaces/{slack,github,imessage,telegram,terminal}.json");
   log("wrote data/glyphs.json, keywords.json, subgroups.json");
 }
 

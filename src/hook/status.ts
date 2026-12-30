@@ -1,28 +1,15 @@
-import { statusOps } from "../core.ts";
+import { readFileSync } from "node:fs";
+import { parseSurface, statusOps } from "../core.ts";
 import type { State, Surface } from "../types.ts";
 import { loadGlyphs } from "./data.ts";
 
-// A coding agent's terminal title, status line and reply prefix are a different
-// "surface" than the Slack/GitHub/iMessage/Telegram reaction sets data/surfaces/**
-// defines (contract.md section 4), so it is defined locally instead of loaded from
-// there. The names below are ordinary iamcal/Slack shortcodes, resolved to a glyph
-// through data/glyphs.json like any other surface's status emoji.
-export const TERMINAL_SURFACE: Surface = {
-  name: "terminal",
-  accepts: "any",
-  status: {
-    queued: "hourglass_flowing_sand",
-    running: "gear",
-    waiting_on_you: "raised_hand",
-    waiting_on_others: "hourglass",
-    blocked: "construction",
-    stopped: "octagonal_sign",
-    failed: "x",
-    done: "checkered_flag",
-  },
-  fun: true,
-  slots: 2,
-};
+// A coding agent's terminal title, status line and reply prefix are a surface like any other:
+// data/surfaces/terminal.json (written by scripts/gen-vocab.mjs) holds its status table, and
+// its names are resolved to a glyph through data/glyphs.json like any other surface's emoji.
+// data/ sits two directories above dist/hook, at the package root, in the plugin alike.
+export const TERMINAL_SURFACE: Surface = parseSurface(
+  JSON.parse(readFileSync(new URL("../../data/surfaces/terminal.json", import.meta.url), "utf8")),
+);
 
 const STATUS_LABELS: Record<State, string> = {
   queued: "queued",
