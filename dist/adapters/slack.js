@@ -4,7 +4,7 @@ const BASE_URL = "https://slack.com/api";
 function stripSkinTone(name) {
     return name.replace(/::skin-tone-\d+$/, "");
 }
-const CACHE_MAX = 1000;
+export const CACHE_MAX = 1000;
 export function slack({ token, fetch: fetchFn = fetch }) {
     let botUserId = null;
     const cache = new Map(); // target key -> bot's own current reaction names
@@ -60,6 +60,7 @@ export function slack({ token, fetch: fetchFn = fetch }) {
         return names;
     }
     return {
+        cacheSize: () => cache.size,
         read(target) {
             return readRaw(target);
         },
