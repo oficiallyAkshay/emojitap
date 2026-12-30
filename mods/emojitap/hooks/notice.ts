@@ -2,6 +2,8 @@
 export type PermanentFailure = "out_of_credit" | "rejected";
 
 export const FAILURE_NOTICES: Record<PermanentFailure, string> = {
-  out_of_credit: "emojitap: the model decider is out of credit; using the default emoji for the rest of this session",
-  rejected: "emojitap: the model decider's key was refused; using the default emoji for the rest of this session",
+  out_of_credit:
+    "emojitap: the model decider is out of credit; using the default emoji for the rest of this session",
+  rejected:
+    "emojitap: the model decider's key was refused; using the default emoji for the rest of this session",
 };
