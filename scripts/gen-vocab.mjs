@@ -6,21 +6,13 @@
  * fetches the Telegram Bot API docs at run time. Nothing here is a runtime dependency — the committed JSON under
  * data/ is what ships.
  *
- * data/maintainer-picks.json (picked-outcome counts from the maintainer's own
- * production picker logs) is not reproducible from this repo: those logs live
- * only on the maintainer's own machine. When EMOJITAP_PRODUCTION_PICKS_DIR
- * points at that log directory, this script rescans it and rewrites the
- * fixture; otherwise it reads the fixture as committed and leaves it alone.
- * Either way, data/vocab.json's removed_maintainer_picks is recomputed fresh
- * against the current vocab.
- *
  * Deliberately does not use Unicode's emoji frequency page: its terms of use
  * restrict republishing and it is not a Unicode Data File, so no rows, rank,
  * quotes or fetch from it belong here (owner ruling 2026-10-11).
  *
  * Usage: node scripts/gen-vocab.mjs
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -122,36 +114,6 @@ function parseTelegramReactions(html) {
   const chars = [...section.matchAll(/alt="([^"]+)"/g)].map((m) => m[1]);
   if (chars.length === 0) throw new Error("no Telegram reaction emoji found; page layout changed");
   return [...new Set(chars)];
-}
-
-// ---------------------------------------------------------------------------
-// Production picks: the maintainer's picker logs, 2026-10-03..10, outcome "picked"
-// ---------------------------------------------------------------------------
-
-const PRODUCTION_PICKS_DIR_ENV = "EMOJITAP_PRODUCTION_PICKS_DIR";
-
-/** Throws if `logDir` doesn't exist or can't be read — a requested rescan fails loudly, never silently. */
-function scanProductionPicks(logDir, fromDate, toDate) {
-  const counts = new Map();
-  const files = readdirSync(logDir).filter((f) => {
-    const m = f.match(/^loop-worker\.(\d{4}-\d{2}-\d{2})\.\d+\.jsonl$/);
-    return m && m[1] >= fromDate && m[1] <= toDate;
-  });
-  for (const file of files) {
-    const lines = readFileSync(join(logDir, file), "utf8").split("\n");
-    for (const line of lines) {
-      if (!line.includes('"decider-pick"')) continue;
-      let entry;
-      try {
-        entry = JSON.parse(line);
-      } catch {
-        continue;
-      }
-      if (entry.outcome !== "picked" || !entry.emoji) continue;
-      counts.set(entry.emoji, (counts.get(entry.emoji) ?? 0) + 1);
-    }
-  }
-  return counts;
 }
 
 // ---------------------------------------------------------------------------
@@ -514,51 +476,6 @@ async function main() {
   const names = vocabEntries.map((c) => c.name);
   log(`vocab: ${names.length} names`);
 
-  // The maintainer's production picks, 2026-10-03..10 (read-only, for removed_maintainer_picks).
-  // Only the maintainer has the source logs, so a rescan happens only when asked for by env var;
-  // everyone else reproduces this file by reading the fixture already committed below.
-  const picksLogDir = process.env[PRODUCTION_PICKS_DIR_ENV];
-  let productionPicksSorted;
-  let productionPicksCount;
-  if (picksLogDir) {
-    log(`${PRODUCTION_PICKS_DIR_ENV} set: scanning the maintainer's picker logs for picked outcomes`);
-    const productionPicks = scanProductionPicks(picksLogDir, "2026-10-03", "2026-10-10");
-    productionPicksSorted = Object.fromEntries(
-      [...productionPicks.entries()].sort((a, b) => a[0].localeCompare(b[0])),
-    );
-    productionPicksCount = productionPicks.size;
-    writeFileSync(
-      join(DATA, "maintainer-picks.json"),
-      `${JSON.stringify(
-        {
-          source: {
-            description:
-              "picked outcomes from the maintainer's production picker logs, 2026-10-03..2026-10-10",
-            fetched: fetchDate,
-          },
-          count: productionPicksCount,
-          picks: productionPicksSorted,
-        },
-        null,
-        2,
-      )}\n`,
-    );
-    log(`wrote data/maintainer-picks.json (${productionPicksCount} names)`);
-  } else {
-    log(`${PRODUCTION_PICKS_DIR_ENV} not set: reading the committed data/maintainer-picks.json fixture`);
-    const fixture = JSON.parse(readFileSync(join(DATA, "maintainer-picks.json"), "utf8"));
-    productionPicksSorted = fixture.picks;
-    productionPicksCount = fixture.count;
-  }
-
-  const nameSet = new Set(names);
-  const removedMaintainerPicks = Object.keys(productionPicksSorted)
-    .filter((n) => !nameSet.has(n))
-    .sort();
-  log(
-    `maintainer picks: ${productionPicksCount} distinct names, ${removedMaintainerPicks.length} not in vocab`,
-  );
-
   assertKnown(BLOCKLIST, nameToHex, "blocklist");
   assertKnown(LOOKALIKES, nameToHex, "lookalikes");
 
@@ -610,7 +527,6 @@ async function main() {
         rows: [names],
         names,
         counts: { rows: [names.length], total: names.length },
-        removed_maintainer_picks: removedMaintainerPicks,
       },
       null,
       2,

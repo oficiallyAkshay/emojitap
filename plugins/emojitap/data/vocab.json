@@ -2242,25 +2242,5 @@
       1112
     ],
     "total": 1112
-  },
-  "removed_maintainer_picks": [
-    "arrow_double_down",
-    "arrow_up_small",
-    "black_circle_for_record",
-    "cl",
-    "congratulations",
-    "dash",
-    "eject",
-    "face_with_peeking_eye",
-    "id",
-    "information_source",
-    "keycap_star",
-    "left_speech_bubble",
-    "male-office-worker",
-    "male-technologist",
-    "mobile_phone_off",
-    "pensive",
-    "repeat_one",
-    "triumph"
-  ]
+  }
 }
