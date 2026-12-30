@@ -11,6 +11,8 @@ type Http = (
   url: string,
   init: { method: string; headers: Record<string, string>; body: string; signal?: AbortSignal },
 ) => Promise<{ status: number; ok: boolean; text: string }>;
+/** Why a model call gave no pick: the library's reasons, for a caller that wants to show the cause. */
+export type FaultReason = PermanentFailure | "timeout" | "error" | "invalid";
 type Choice = { choice: string; probabilities: Record<string, number> };
 
 const ENDPOINT = "https://api.typesafe.ai/v1/systemone";
@@ -31,6 +33,7 @@ export async function deciderGlyph(
   key: string,
   step: string,
   onFailure?: (reason: PermanentFailure) => void,
+  onFault?: (reason: FaultReason) => void,
 ): Promise<string | null> {
   const deadlineAt = Date.now() + DEADLINE_MS;
   let labels = [...GLYPHS.keys()];
@@ -43,6 +46,7 @@ export async function deciderGlyph(
       GROUP_CRITERIA,
       deadlineAt,
       onFailure,
+      onFault,
     );
     if (!group || !GROUPS.has(group.choice)) return null;
     labels = shortlist(group);
@@ -55,6 +59,7 @@ export async function deciderGlyph(
     Object.fromEntries(labels.map((label) => [label, null])),
     deadlineAt,
     onFailure,
+    onFault,
   );
   return (final && GLYPHS.get(final.choice)) ?? null;
 }
@@ -67,15 +72,21 @@ async function ask(
   criteria: Record<string, string | null>,
   deadlineAt: number,
   onFailure?: (reason: PermanentFailure) => void,
+  onFault?: (reason: FaultReason) => void,
 ): Promise<Choice | null> {
   // One deadline for the whole pick, as the library's decider has: the request is aborted, and
   // the race ends the wait even when the host's fetch ignores the signal.
   const remainingMs = deadlineAt - Date.now();
-  if (remainingMs <= 0) return null;
+  if (remainingMs <= 0) {
+    onFault?.("timeout");
+    return null;
+  }
   const abort = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let timedOut = false;
   const expired = new Promise<null>((resolve) => {
     timer = setTimeout(() => {
+      timedOut = true;
       abort.abort();
       resolve(null);
     }, remainingMs);
@@ -96,15 +107,29 @@ async function ask(
   const res = await Promise.race([request, expired])
     .catch(() => null)
     .finally(() => clearTimeout(timer));
-  if (!res) return null;
+  if (!res) {
+    onFault?.(timedOut ? "timeout" : "error");
+    return null;
+  }
   if (!res.ok) {
+    onFault?.(res.status === 402 ? "out_of_credit" : res.status === 401 || res.status === 403 ? "rejected" : "error");
     // As src/deciders/decider.ts: no credit or a refused key will not mend within a session.
     if (res.status === 402) onFailure?.("out_of_credit");
     else if (res.status === 401 || res.status === 403) onFailure?.("rejected");
     return null;
   }
-  const { choice, probabilities } = JSON.parse(res.text)?.answers?.pick ?? {};
-  if (typeof choice !== "string") return null;
+  let answer: { choice?: unknown; probabilities?: Record<string, number> };
+  try {
+    answer = JSON.parse(res.text)?.answers?.pick ?? {};
+  } catch {
+    onFault?.("invalid");
+    return null;
+  }
+  const { choice, probabilities } = answer;
+  if (typeof choice !== "string") {
+    onFault?.("invalid");
+    return null;
+  }
   const ranked = Object.entries(probabilities ?? {}).filter((entry): entry is [string, number] =>
     Number.isFinite(entry[1]),
   );
