@@ -22,15 +22,10 @@ describe("repo-checks workflow", () => {
     );
     assert.match(file, /fetch-depth: 0/);
   });
-  test("runs the base-branch hole scan only for a pull request", () => {
-    for (const name of ["Check out the base branch", "Scan the base branch for holes", "osv-scanner"]) {
-      const at = file.indexOf(`name: ${name}`);
-      assert.ok(at > 0, name);
-      assert.match(
-        file.slice(at, at + 120),
-        /if: \$\{\{ !cancelled\(\) && github\.event_name == 'pull_request' \}\}/,
-        name,
-      );
-    }
+  test("runs the scanner's own pull request workflow, for a pull request only", () => {
+    assert.match(
+      file,
+      /osv-scanner:\n {4}if: \$\{\{ github\.event_name == 'pull_request' \}\}\n[\s\S]*?uses: google\/osv-scanner-action\/\.github\/workflows\/osv-scanner-reusable-pr\.yml@[0-9a-f]{40}/,
+    );
   });
 });
