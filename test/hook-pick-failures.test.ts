@@ -3,7 +3,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
-import { runHook, runPick } from "../src/hook/cli.ts";
+import { runHook, runPick, runStatusline } from "../src/hook/cli.ts";
 import { selectDecider } from "../src/hook/decider-select.ts";
 import { writeSessionState } from "../src/hook/session-state.ts";
 import { pickKey } from "../src/hook/step.ts";
@@ -151,4 +151,49 @@ test("a missing URL for openai-style shows one system message", async () => {
   delete process.env.EMOJITAP_DECIDER_URL;
   const [first] = await messages("PostToolUse");
   assert.match(first ?? "", /EMOJITAP_DECIDER_URL/);
+});
+
+test("a late pick for step 1 never replaces step 2's pick on the reply", async () => {
+  await startSession();
+  process.env.EMOJITAP_DECIDER = "openai-style";
+  const hookIn = (event: string, id: string, tool: string) =>
+    JSON.stringify({
+      session_id: "s",
+      hook_event_name: event,
+      tool_use_id: id,
+      tool_name: tool,
+      tool_input: {},
+    });
+  let answer = "book";
+  globalThis.fetch = (async () =>
+    new Response(
+      JSON.stringify({ choices: [{ message: { content: JSON.stringify({ answer }) } }] }),
+    )) as typeof fetch;
+  await runHook("claude", hookIn("PreToolUse", "t1", "Read"), dataDir);
+  await runHook("claude", hookIn("PreToolUse", "t2", "Grep"), dataDir);
+  answer = "mag";
+  await runPick(pickInput("t2", "Grep"), dataDir);
+  answer = "book";
+  await runPick(pickInput("t1", "Read"), dataDir);
+  const reply = await runHook(
+    "claude",
+    JSON.stringify({ session_id: "s", hook_event_name: "MessageDisplay", message_id: "m1", delta: "hi" }),
+    dataDir,
+  );
+  assert.match(reply.output, /🔍 hi/);
+});
+
+test("a 402 still prefixes a reply after a tool call and the status line names out_of_credit", async () => {
+  await startSession();
+  stub(402);
+  await runPick(pickInput("1", "Read"), dataDir);
+  await runHook("claude", syncInput("PostToolUse"), dataDir);
+  const reply = await runHook(
+    "claude",
+    JSON.stringify({ session_id: "s", hook_event_name: "MessageDisplay", message_id: "m1", delta: "hi" }),
+    dataDir,
+  );
+  assert.match(reply.output, /📖 hi/);
+  const line = await runStatusline(JSON.stringify({ session_id: "s" }), dataDir);
+  assert.match(line.output, /out_of_credit/);
 });
