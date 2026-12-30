@@ -119,11 +119,12 @@ test("runHook claude: PostToolUseFailure still seeds a pick — a failed command
     }),
     dataDir,
   );
-  const display = await handleMessageDisplay(
-    sessionId,
-    { prompt_id: "p1", message_id: "m1", session_id: sessionId, delta: "That path doesn't exist." },
-    dataDir,
-  );
+  const display = await handleMessageDisplay(sessionId, {
+    prompt_id: "p1",
+    message_id: "m1",
+    session_id: sessionId,
+    delta: "That path doesn't exist.",
+  });
   assert.deepEqual(display, {
     hookSpecificOutput: {
       hookEventName: "MessageDisplay",
@@ -157,21 +158,23 @@ test("runHook: an unknown agent fails without touching stdout", async () => {
 
 test("handleMessageDisplay shows no prefix before any tool has run, and passes a later chunk through", async () => {
   const sessionId = "display-session";
-  const first = await handleMessageDisplay(
-    sessionId,
-    { prompt_id: "p1", message_id: "m1", session_id: sessionId, delta: "Reading the file now." },
-    dataDir,
-  );
+  const first = await handleMessageDisplay(sessionId, {
+    prompt_id: "p1",
+    message_id: "m1",
+    session_id: sessionId,
+    delta: "Reading the file now.",
+  });
   // No tool has run yet this session: confirmed live (2026-10-11), a reply before any
   // tool call in the turn must show no glyph, not the generic "running" one.
   assert.deepEqual(first, {});
 
   // Same message_id again (a later chunk of the same reply): passes through untouched.
-  const chunk = await handleMessageDisplay(
-    sessionId,
-    { prompt_id: "p1", message_id: "m1", session_id: sessionId, delta: " Done." },
-    dataDir,
-  );
+  const chunk = await handleMessageDisplay(sessionId, {
+    prompt_id: "p1",
+    message_id: "m1",
+    session_id: sessionId,
+    delta: " Done.",
+  });
   assert.deepEqual(chunk, {});
 });
 
@@ -184,11 +187,12 @@ test("handleMessageDisplay shows no prefix for every message of a turn when no t
   // reach the no-prefix branch independently, not short-circuit on a stale id.
   const sessionId = "display-session-multi";
   for (const n of [1, 2, 3]) {
-    const result = await handleMessageDisplay(
-      sessionId,
-      { prompt_id: "shared-prompt", message_id: `m${n}`, session_id: sessionId, delta: `step ${n}` },
-      dataDir,
-    );
+    const result = await handleMessageDisplay(sessionId, {
+      prompt_id: "shared-prompt",
+      message_id: `m${n}`,
+      session_id: sessionId,
+      delta: `step ${n}`,
+    });
     assert.deepEqual(result, {});
   }
 });
@@ -205,7 +209,7 @@ test("handleMessageDisplay reads the real chunk field, captured from a live clau
     JSON.stringify({ hook_event_name: "PostToolUse", session_id: sessionId, tool_name: "Read" }),
     dataDir,
   );
-  const result = await handleMessageDisplay(sessionId, payload, dataDir);
+  const result = await handleMessageDisplay(sessionId, payload);
   assert.equal(
     (result as { hookSpecificOutput?: { displayContent?: string } }).hookSpecificOutput?.displayContent,
     `📖 ${payload.delta}`,
@@ -213,11 +217,11 @@ test("handleMessageDisplay reads the real chunk field, captured from a live clau
 });
 
 test("handleMessageDisplay no-ops when the delta field is absent", async () => {
-  const result = await handleMessageDisplay(
-    "display-unknown",
-    { prompt_id: "p1", session_id: "display-unknown", some_other_field: "hi" },
-    dataDir,
-  );
+  const result = await handleMessageDisplay("display-unknown", {
+    prompt_id: "p1",
+    session_id: "display-unknown",
+    some_other_field: "hi",
+  });
   assert.deepEqual(result, {});
 });
 
@@ -265,7 +269,7 @@ test("the synchronous hook never touches the network, even with a model decider 
     const { code } = await runHook("claude", JSON.stringify({ hook_event_name: eventName }), dataDir);
     assert.equal(code, 0);
   }
-  await handleMessageDisplay("net-session", { prompt_id: "p1", delta: "hi" }, dataDir);
+  await handleMessageDisplay("net-session", { prompt_id: "p1", delta: "hi" });
 });
 
 test("runPick no-ops for the default keywords decider: runHook's PostToolUse fast path already seeded it", async () => {
@@ -278,11 +282,12 @@ test("runPick no-ops for the default keywords decider: runHook's PostToolUse fas
 
   // Nothing was written: with no prior PostToolUse call, there is no pick to show yet,
   // so the reply gets no prefix at all.
-  const display = await handleMessageDisplay(
-    sessionId,
-    { prompt_id: "p1", message_id: "m1", session_id: sessionId, delta: "Running the suite." },
-    dataDir,
-  );
+  const display = await handleMessageDisplay(sessionId, {
+    prompt_id: "p1",
+    message_id: "m1",
+    session_id: sessionId,
+    delta: "Running the suite.",
+  });
   assert.deepEqual(display, {});
 });
 
@@ -302,11 +307,12 @@ test("runPick still decides and caches for a configured network decider", async 
   );
   assert.equal(output, "");
 
-  const display = await handleMessageDisplay(
-    sessionId,
-    { prompt_id: "p1", message_id: "m1", session_id: sessionId, delta: "Running the suite." },
-    dataDir,
-  );
+  const display = await handleMessageDisplay(sessionId, {
+    prompt_id: "p1",
+    message_id: "m1",
+    session_id: sessionId,
+    delta: "Running the suite.",
+  });
   assert.deepEqual(display, {
     hookSpecificOutput: { hookEventName: "MessageDisplay", displayContent: "💻 Running the suite." },
   });
@@ -553,11 +559,12 @@ test("runHook's PostToolUse fast path seeds the pick synchronously, once the too
   // progress) — the default keywords decider resolves "read" to book/"reading".
   assert.deepEqual(JSON.parse(output), { terminalSequence: "\u001b]0;📖 reading\u0007" });
 
-  const display = await handleMessageDisplay(
-    sessionId,
-    { prompt_id: "p1", message_id: "m1", session_id: sessionId, delta: "notes.txt contains one line." },
-    dataDir,
-  );
+  const display = await handleMessageDisplay(sessionId, {
+    prompt_id: "p1",
+    message_id: "m1",
+    session_id: sessionId,
+    delta: "notes.txt contains one line.",
+  });
   assert.deepEqual(display, {
     hookSpecificOutput: {
       hookEventName: "MessageDisplay",
@@ -706,11 +713,12 @@ test("a 5-step turn: every message is prefixed by its own step's kind, not a sta
   const expectedGlyphs = ["📖", "🔍", "📝", "📂", "🌐"];
 
   // No prefix before the first tool of the turn has run.
-  const beforeAnyTool = await handleMessageDisplay(
-    sessionId,
-    { prompt_id: "p0", message_id: "m0", session_id: sessionId, delta: "starting" },
-    dataDir,
-  );
+  const beforeAnyTool = await handleMessageDisplay(sessionId, {
+    prompt_id: "p0",
+    message_id: "m0",
+    session_id: sessionId,
+    delta: "starting",
+  });
   assert.deepEqual(beforeAnyTool, {});
 
   for (let i = 0; i < steps.length; i++) {
@@ -719,7 +727,7 @@ test("a 5-step turn: every message is prefixed by its own step's kind, not a sta
       JSON.stringify({ hook_event_name: "PostToolUse", session_id: sessionId, ...steps[i] }),
       dataDir,
     );
-    const display = await handleMessageDisplay(sessionId, { ...messages[i], session_id: sessionId }, dataDir);
+    const display = await handleMessageDisplay(sessionId, { ...messages[i], session_id: sessionId });
     assert.deepEqual(display, {
       hookSpecificOutput: {
         hookEventName: "MessageDisplay",
@@ -761,16 +769,12 @@ test("a reply that follows several completed tools shows the most recently compl
     dataDir,
   );
 
-  const reply = await handleMessageDisplay(
-    sessionId,
-    {
-      prompt_id: "p1",
-      message_id: "m1",
-      session_id: sessionId,
-      delta: 'Found "hello" in notes.txt, and the page title is Example Domain.',
-    },
-    dataDir,
-  );
+  const reply = await handleMessageDisplay(sessionId, {
+    prompt_id: "p1",
+    message_id: "m1",
+    session_id: sessionId,
+    delta: 'Found "hello" in notes.txt, and the page title is Example Domain.',
+  });
   assert.deepEqual(reply, {
     hookSpecificOutput: {
       hookEventName: "MessageDisplay",
@@ -791,18 +795,20 @@ test("a message with no new pick queued reuses the last pick shown, not the runn
     }),
     dataDir,
   );
-  await handleMessageDisplay(
-    sessionId,
-    { prompt_id: "p1", message_id: "m1", session_id: sessionId, delta: "read it." },
-    dataDir,
-  );
+  await handleMessageDisplay(sessionId, {
+    prompt_id: "p1",
+    message_id: "m1",
+    session_id: sessionId,
+    delta: "read it.",
+  });
 
   // No tool ran between these two messages, so no new pick was queued.
-  const second = await handleMessageDisplay(
-    sessionId,
-    { prompt_id: "p1", message_id: "m2", session_id: sessionId, delta: "one more thing." },
-    dataDir,
-  );
+  const second = await handleMessageDisplay(sessionId, {
+    prompt_id: "p1",
+    message_id: "m2",
+    session_id: sessionId,
+    delta: "one more thing.",
+  });
   assert.deepEqual(second, {
     hookSpecificOutput: { hookEventName: "MessageDisplay", displayContent: "📖 one more thing." },
   });
@@ -849,11 +855,12 @@ test("a deferred tool's ToolSearch call never jumps ahead of the tool's own pick
     }),
     dataDir,
   );
-  const display = await handleMessageDisplay(
-    sessionId,
-    { prompt_id: "p1", message_id: "m1", session_id: sessionId, delta: "The title is Example Domain." },
-    dataDir,
-  );
+  const display = await handleMessageDisplay(sessionId, {
+    prompt_id: "p1",
+    message_id: "m1",
+    session_id: sessionId,
+    delta: "The title is Example Domain.",
+  });
   assert.deepEqual(display, {
     hookSpecificOutput: {
       hookEventName: "MessageDisplay",
@@ -894,16 +901,12 @@ test("the same ToolSearch-ahead sequence for WebSearch, captured live (2026-10-1
     }),
     dataDir,
   );
-  const display = await handleMessageDisplay(
-    sessionId,
-    {
-      prompt_id: "p1",
-      message_id: "m1",
-      session_id: sessionId,
-      delta: "Unicode defines thousands of emoji.",
-    },
-    dataDir,
-  );
+  const display = await handleMessageDisplay(sessionId, {
+    prompt_id: "p1",
+    message_id: "m1",
+    session_id: sessionId,
+    delta: "Unicode defines thousands of emoji.",
+  });
   assert.deepEqual(display, {
     hookSpecificOutput: {
       hookEventName: "MessageDisplay",
@@ -927,11 +930,12 @@ test("runHook's new tool-kind mappings, captured live (2026-10-11) via real tool
       JSON.stringify({ hook_event_name: "PostToolUse", session_id: sessionId, tool_name, tool_input }),
       dataDir,
     );
-    const display = await handleMessageDisplay(
-      sessionId,
-      { prompt_id: "p1", message_id: "m1", session_id: sessionId, delta: "done." },
-      dataDir,
-    );
+    const display = await handleMessageDisplay(sessionId, {
+      prompt_id: "p1",
+      message_id: "m1",
+      session_id: sessionId,
+      delta: "done.",
+    });
     assert.deepEqual(
       display,
       { hookSpecificOutput: { hookEventName: "MessageDisplay", displayContent: `${glyph} done.` } },

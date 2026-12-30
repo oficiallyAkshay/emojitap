@@ -3,7 +3,7 @@ import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { VERSION } from "../index.ts";
 import type { Decider } from "../types.ts";
-import { isOtherAgent, runAgentHook, runAgentStatusline } from "./agents.ts";
+import { isOtherAgent, runAgentHook, runAgentStatusline, text } from "./agents.ts";
 import { loadGlyphs } from "./data.ts";
 import { selectDecider, settingsProblem } from "./decider-select.ts";
 import { eventState, isAgent } from "./events.ts";
@@ -45,8 +45,6 @@ const SUBAGENT_STEP_EVENTS = new Set([
   "PostToolUseFailure",
 ]);
 
-const asString = (value: unknown): string | undefined => (typeof value === "string" ? value : undefined);
-
 /**
  * What the title and status line show: the main agent's step, then how many subagents are
  * running, "🔍 searching · 👥 12". The count is left off while none run.
@@ -79,7 +77,6 @@ function emptyInput(raw: string): Record<string, unknown> {
 export async function handleMessageDisplay(
   sessionId: string,
   input: Record<string, unknown>,
-  _dataDir?: string,
 ): Promise<Record<string, unknown>> {
   // message_id is the chunk-boundary field, confirmed by capturing real MessageDisplay
   // payloads across a multi-tool turn (test/fixtures/hook/message-display-*.json):
@@ -95,7 +92,7 @@ export async function handleMessageDisplay(
   // The chunk's text field, confirmed by capturing a real MessageDisplay payload:
   // `claude -p` sends the whole reply as a single final chunk under "delta", never
   // "text"/"content"/"chunk".
-  const text = typeof input.delta === "string" ? input.delta : undefined;
+  const delta = typeof input.delta === "string" ? input.delta : undefined;
 
   let alreadyPrefixed = false;
   let shown: { glyph: string } | null | undefined;
@@ -107,7 +104,7 @@ export async function handleMessageDisplay(
       alreadyPrefixed = true;
       return state;
     }
-    if (text === undefined) return state;
+    if (delta === undefined) return state;
 
     // A reply shows the pending pick (the newest one decided since the last reply), else
     // the last pick shown, else no prefix at all: a reply before any tool call must show
@@ -122,11 +119,11 @@ export async function handleMessageDisplay(
     };
   });
 
-  if (alreadyPrefixed || text === undefined || !shown) return {};
+  if (alreadyPrefixed || delta === undefined || !shown) return {};
   return {
     hookSpecificOutput: {
       hookEventName: "MessageDisplay",
-      displayContent: `${shown.glyph} ${text}`,
+      displayContent: `${shown.glyph} ${delta}`,
     },
   };
 }
@@ -152,7 +149,7 @@ export async function runHook(
   const sessionId = typeof input.session_id === "string" ? input.session_id : "";
 
   if (eventName === "MessageDisplay") {
-    const output = await handleMessageDisplay(sessionId, input, dataDir);
+    const output = await handleMessageDisplay(sessionId, input);
     return { code: 0, output: JSON.stringify(output) };
   }
   if (eventName === "SessionStart") await pruneStaleSessions().catch(() => undefined);
@@ -165,7 +162,7 @@ export async function runHook(
   // move the main agent's step: they only mark the agent started or stopped, and every one
   // redraws the title with the running count. Nothing here writes the session file, so 40
   // agents' hooks never queue on its lock. Its other events (one that needs you) still count.
-  const agentId = asString(input.agent_id);
+  const agentId = text(input.agent_id);
   if (agentId !== undefined && SUBAGENT_STEP_EVENTS.has(eventName)) {
     if (sessionId && (eventName === "SubagentStart" || eventName === "SubagentStop")) {
       await markAgent(sessionId, agentId, eventName === "SubagentStart" ? "start" : "stop");
@@ -267,7 +264,7 @@ export async function runHook(
         ...kept,
         ...(status ? { status } : {}),
         ...(pick ? { pendingPick: pick } : {}),
-        ...(eventName === "PreToolUse" ? { call: asString(input.tool_use_id) } : {}),
+        ...(eventName === "PreToolUse" ? { call: text(input.tool_use_id) } : {}),
       };
     });
   }
@@ -305,7 +302,7 @@ export async function runPick(
   print = false,
 ): Promise<{ code: number; output: string }> {
   const input = emptyInput(raw);
-  const sessionId = asString(input.session_id) ?? "";
+  const sessionId = text(input.session_id) ?? "";
   if (!sessionId) return { code: 0, output: "" };
 
   const problem = settingsProblem();
@@ -324,7 +321,7 @@ export async function runPick(
   // A decider that failed for good this session is not asked again.
   if ((await readSessionState(sessionId)).deciderFailed) return { code: 0, output: "" };
 
-  const toolName = asString(input.tool_name);
+  const toolName = text(input.tool_name);
   const toolInput = input.tool_input as Record<string, unknown> | undefined;
   const key = pickKey(toolName, toolInput);
   const pick =
@@ -333,7 +330,7 @@ export async function runPick(
   if (!pick) return { code: 0, output: "" };
 
   if (input.agent_id === undefined) {
-    const call = asString(input.tool_use_id) ?? "";
+    const call = text(input.tool_use_id) ?? "";
     await updateSessionState(sessionId, (state) => showPick(state, call, pick), { create: false });
   }
   return { code: 0, output: print ? `${JSON.stringify(pick)}\n` : "" };
@@ -441,7 +438,7 @@ async function run(argv: string[]): Promise<number> {
     return 0;
   }
   if (command === "--version") {
-    process.stdout.write(`${packageVersion()}\n`);
+    process.stdout.write(`${VERSION}\n`);
     return 0;
   }
   process.stderr.write(`emojitap: unknown command "${command}"\n${USAGE}`);
@@ -457,11 +454,6 @@ Commands:
   --help, help          print this list
   --version             print the version
 `;
-
-/** The package version: the VERSION export of the library. */
-function packageVersion(): string {
-  return VERSION;
-}
 
 /** True when Node started this file, by its own path or through a symlink (an npm bin link). */
 function isMainModule(): boolean {
