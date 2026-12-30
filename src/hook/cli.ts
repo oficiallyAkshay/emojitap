@@ -81,6 +81,8 @@ export async function handleMessageDisplay(
   sessionId: string,
   input: Record<string, unknown>,
 ): Promise<Record<string, unknown>> {
+  // No session id means no session file to read or write: never create one for "".
+  if (!sessionId) return {};
   // message_id is the chunk-boundary field, confirmed by capturing real MessageDisplay
   // payloads across a multi-tool turn (test/fixtures/hook/message-display-*.json):
   // every message in a turn shares one prompt_id, but each gets its own message_id,

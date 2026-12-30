@@ -252,3 +252,21 @@ test("cacheDir is the one folder the state files live in", async () => {
   assert.equal(cacheDir(), path.join(cacheRoot, "emojitap"));
   assert.ok((await readdir(cacheDir())).length > 0);
 });
+
+test("the next state write removes a state file and swarm folder older than 7 days", async () => {
+  const dir = path.join(cacheRoot, "emojitap");
+  await mkdir(dir, { recursive: true });
+  const stem = crypto.createHash("sha256").update("crashed").digest("hex");
+  const oldFile = path.join(dir, `${stem}.json`);
+  const oldSwarm = path.join(dir, `${stem}.swarm`);
+  await writeFile(oldFile, "{}");
+  await mkdir(oldSwarm);
+  const eightDays = new Date(Date.now() - 8 * 24 * 60 * 60 * 1000);
+  await utimes(oldFile, eightDays, eightDays);
+  await utimes(oldSwarm, eightDays, eightDays);
+  await updateSessionState("live-one", (state) => ({ ...state, call: "x" }));
+  const names = await readdir(dir);
+  assert.ok(!names.includes(`${stem}.json`));
+  assert.ok(!names.includes(`${stem}.swarm`));
+  assert.equal((await readSessionState("live-one")).call, "x");
+});
