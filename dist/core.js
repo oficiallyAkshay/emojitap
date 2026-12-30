@@ -3,6 +3,42 @@
 //
 // `current` is assumed to already be the bot's own reactions (the adapter filters out any
 // reaction a human left); core never distinguishes a human's emoji from its own.
+const SURFACE_STATES = [
+    "queued", "running", "waiting_on_you", "waiting_on_others", "blocked", "stopped", "failed", "done",
+];
+const isStringArray = (v) => Array.isArray(v) && v.every((x) => typeof x === "string");
+/** Checks a parsed Surface file and returns it typed; throws a TypeError naming the first fault. */
+export function parseSurface(value) {
+    const fail = (why) => {
+        throw new TypeError(`invalid surface: ${why}`);
+    };
+    if (typeof value !== "object" || value === null || Array.isArray(value))
+        return fail("not an object");
+    const v = value;
+    if (typeof v.name !== "string" || v.name === "")
+        fail("name must be a non-empty string");
+    if (v.accepts !== "any" && !isStringArray(v.accepts))
+        fail('accepts must be "any" or a list of names');
+    const status = v.status;
+    if (typeof status !== "object" || status === null || Array.isArray(status))
+        fail("status must be an object");
+    for (const state of SURFACE_STATES) {
+        const entry = status[state];
+        if (entry !== null && typeof entry !== "string")
+            fail(`status.${state} must be a name or null`);
+    }
+    if (typeof v.fun !== "boolean")
+        fail("fun must be a boolean");
+    if (v.slots !== 1 && v.slots !== 2)
+        fail("slots must be 1 or 2");
+    if (v.glyphs !== undefined) {
+        const g = v.glyphs;
+        if (typeof g !== "object" || g === null || Array.isArray(g) || !Object.values(g).every((x) => typeof x === "string")) {
+            fail("glyphs must map names to strings");
+        }
+    }
+    return v;
+}
 const TERMINAL_STATES = new Set(["done", "failed", "stopped"]);
 function mergeStatusMap(surface, override) {
     return { ...surface.status, ...override };
