@@ -43,10 +43,10 @@
   },
   "devDependencies": {
     "@avifen/agnix": "0.68.0",
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@types/node": "26.6.12",
-    "emojibase": "17.0.0",
-    "emojibase-data": "17.0.0",
+    "emojibase": "18.0.0",
+    "emojibase-data": "18.0.0",
     "jscpd": "5.4.4",
     "knip": "6.58.0",
     "publint": "0.3.25",
